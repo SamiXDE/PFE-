@@ -1,0 +1,12 @@
+{
+  "scan_id": "scan_eda4c8af1000",
+  "status": "running",
+  "target_url": "https://httpbin.org",
+  "target_folder": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\backend\\data\\scans\\httpbin.org",
+  "scan_type": "custom",
+  "started_at": "2026-03-28T03:18:44.328207",
+  "completed_at": null,
+  "pid": null,
+  "result_file": null,
+  "error": null
+}

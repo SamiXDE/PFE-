@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_63126b905c3a",
+  "status": "completed",
+  "target_url": "https://httpbin.org/",
+  "scan_type": "custom",
+  "started_at": "2026-03-28T02:26:50.891890",
+  "completed_at": "2026-03-28T02:28:45.236811",
+  "pid": null,
+  "result_file": "orchestrator_f55a78c7_20260328_022845.json",
+  "error": null
+}

@@ -1,0 +1,310 @@
+{
+  "scan_info": {
+    "scan_id": "8d807e14-1847-439b-9e88-b44154f311a5",
+    "target_url": "https://ecampus-ests.uca.ma",
+    "status": "completed",
+    "started_at": "2026-03-19T23:15:31.071401+00:00",
+    "completed_at": "2026-03-19T23:20:09.199266"
+  },
+  "discovery_info": {
+    "tech_stack": [],
+    "server": "openresty",
+    "framework": "",
+    "is_php": false,
+    "has_login": true,
+    "login_path": "/login/index.php",
+    "endpoints_count": 23
+  },
+  "modules": [
+    {
+      "module_name": "log_injection_tester",
+      "status": "completed",
+      "findings_count": 7,
+      "duration_ms": 202671,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Délai suspect avec payload Log4Shell sur /login/forgot_password.php (4.6s)",
+          "description": "L'endpoint /login/forgot_password.php répond après 4.6s avec le payload Log4Shell '${jndi:dns://127.0.0.1:9999/exploit}'. Ce délai peut indiquer une tentative de lookup JNDI/DNS vers l'IP 127.0.0.1:9999 (notre serveur de test).",
+          "endpoint": "/login/forgot_password.php",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Template injection dans les logs — ssti_erb interprété",
+          "description": "Le payload '<%= 7*7 %>' a été interprété (résultat '49' trouvé). L'interface de logs ou le système de logging interprète des expressions template, permettant potentiellement une exécution de code côté serveur (SSTI → RCE).",
+          "endpoint": "/course/search.php",
+          "method": "POST"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés contiennent des entrées injectées : /course/search.php",
+          "description": "L'endpoint /course/search.php expose des logs qui contiennent des entrées injectées lors des tests précédents : ['\\r\\n']. Cela confirme que l'application ne sanitise pas les inputs avant de les loguer, et que les logs sont accessibles.",
+          "endpoint": "/course/search.php",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés contiennent des entrées injectées : /",
+          "description": "L'endpoint / expose des logs qui contiennent des entrées injectées lors des tests précédents : ['\\r\\n']. Cela confirme que l'application ne sanitise pas les inputs avant de les loguer, et que les logs sont accessibles.",
+          "endpoint": "/",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés contiennent des entrées injectées : /course/index.php",
+          "description": "L'endpoint /course/index.php expose des logs qui contiennent des entrées injectées lors des tests précédents : ['\\r\\n']. Cela confirme que l'application ne sanitise pas les inputs avant de les loguer, et que les logs sont accessibles.",
+          "endpoint": "/course/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés contiennent des entrées injectées : /user/contactsitesupport.php",
+          "description": "L'endpoint /user/contactsitesupport.php expose des logs qui contiennent des entrées injectées lors des tests précédents : ['\\r\\n']. Cela confirme que l'application ne sanitise pas les inputs avant de les loguer, et que les logs sont accessibles.",
+          "endpoint": "/user/contactsitesupport.php",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés contiennent des entrées injectées : /admin/tool/dataprivacy/summary.php",
+          "description": "L'endpoint /admin/tool/dataprivacy/summary.php expose des logs qui contiennent des entrées injectées lors des tests précédents : ['\\r\\n']. Cela confirme que l'application ne sanitise pas les inputs avant de les loguer, et que les logs sont accessibles.",
+          "endpoint": "/admin/tool/dataprivacy/summary.php",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "module_name": "sensitive_data_logger",
+      "status": "completed",
+      "findings_count": 23,
+      "duration_ms": 27229,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /course/search.php",
+          "description": "L'endpoint /course/search.php expose les logs de l'application (33225 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/course/search.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /",
+          "description": "L'endpoint / expose les logs de l'application (59997 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /login/index.php",
+          "description": "L'endpoint /login/index.php expose les logs de l'application (25806 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /login/index.php",
+          "description": "L'endpoint /login/index.php expose les logs de l'application (25806 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /user/view.php",
+          "description": "L'endpoint /user/view.php expose les logs de l'application (25854 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/user/view.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /course/index.php",
+          "description": "L'endpoint /course/index.php expose les logs de l'application (46557 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/course/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /user/contactsitesupport.php",
+          "description": "L'endpoint /user/contactsitesupport.php expose les logs de l'application (59997 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/user/contactsitesupport.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /admin/tool/dataprivacy/summary.php",
+          "description": "L'endpoint /admin/tool/dataprivacy/summary.php expose les logs de l'application (34797 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/admin/tool/dataprivacy/summary.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /theme/styles.php/moove/1763815127_1/all",
+          "description": "L'endpoint /theme/styles.php/moove/1763815127_1/all expose les logs de l'application (885083 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/theme/styles.php/moove/1763815127_1/all",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /login/forgot_password.php",
+          "description": "L'endpoint /login/forgot_password.php expose les logs de l'application (25549 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/login/forgot_password.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs applicatifs accessibles publiquement : /login/forgot_password.php",
+          "description": "L'endpoint /login/forgot_password.php expose les logs de l'application (25549 bytes). Les logs peuvent contenir des données sensibles, des stack traces, des informations sur l'infrastructure et les comportements des utilisateurs.",
+          "endpoint": "/login/forgot_password.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /course/search.php",
+          "description": "Les logs d'audit accessibles via /course/search.php contiennent 18 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/course/search.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /",
+          "description": "Les logs d'audit accessibles via / contiennent 21 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /login/index.php",
+          "description": "Les logs d'audit accessibles via /login/index.php contiennent 18 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /login/index.php",
+          "description": "Les logs d'audit accessibles via /login/index.php contiennent 18 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /user/view.php",
+          "description": "Les logs d'audit accessibles via /user/view.php contiennent 18 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/user/view.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /course/index.php",
+          "description": "Les logs d'audit accessibles via /course/index.php contiennent 18 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/course/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /user/contactsitesupport.php",
+          "description": "Les logs d'audit accessibles via /user/contactsitesupport.php contiennent 21 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/user/contactsitesupport.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /admin/tool/dataprivacy/summary.php",
+          "description": "Les logs d'audit accessibles via /admin/tool/dataprivacy/summary.php contiennent 18 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/admin/tool/dataprivacy/summary.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /theme/styles.php/moove/1763815127_1/all",
+          "description": "Les logs d'audit accessibles via /theme/styles.php/moove/1763815127_1/all contiennent 132 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/theme/styles.php/moove/1763815127_1/all",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /login/forgot_password.php",
+          "description": "Les logs d'audit accessibles via /login/forgot_password.php contiennent 17 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/login/forgot_password.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "PII (Numéro de téléphone) exposée dans les logs d'audit : /login/forgot_password.php",
+          "description": "Les logs d'audit accessibles via /login/forgot_password.php contiennent 17 occurrence(s) de 'Numéro de téléphone' non masquées. Cela constitue une violation potentielle du RGPD / CCPA qui impose de protéger les données personnelles.",
+          "endpoint": "/login/forgot_password.php",
+          "method": "GET"
+        },
+        {
+          "severity": "low",
+          "title": "Header révélateur présent : Server: openresty",
+          "description": "Le header 'Server' est présent dans les réponses HTTP. Révèle le serveur web et sa version. Ces informations peuvent aider un attaquant à cibler des vulnérabilités spécifiques à cette version.",
+          "endpoint": "/api/auth/me",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "module_name": "log_exposure_detector",
+      "status": "completed",
+      "findings_count": 8,
+      "duration_ms": 48196,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Logs exposés (unauthenticated) via /login/index.php — 2 données sensibles",
+          "description": "L'endpoint /login/index.php expose des logs de l'application à un accès unauthenticated (HTTP 200, 25806 bytes). Catégorie: config. Données sensibles détectées: ['password', 'token/key'].",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés (unauthenticated) via /theme/styles.php/moove/1763815127_1/all — 2 données sensibles",
+          "description": "L'endpoint /theme/styles.php/moove/1763815127_1/all expose des logs de l'application à un accès unauthenticated (HTTP 200, 885083 bytes). Catégorie: config. Données sensibles détectées: ['password', 'token/key'].",
+          "endpoint": "/theme/styles.php/moove/1763815127_1/all",
+          "method": "GET"
+        },
+        {
+          "severity": "critical",
+          "title": "Logs exposés (unauthenticated) via /login/forgot_password.php — 1 données sensibles",
+          "description": "L'endpoint /login/forgot_password.php expose des logs de l'application à un accès unauthenticated (HTTP 200, 25549 bytes). Catégorie: config. Données sensibles détectées: ['password'].",
+          "endpoint": "/login/forgot_password.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs accessibles par un utilisateur standard : /course/search.php",
+          "description": "L'endpoint de logs /course/search.php est accessible par un utilisateur standard authentifié (non admin). Les logs contiennent souvent des informations sur tous les utilisateurs du système — seuls les administrateurs devraient y accéder.",
+          "endpoint": "/course/search.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs accessibles par un utilisateur standard : /",
+          "description": "L'endpoint de logs / est accessible par un utilisateur standard authentifié (non admin). Les logs contiennent souvent des informations sur tous les utilisateurs du système — seuls les administrateurs devraient y accéder.",
+          "endpoint": "/",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs accessibles par un utilisateur standard : /login/index.php",
+          "description": "L'endpoint de logs /login/index.php est accessible par un utilisateur standard authentifié (non admin). Les logs contiennent souvent des informations sur tous les utilisateurs du système — seuls les administrateurs devraient y accéder.",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs accessibles par un utilisateur standard : /login/index.php",
+          "description": "L'endpoint de logs /login/index.php est accessible par un utilisateur standard authentifié (non admin). Les logs contiennent souvent des informations sur tous les utilisateurs du système — seuls les administrateurs devraient y accéder.",
+          "endpoint": "/login/index.php",
+          "method": "GET"
+        },
+        {
+          "severity": "high",
+          "title": "Logs accessibles par un utilisateur standard : /user/view.php",
+          "description": "L'endpoint de logs /user/view.php est accessible par un utilisateur standard authentifié (non admin). Les logs contiennent souvent des informations sur tous les utilisateurs du système — seuls les administrateurs devraient y accéder.",
+          "endpoint": "/user/view.php",
+          "method": "GET"
+        }
+      ]
+    }
+  ]
+}

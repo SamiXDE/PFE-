@@ -1,0 +1,149 @@
+# ============================================================
+# BAC-Lab Engine — Configuration Principale
+# Fichier: engine/config/config.yaml
+# ============================================================
+
+# ─── Cible ──────────────────────────────────────────────────
+target:
+  base_url: "http://172.21.0.10:3000"   # URL de VulnBank dans Docker
+  name: "VulnBank - Target App"
+  description: "Application bancaire intentionnellement vulnérable"
+
+# ─── HTTP Client ────────────────────────────────────────────
+http:
+  timeout: 10                 # Timeout en secondes par requête
+  max_retries: 3              # Nombre de retentatives sur erreur réseau
+  delay_between_requests: 0.3 # Délai entre requêtes (seconds) — évite le flood
+  verify_ssl: false           # SSL non vérifié (lab isolé)
+  user_agent: "BAC-Lab-Security-Scanner/1.0 (Academic Research)"
+  proxy: null                 # Ex: "http://127.0.0.1:8080" pour Burp Suite
+
+# ─── Credentials de test (utilisateurs fictifs de VulnBank) ─
+# Utiliser des variables d'environnement pour la sécurité
+test_accounts:
+  - id: 1
+    username: "alice"
+    password: "${ALICE_PASSWORD:-alice123}"
+    role: "user"
+    token: null               # Rempli dynamiquement au runtime
+  - id: 2
+    username: "bob"
+    password: "${BOB_PASSWORD:-bob123}"
+    role: "user"
+    token: null
+  - id: 3
+    username: "admin"
+    password: "${ADMIN_PASSWORD:-admin123}"
+    role: "admin"
+    token: null
+
+# ─── Endpoints de l'application cible ───────────────────────
+endpoints:
+  login:       "/auth/login"
+  logout:      "/auth/logout"
+  account:     "/account/{id}"         # IDOR surface
+  accounts_list: "/accounts"
+  admin_users: "/admin/users"          # PrivEsc surface
+  admin_panel: "/admin/dashboard"
+  transfer:    "/transfer"             # CSRF surface
+  files:       "/files/{path}"         # Path Traversal
+  profile:     "/user/profile"
+  internal:    "/internal/config"      # SSRF surface
+
+# ─── Module IDOR Scanner ────────────────────────────────────
+idor:
+  id_range_start: 1           # Tester les IDs de 1 à...
+  id_range_end: 20            # ...20
+  id_parameters:              # Paramètres à tester
+    - "id"
+    - "user_id"
+    - "account_id"
+    - "uid"
+  endpoints_to_test:
+    - "/account/{id}"
+    - "/user/{id}/profile"
+    - "/invoice/{id}"
+    - "/orders/{id}"
+
+# ─── Module PrivEsc Prober ──────────────────────────────────
+privesc:
+  admin_endpoints:
+    - "/admin/users"
+    - "/admin/dashboard"
+    - "/admin/settings"
+    - "/admin/logs"
+    - "/admin/config"
+    - "/admin/delete-user"
+    - "/dashboard/admin"
+    - "/manage/users"
+  methods_to_test:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+
+# ─── Module JWT Analyzer ────────────────────────────────────
+jwt:
+  weak_secrets:               # Secrets communs à tester (brute force)
+    - "secret"
+    - "password"
+    - "jwt_secret"
+    - "your-256-bit-secret"
+    - "supersecret"
+    - "123456"
+    - "admin"
+    - "changeme"
+    - "baclab"
+    - ""                      # Secret vide
+  test_alg_none: true         # Tester alg:none bypass
+  test_expired: true          # Tester tokens expirés
+  test_weak_secret: true      # Brute force secret
+
+# ─── Module CORS Tester ─────────────────────────────────────
+cors:
+  malicious_origins:
+    - "https://evil.com"
+    - "https://attacker.lab"
+    - "null"
+    - "http://localhost:9999"
+    - "https://bac-lab.vercel.app.evil.com"
+  endpoints_to_test:
+    - "/api/account/1"
+    - "/api/admin/users"
+    - "/api/auth/login"
+  methods: ["GET", "POST", "PUT", "DELETE"]
+
+# ─── Module Force Browser ───────────────────────────────────
+force_browser:
+  wordlist_admin: "wordlists/admin_paths.txt"
+  wordlist_files: "wordlists/sensitive_files.txt"
+  status_codes_interesting:   # Codes qui indiquent une ressource trouvée
+    - 200
+    - 201
+    - 301
+    - 302
+    - 403                     # Forbidden = existe mais protégé
+  threads: 5                  # Requêtes parallèles (rester raisonnable)
+
+# ─── Module CSRF Detector ───────────────────────────────────
+csrf:
+  state_changing_endpoints:
+    - method: "POST"
+      url: "/api/transfer"
+      body: '{"to": "attacker", "amount": 1000}'
+    - method: "POST"
+      url: "/api/user/update-email"
+      body: '{"email": "attacker@evil.com"}'
+    - method: "PUT"
+      url: "/api/user/profile"
+      body: '{"username": "hacked"}'
+    - method: "DELETE"
+      url: "/api/account/2"
+      body: ''
+
+# ─── Output / Rapports ──────────────────────────────────────
+output:
+  reports_dir: "reports"
+  json_report: true
+  html_report: true
+  verbose: true               # Afficher les détails de chaque test

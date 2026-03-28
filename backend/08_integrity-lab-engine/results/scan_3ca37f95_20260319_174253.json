@@ -1,0 +1,954 @@
+{
+  "scan_id": "3ca37f95",
+  "target_url": "https://ecampus-ests.uca.ma/",
+  "status": "completed",
+  "started_at": "2026-03-19T17:41:28.675542+00:00",
+  "completed_at": "2026-03-19T17:42:53.021368+00:00",
+  "risk_score": 8.18,
+  "summary": {
+    "total_findings": 38,
+    "by_severity": {
+      "critical": 22,
+      "high": 9,
+      "medium": 7,
+      "low": 0,
+      "info": 0
+    },
+    "modules_run": 6
+  },
+  "modules": [
+    {
+      "module_name": "deserial_scanner",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 35442,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-502",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:42:04.126040+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "supply_chain_auditor",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.092949+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js\">\nURL: https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.093154+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.093268+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.093565+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"shortcut icon\" href=\"https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico\" />\nURL: https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.093689+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" type=\"text/css\" href=\"https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css\" />\nURL: https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.093778+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" type=\"text/css\" href=\"https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all\" />\nURL: https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.093854+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe https://fonts.googleapis.com chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\nURL: https://fonts.googleapis.com\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.googleapis.com",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:05.093978+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.gstatic.com (stylesheet)",
+          "description": "La ressource externe https://fonts.gstatic.com chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\nURL: https://fonts.gstatic.com\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.gstatic.com",
+            "domain": "fonts.gstatic.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:05.094067+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link href=\"https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap\" rel=\"stylesheet\">\nURL: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:05.094178+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454178+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js\">\nURL: https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454279+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454352+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454448+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"shortcut icon\" href=\"https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico\" />\nURL: https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454532+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" type=\"text/css\" href=\"https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css\" />\nURL: https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454590+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" type=\"text/css\" href=\"https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all\" />\nURL: https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:05.454642+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe https://fonts.googleapis.com chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\nURL: https://fonts.googleapis.com\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.googleapis.com",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:05.454728+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.gstatic.com (stylesheet)",
+          "description": "La ressource externe https://fonts.gstatic.com chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\nURL: https://fonts.gstatic.com\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.gstatic.com",
+            "domain": "fonts.gstatic.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:05.454776+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap chargée dans /login n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/login",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link href=\"https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap\" rel=\"stylesheet\">\nURL: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:05.454835+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/polyfills/polyfill.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072154+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js\">\nURL: https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072270+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/javascript-static.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072349+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (script)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<script src>",
+          "evidence": "Tag trouvé: <script src=\"https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js\">\nURL: https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/lib/javascript.php/1763815127/lib/requirejs/require.min.js",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "script",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072468+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"shortcut icon\" href=\"https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico\" />\nURL: https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/pluginfile.php/1/theme_moove/favicon/1763815127/Capture%20d%E2%80%99e%CC%81cran%202020-07-03%20a%CC%80%2005.05.17%20%281%29.ico",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072565+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" type=\"text/css\" href=\"https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css\" />\nURL: https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072648+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "critical",
+          "title": "Ressource externe sans SRI : ecampus-ests.uca.ma (stylesheet)",
+          "description": "La ressource externe https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" type=\"text/css\" href=\"https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all\" />\nURL: https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all\nintegrity présent: Non\nCDN de confiance: Non — SUSPECT",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 9.3,
+          "extra": {
+            "url": "https://ecampus-ests.uca.ma/theme/styles.php/moove/1763815127_1/all",
+            "domain": "ecampus-ests.uca.ma",
+            "tag_type": "stylesheet",
+            "trusted_cdn": false
+          },
+          "timestamp": "2026-03-19T17:42:07.072722+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe https://fonts.googleapis.com chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\nURL: https://fonts.googleapis.com\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.googleapis.com",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:07.072827+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.gstatic.com (stylesheet)",
+          "description": "La ressource externe https://fonts.gstatic.com chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\nURL: https://fonts.gstatic.com\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.gstatic.com",
+            "domain": "fonts.gstatic.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:07.072883+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap chargée dans /admin n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/admin",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link href=\"https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap\" rel=\"stylesheet\">\nURL: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T17:42:07.072953+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Ressource chargée depuis un domaine externe non répertorié : drive.google.com",
+          "description": "L'application charge des ressources depuis 'drive.google.com', un domaine non présent dans la liste des CDN de confiance. Tout domaine externe est une surface d'attaque supply chain potentielle.",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Domaine externe détecté: drive.google.com",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Héberger les ressources statiques localement ou utiliser un CDN de confiance avec SRI. Maintenir une liste blanche des domaines externes autorisés.",
+          "cwe_id": "CWE-829",
+          "cvss_score": 5.3,
+          "extra": {
+            "domain": "drive.google.com"
+          },
+          "timestamp": "2026-03-19T17:42:07.914062+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Ressource chargée depuis un domaine externe non répertorié : ecampus-ests.uca.ma",
+          "description": "L'application charge des ressources depuis 'ecampus-ests.uca.ma', un domaine non présent dans la liste des CDN de confiance. Tout domaine externe est une surface d'attaque supply chain potentielle.",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Domaine externe détecté: ecampus-ests.uca.ma",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Héberger les ressources statiques localement ou utiliser un CDN de confiance avec SRI. Maintenir une liste blanche des domaines externes autorisés.",
+          "cwe_id": "CWE-829",
+          "cvss_score": 5.3,
+          "extra": {
+            "domain": "ecampus-ests.uca.ma"
+          },
+          "timestamp": "2026-03-19T17:42:07.914140+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Ressource chargée depuis un domaine externe non répertorié : ests.uca.ma",
+          "description": "L'application charge des ressources depuis 'ests.uca.ma', un domaine non présent dans la liste des CDN de confiance. Tout domaine externe est une surface d'attaque supply chain potentielle.",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Domaine externe détecté: ests.uca.ma",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Héberger les ressources statiques localement ou utiliser un CDN de confiance avec SRI. Maintenir une liste blanche des domaines externes autorisés.",
+          "cwe_id": "CWE-829",
+          "cvss_score": 5.3,
+          "extra": {
+            "domain": "ests.uca.ma"
+          },
+          "timestamp": "2026-03-19T17:42:07.914166+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Ressource chargée depuis un domaine externe non répertorié : conecti.me",
+          "description": "L'application charge des ressources depuis 'conecti.me', un domaine non présent dans la liste des CDN de confiance. Tout domaine externe est une surface d'attaque supply chain potentielle.",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Domaine externe détecté: conecti.me",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Héberger les ressources statiques localement ou utiliser un CDN de confiance avec SRI. Maintenir une liste blanche des domaines externes autorisés.",
+          "cwe_id": "CWE-829",
+          "cvss_score": 5.3,
+          "extra": {
+            "domain": "conecti.me"
+          },
+          "timestamp": "2026-03-19T17:42:07.914184+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Ressource chargée depuis un domaine externe non répertorié : moodle.com",
+          "description": "L'application charge des ressources depuis 'moodle.com', un domaine non présent dans la liste des CDN de confiance. Tout domaine externe est une surface d'attaque supply chain potentielle.",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Domaine externe détecté: moodle.com",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Héberger les ressources statiques localement ou utiliser un CDN de confiance avec SRI. Maintenir une liste blanche des domaines externes autorisés.",
+          "cwe_id": "CWE-829",
+          "cvss_score": 5.3,
+          "extra": {
+            "domain": "moodle.com"
+          },
+          "timestamp": "2026-03-19T17:42:07.914202+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Fichier de lock manquant : requirements.lock pour requirements.txt",
+          "description": "Le fichier C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.",
+          "endpoint": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt",
+          "method": "STATIC",
+          "parameter": null,
+          "evidence": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt trouvé mais C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.lock absent",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.",
+          "cwe_id": "CWE-494",
+          "cvss_score": 4.3,
+          "extra": {
+            "manifest": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt",
+            "lock_file": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.lock"
+          },
+          "timestamp": "2026-03-19T17:42:10.578223+00:00"
+        }
+      ],
+      "duration_ms": 6427,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-829",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:42:10.579000+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 36,
+        "critical": 21,
+        "high": 9
+      }
+    },
+    {
+      "module_name": "mass_assignment_prober",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 357,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-915",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:42:11.009992+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "integrity_checker",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "integrity_checker",
+          "severity": "medium",
+          "title": "CSP (Content-Security-Policy) manquant sur /api/auth/login",
+          "description": "L'endpoint /api/auth/login ne retourne pas de header Content-Security-Policy. Sans CSP, le navigateur ne peut pas vérifier l'intégrité des scripts chargés et est vulnérable aux attaques XSS et supply chain.",
+          "endpoint": "/api/auth/login",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Header Content-Security-Policy absent",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter une politique CSP stricte avec script-src 'nonce-...' ou 'sha256-...' pour vérifier l'intégrité des scripts inline.",
+          "cwe_id": "CWE-353",
+          "cvss_score": 5.4,
+          "extra": {},
+          "timestamp": "2026-03-19T17:42:20.833277+00:00"
+        }
+      ],
+      "duration_ms": 10836,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-345",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:42:21.869019+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "cicd_auditor",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "cicd_auditor",
+          "severity": "critical",
+          "title": "Secret(s) détecté(s) dans config.yaml",
+          "description": "2 secret(s) potentiel(s) détecté(s) dans 'C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml': ['Mot de passe', 'Mot de passe']. Ces secrets peuvent être exposés dans les logs CI/CD, l'historique Git, ou accessibles à des développeurs non autorisés.",
+          "endpoint": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml",
+          "method": "STATIC",
+          "parameter": null,
+          "evidence": "Fichier: C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml\nTypes de secrets: ['Mot de passe', 'Mot de passe']\nLignes concernées:\n  L.19: password: \"***\"\n  L.21: password: \"***\"\n  L.23: password: \"***\"",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ne jamais stocker de secrets (tokens, passwords, API keys) dans les fichiers de pipeline. Utiliser les variables d'environnement sécurisées du CI/CD (GitHub Secrets, GitLab CI Variables). Scanner automatiquement le code avec git-secrets, truffleHog ou detect-secrets. Référence : OWASP Secrets Management Cheat Sheet.",
+          "cwe_id": "CWE-312",
+          "cvss_score": 9.5,
+          "extra": {
+            "file": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml",
+            "secret_types": [
+              "Mot de passe",
+              "Mot de passe"
+            ],
+            "count": 2
+          },
+          "timestamp": "2026-03-19T17:42:34.761190+00:00"
+        }
+      ],
+      "duration_ms": 25749,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-506",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:42:47.659187+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 1,
+        "critical": 1,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "cookie_integrity_tester",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 5316,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-565",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:42:53.016052+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "t_24d6971cdd",
+    "url": "https://httpbin.org",
+    "status": "Active",
+    "lastScan": null,
+    "vulnerabilities": 0,
+    "addedDate": "2026-03-28"
+  }
+]

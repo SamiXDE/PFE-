@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFE Security Orchestrator — Rapport 7066579f</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0d1117; color: #f3f4f6; padding: 32px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { color: #06b6d4; font-size: 28px; margin-bottom: 8px; }
+  h2 { color: #e5e7eb; font-size: 20px; margin: 32px 0 16px; border-bottom: 1px solid #374151; padding-bottom: 8px; }
+  .header { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .stats { display:grid; grid-template-columns: repeat(5, 1fr); gap:16px; margin:24px 0; }
+  .stat-card { background:#1f2937; padding:20px; border-radius:12px; text-align:center; border:1px solid #374151; }
+  .stat-card .num { font-size:36px; font-weight:bold; }
+  .stat-card .label { color:#9ca3af; font-size:13px; margin-top:4px; }
+  .meta { background:#1f2937; padding:20px; border-radius:8px; margin:24px 0; }
+  .meta p { margin:8px 0; color:#d1d5db; } .meta strong { color:#9ca3af; }
+  .engine-summary { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin:20px 0; }
+  .engine-card { background:#1f2937; border:1px solid #374151; border-radius:12px; padding:20px; }
+  .engine-card h3 { color:#06b6d4; margin-bottom:12px; }
+  .engine-card .badge { display:inline-block; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:bold; margin-right:4px; }
+  code { background:#374151; padding:2px 6px; border-radius:3px; font-family:monospace; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <h1>🛡️ PFE Security Orchestrator — Rapport Unifié</h1>
+  <p style="color:#9ca3af;">OWASP Top 10 2025 — A01 + A08 + A09 — PFE Cybersécurité</p>
+</div>
+
+<div class="meta">
+  <p><strong>Scan ID :</strong> 7066579f</p>
+  <p><strong>Cible :</strong> <code>https://httpbin.org</code></p>
+  <p><strong>Démarré :</strong> 2026-03-27T17:43:11</p>
+  <p><strong>Terminé :</strong> 2026-03-27T17:43:18</p>
+  <p><strong>Moteurs :</strong> 1 moteurs | 6 modules</p>
+  <p><strong>Score de risque :</strong> <span style="color:#22c55e;font-weight:bold;">0.0/10</span></p>
+</div>
+
+<h2>📊 Résumé par Sévérité</h2>
+<div class="stats">
+  <div class="stat-card"><div class="num" style="color:#dc2626;">0</div><div class="label">🔴 Critical</div></div>
+  <div class="stat-card"><div class="num" style="color:#ea580c;">0</div><div class="label">🟠 High</div></div>
+  <div class="stat-card"><div class="num" style="color:#ca8a04;">0</div><div class="label">🟡 Medium</div></div>
+  <div class="stat-card"><div class="num" style="color:#2563eb;">0</div><div class="label">🔵 Low</div></div>
+  <div class="stat-card"><div class="num" style="color:#0891b2;">0</div><div class="label">⚪ Info</div></div>
+</div>
+
+<h2>🔧 Résumé par Moteur</h2>
+<div class="engine-summary">
+
+  <div class="engine-card">
+    <h3>Sqli</h3>
+    <p style="color:#9ca3af;font-size:13px;">A03:2025</p>
+    <p style="margin:8px 0;"><span style="color:#22c55e;font-weight:bold;">● COMPLETED</span></p>
+    <p>0 findings | 6 modules | 7076ms</p>
+    <div style="margin-top:8px;">
+      <span class="badge" style="background:#3d0a0a;color:#f85149;">🔴 0</span>
+      <span class="badge" style="background:#3d1f0a;color:#f0883e;">🟠 0</span>
+      <span class="badge" style="background:#3d2e0a;color:#e3b341;">🟡 0</span>
+      <span class="badge" style="background:#0a1f3d;color:#58a6ff;">🔵 0</span>
+    </div>
+    
+  </div>
+</div>
+
+<h2>🔍 Findings Détaillés (0)</h2>
+<p style="color:#6b7280;">Aucun finding détecté.</p>
+
+<footer style="margin-top:64px; text-align:center; color:#4b5563; font-size:13px; border-top:1px solid #374151; padding-top:16px;">
+  Généré par PFE Security Orchestrator v1.0 — OWASP Top 10 2025 — Usage académique uniquement
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "target_url": "http://httpbin.org",
+  "scan_id": "7031d329",
+  "started_at": "2026-03-19T00:15:13.991566",
+  "completed_at": "2026-03-19T00:15:18.344415",
+  "total_duration_seconds": 5.025868,
+  "modules_run": [
+    "idor_scanner"
+  ],
+  "scan_results": [
+    {
+      "scan_id": "60251c3e-e0a2-449f-b115-418228e6bb55",
+      "module_name": "idor_scanner",
+      "target_url": "http://httpbin.org",
+      "findings": [],
+      "errors": [
+        "Aucun compte de test n'a pu s'authentifier"
+      ],
+      "started_at": "2026-03-19T00:15:14.000834",
+      "completed_at": "2026-03-19T00:15:18.338719",
+      "duration_seconds": 4.34,
+      "requests_made": 3,
+      "status": "failed"
+    }
+  ]
+}

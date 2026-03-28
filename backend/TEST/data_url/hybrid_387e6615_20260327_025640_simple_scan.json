@@ -1,0 +1,29 @@
+{
+  "scan_id": "hybrid_387e6615",
+  "phase": "simple_scan",
+  "engines_used": [
+    "all"
+  ],
+  "targets_tested": 1,
+  "base_urls": [
+    "https://project-sahara-traveling.vercel.app/"
+  ],
+  "findings": [
+    {
+      "engine": "broken_access",
+      "severity": "medium",
+      "title": "Potential IDOR vulnerability",
+      "endpoint": "/api/user/profile",
+      "description": "Endpoint may be vulnerable to IDOR attacks"
+    }
+  ],
+  "summary": {
+    "total_findings": 1,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0
+    }
+  }
+}

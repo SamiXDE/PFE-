@@ -1,0 +1,48 @@
+{
+  "scan_id": "bfa3f4cc",
+  "target_url": "https://httpbin.org/",
+  "status": "completed",
+  "started_at": "2026-03-27T20:06:27.660509+00:00",
+  "completed_at": "2026-03-27T20:06:39.326771+00:00",
+  "risk_score": 0.0,
+  "summary": {
+    "total_findings": 0,
+    "total_engines": 1,
+    "total_modules": 6,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    }
+  },
+  "engines": [
+    {
+      "engine_name": "logging",
+      "owasp_category": "A09:2025",
+      "status": "completed",
+      "modules_run": [
+        "log_inject",
+        "sensitive",
+        "insufficient",
+        "alerting",
+        "audit_trail",
+        "log_exposure"
+      ],
+      "total_findings": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "findings": [],
+      "duration_ms": 11666,
+      "errors": [],
+      "started_at": "2026-03-27T20:06:27.660543+00:00",
+      "completed_at": "2026-03-27T20:06:39.326707+00:00"
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFE Security Orchestrator — Rapport 7b456bbf</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0d1117; color: #f3f4f6; padding: 32px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { color: #06b6d4; font-size: 28px; margin-bottom: 8px; }
+  h2 { color: #e5e7eb; font-size: 20px; margin: 32px 0 16px; border-bottom: 1px solid #374151; padding-bottom: 8px; }
+  .header { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .stats { display:grid; grid-template-columns: repeat(5, 1fr); gap:16px; margin:24px 0; }
+  .stat-card { background:#1f2937; padding:20px; border-radius:12px; text-align:center; border:1px solid #374151; }
+  .stat-card .num { font-size:36px; font-weight:bold; }
+  .stat-card .label { color:#9ca3af; font-size:13px; margin-top:4px; }
+  .meta { background:#1f2937; padding:20px; border-radius:8px; margin:24px 0; }
+  .meta p { margin:8px 0; color:#d1d5db; } .meta strong { color:#9ca3af; }
+  .engine-summary { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin:20px 0; }
+  .engine-card { background:#1f2937; border:1px solid #374151; border-radius:12px; padding:20px; }
+  .engine-card h3 { color:#06b6d4; margin-bottom:12px; }
+  .engine-card .badge { display:inline-block; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:bold; margin-right:4px; }
+  code { background:#374151; padding:2px 6px; border-radius:3px; font-family:monospace; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <h1>🛡️ PFE Security Orchestrator — Rapport Unifié</h1>
+  <p style="color:#9ca3af;">OWASP Top 10 2025 — A01 + A08 + A09 — PFE Cybersécurité</p>
+</div>
+
+<div class="meta">
+  <p><strong>Scan ID :</strong> 7b456bbf</p>
+  <p><strong>Cible :</strong> <code>https://project-sahara-traveling.vercel.app/</code></p>
+  <p><strong>Démarré :</strong> 2026-03-26T23:49:29</p>
+  <p><strong>Terminé :</strong> 2026-03-26T23:51:06</p>
+  <p><strong>Moteurs :</strong> 1 moteurs | 6 modules</p>
+  <p><strong>Score de risque :</strong> <span style="color:#ca8a04;font-weight:bold;">6.25/10</span></p>
+</div>
+
+<h2>📊 Résumé par Sévérité</h2>
+<div class="stats">
+  <div class="stat-card"><div class="num" style="color:#dc2626;">4</div><div class="label">🔴 Critical</div></div>
+  <div class="stat-card"><div class="num" style="color:#ea580c;">4</div><div class="label">🟠 High</div></div>
+  <div class="stat-card"><div class="num" style="color:#ca8a04;">8</div><div class="label">🟡 Medium</div></div>
+  <div class="stat-card"><div class="num" style="color:#2563eb;">0</div><div class="label">🔵 Low</div></div>
+  <div class="stat-card"><div class="num" style="color:#0891b2;">0</div><div class="label">⚪ Info</div></div>
+</div>
+
+<h2>🔧 Résumé par Moteur</h2>
+<div class="engine-summary">
+
+  <div class="engine-card">
+    <h3>Integrity</h3>
+    <p style="color:#9ca3af;font-size:13px;">A08:2025</p>
+    <p style="margin:8px 0;"><span style="color:#22c55e;font-weight:bold;">● COMPLETED</span></p>
+    <p>16 findings | 6 modules | 96241ms</p>
+    <div style="margin-top:8px;">
+      <span class="badge" style="background:#3d0a0a;color:#f85149;">🔴 4</span>
+      <span class="badge" style="background:#3d1f0a;color:#f0883e;">🟠 4</span>
+      <span class="badge" style="background:#3d2e0a;color:#e3b341;">🟡 8</span>
+      <span class="badge" style="background:#0a1f3d;color:#58a6ff;">🔵 0</span>
+    </div>
+    
+  </div>
+</div>
+
+<h2>🔍 Findings Détaillés (16)</h2>
+
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">7 dépendances Python sans version fixe dans requirements.txt</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">7 packages Python n'ont pas de version fixée dans C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Security Misconfiguration\requirements.txt. Sans versioning exact, pip peut installer des versions compromises ou vulnérables.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Security Misconfiguration\requirements.txt</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Packages non fixés: ['requests', 'pytest', 'python-nmap', 'reportlab', 'pdfplumber', 'Flask-SQLAlchemy', 'Flask-Migrate']</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Fixer toutes les versions avec `==` et utiliser `pip freeze > requirements.txt`.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Package suspect 'vaul' ressemble à 'vue' (distance Levenshtein ≤ 2)</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-829
+                | <strong style="color:#6b7280;">CVSS:</strong> 7.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le package 'vaul' a un nom très proche du package populaire 'vue' (distance de Levenshtein: 2). Il peut s'agir d'un typosquat non répertorié.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">dependencies</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">'vaul' vs 'vue' — distance: 2</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Vérifier que 'vaul' est bien le package voulu sur npmjs.com ou pypi.org.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Package suspect 'vite' ressemble à 'vue' (distance Levenshtein ≤ 2)</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-829
+                | <strong style="color:#6b7280;">CVSS:</strong> 7.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le package 'vite' a un nom très proche du package populaire 'vue' (distance de Levenshtein: 2). Il peut s'agir d'un typosquat non répertorié.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">dependencies</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">'vite' vs 'vue' — distance: 2</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Vérifier que 'vite' est bien le package voulu sur npmjs.com ou pypi.org.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Ressource externe sans SRI : fonts.googleapis.com (stylesheet)</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-830
+                | <strong style="color:#6b7280;">CVSS:</strong> 7.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">La ressource externe http://fonts.googleapis.com/css?family=Crete+Round chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Tag trouvé: &lt;link href="http://fonts.googleapis.com/css?family=Crete+Round" rel="stylesheet"&gt;
+URL: http://fonts.googleapis.com/css?family=Crete+Round
+integrity présent: Non
+CDN de confiance: Oui</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Ressource externe sans SRI : cdnjs.cloudflare.com (stylesheet)</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-830
+                | <strong style="color:#6b7280;">CVSS:</strong> 7.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">La ressource externe https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Tag trouvé: &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"&gt;
+URL: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css
+integrity présent: Non
+CDN de confiance: Oui</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Fichier de lock manquant : yarn.lock pour package.json</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le fichier C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Automatedsecurityaudittool\package.json existe mais son fichier de lock (yarn.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Automatedsecurityaudittool\package.json</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Automatedsecurityaudittool\package.json trouvé mais C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Automatedsecurityaudittool\yarn.lock absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Générer le fichier de lock avec: `yarn install` et le committer dans le VCS.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Fichier de lock manquant : requirements.lock pour requirements.txt</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le fichier C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\requirements.txt</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\requirements.txt trouvé mais C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\requirements.lock absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Fichier de lock manquant : requirements.lock pour requirements.txt</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le fichier C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\requirements.txt</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\requirements.txt trouvé mais C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\requirements.lock absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Fichier de lock manquant : requirements.lock pour requirements.txt</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le fichier C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\requirements.txt</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\requirements.txt trouvé mais C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\requirements.lock absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Fichier de lock manquant : requirements.lock pour requirements.txt</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le fichier C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Security Misconfiguration\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Security Misconfiguration\requirements.txt</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Security Misconfiguration\requirements.txt trouvé mais C:\Users\PC\Desktop\PFE_V6_19-03-26\securitymisconfiguration-interface\Security Misconfiguration\requirements.lock absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Fichier de lock manquant : requirements.lock pour requirements.txt</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> supply_chain_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-494
+                | <strong style="color:#6b7280;">CVSS:</strong> 4.3
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Le fichier C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\url-discovery-tool\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\url-discovery-tool\requirements.txt</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\url-discovery-tool\requirements.txt trouvé mais C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\url-discovery-tool\requirements.lock absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">CSP (Content-Security-Policy) manquant sur /api/auth/login</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> integrity_checker
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-353
+                | <strong style="color:#6b7280;">CVSS:</strong> 5.4
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">L'endpoint /api/auth/login ne retourne pas de header Content-Security-Policy. Sans CSP, le navigateur ne peut pas vérifier l'intégrité des scripts chargés et est vulnérable aux attaques XSS et supply chain.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">/api/auth/login</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Header Content-Security-Policy absent</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Implémenter une politique CSP stricte avec script-src 'nonce-...' ou 'sha256-...' pour vérifier l'intégrité des scripts inline.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #dc2626; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Secret(s) détecté(s) dans orchestrator_config.yaml</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#dc2626; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">CRITICAL</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> cicd_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-312
+                | <strong style="color:#6b7280;">CVSS:</strong> 9.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">2 secret(s) potentiel(s) détecté(s) dans 'C:\Users\PC\Desktop\PFE_V6_19-03-26\orchestrator_config.yaml': ['Mot de passe', 'Mot de passe']. Ces secrets peuvent être exposés dans les logs CI/CD, l'historique Git, ou accessibles à des développeurs non autorisés.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\orchestrator_config.yaml</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Fichier: C:\Users\PC\Desktop\PFE_V6_19-03-26\orchestrator_config.yaml
+Types de secrets: ['Mot de passe', 'Mot de passe']
+Lignes concernées:
+  L.28: password: "***"
+  L.30: password: "***"
+  L.32: password: "***"</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Ne jamais stocker de secrets (tokens, passwords, API keys) dans les fichiers de pipeline. Utiliser les variables d'environnement sécurisées du CI/CD (GitHub Secrets, GitLab CI Variables). Scanner automatiquement le code avec git-secrets, truffleHog ou detect-secrets. Référence : OWASP Secrets Management Cheat Sheet.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #dc2626; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Secret(s) détecté(s) dans config.yaml</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#dc2626; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">CRITICAL</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> cicd_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-312
+                | <strong style="color:#6b7280;">CVSS:</strong> 9.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">2 secret(s) potentiel(s) détecté(s) dans 'C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\config\config.yaml': ['Mot de passe', 'Mot de passe']. Ces secrets peuvent être exposés dans les logs CI/CD, l'historique Git, ou accessibles à des développeurs non autorisés.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\config\config.yaml</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Fichier: C:\Users\PC\Desktop\PFE_V6_19-03-26\09_logging-lab-engine\config\config.yaml
+Types de secrets: ['Mot de passe', 'Mot de passe']
+Lignes concernées:
+  L.19: password: "***"
+  L.21: password: "***"
+  L.23: password: "***"
+  L.26: password: "***"
+  L.28: password: "***"</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Ne jamais stocker de secrets (tokens, passwords, API keys) dans les fichiers de pipeline. Utiliser les variables d'environnement sécurisées du CI/CD (GitHub Secrets, GitLab CI Variables). Scanner automatiquement le code avec git-secrets, truffleHog ou detect-secrets. Référence : OWASP Secrets Management Cheat Sheet.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #dc2626; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Secret(s) détecté(s) dans config.yaml</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#dc2626; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">CRITICAL</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> cicd_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-312
+                | <strong style="color:#6b7280;">CVSS:</strong> 9.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">2 secret(s) potentiel(s) détecté(s) dans 'C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\config\config.yaml': ['Mot de passe', 'Mot de passe']. Ces secrets peuvent être exposés dans les logs CI/CD, l'historique Git, ou accessibles à des développeurs non autorisés.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\config\config.yaml</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Fichier: C:\Users\PC\Desktop\PFE_V6_19-03-26\08_integrity-lab-engine\config\config.yaml
+Types de secrets: ['Mot de passe', 'Mot de passe']
+Lignes concernées:
+  L.19: password: "***"
+  L.21: password: "***"
+  L.23: password: "***"</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Ne jamais stocker de secrets (tokens, passwords, API keys) dans les fichiers de pipeline. Utiliser les variables d'environnement sécurisées du CI/CD (GitHub Secrets, GitLab CI Variables). Scanner automatiquement le code avec git-secrets, truffleHog ou detect-secrets. Référence : OWASP Secrets Management Cheat Sheet.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #dc2626; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Secret(s) détecté(s) dans config.yaml</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#dc2626; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">CRITICAL</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A08:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> integrity
+                | <strong style="color:#6b7280;">Module:</strong> cicd_auditor
+                | <strong style="color:#6b7280;">CWE:</strong> CWE-312
+                | <strong style="color:#6b7280;">CVSS:</strong> 9.5
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">2 secret(s) potentiel(s) détecté(s) dans 'C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\config\config.yaml': ['Mot de passe', 'Mot de passe']. Ces secrets peuvent être exposés dans les logs CI/CD, l'historique Git, ou accessibles à des développeurs non autorisés.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\config\config.yaml</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Fichier: C:\Users\PC\Desktop\PFE_V6_19-03-26\01_files_brocken acces\config\config.yaml
+Types de secrets: ['Mot de passe', 'Mot de passe']
+Lignes concernées:
+  L.25: password: "***"
+  L.30: password: "***"
+  L.35: password: "***"</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Ne jamais stocker de secrets (tokens, passwords, API keys) dans les fichiers de pipeline. Utiliser les variables d'environnement sécurisées du CI/CD (GitHub Secrets, GitLab CI Variables). Scanner automatiquement le code avec git-secrets, truffleHog ou detect-secrets. Référence : OWASP Secrets Management Cheat Sheet.</p>
+            </div>
+
+<footer style="margin-top:64px; text-align:center; color:#4b5563; font-size:13px; border-top:1px solid #374151; padding-top:16px;">
+  Généré par PFE Security Orchestrator v1.0 — OWASP Top 10 2025 — Usage académique uniquement
+</footer>
+</div>
+</body>
+</html>

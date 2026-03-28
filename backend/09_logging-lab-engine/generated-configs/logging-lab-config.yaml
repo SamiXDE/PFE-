@@ -1,0 +1,44 @@
+modules:
+  insufficient_logging:
+    admin_endpoints:
+    - /admin/tool/dataprivacy/summary.php
+    enabled: true
+  log_injection:
+    enabled: true
+    endpoints:
+    - ''
+    - /course/search.php
+    - /
+    - /login/index.php
+    - /login/index.php
+    - /user/view.php
+    - /mod/forum/discuss.php
+    - /course/jumpto.php
+    - /course/index.php
+    - /user/contactsitesupport.php
+    - /admin/tool/dataprivacy/summary.php
+    - /theme/yui_combo.php
+    - /theme/styles.php/moove/1763815127_1/all
+    - /login/forgot_password.php
+    - /login/forgot_password.php
+    - /auth/oauth2/login.php
+    - /v3/signin/identifier
+    - /mod/forum/view.php
+    - /mod/forum/search.php
+    - /mod/url/view.php
+    - /course/view.php
+    - /signin/v2/usernamerecovery
+    - /lifecycle/flows/signup
+  sensitive_data:
+    enabled: true
+    login_endpoints:
+    - /login/index.php
+scan:
+  delay_between_requests: 0.2
+  max_concurrent: 3
+  user_agent: Logging-Lab-Scanner/1.0 (Academic Research)
+target:
+  base_url: https://ecampus-ests.uca.ma
+  max_retries: 3
+  timeout: 15
+  verify_ssl: false

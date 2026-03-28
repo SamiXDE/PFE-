@@ -1,0 +1,41 @@
+{
+  "scan_info": {
+    "scan_id": "2a84bb41-2a73-4cf1-b7d9-db6ed8fbbf7a",
+    "target_url": "https://ecampus-ests.uca.ma",
+    "status": "completed",
+    "started_at": "2026-03-19T23:13:08.233711+00:00",
+    "completed_at": "2026-03-19T23:14:28.601293"
+  },
+  "discovery_info": {
+    "tech_stack": [],
+    "server": "openresty",
+    "framework": "",
+    "is_php": false,
+    "has_login": true,
+    "login_path": "/login/index.php",
+    "endpoints_count": 23
+  },
+  "modules": [
+    {
+      "module_name": "log_injection_tester",
+      "status": "cancelled",
+      "findings_count": 0,
+      "duration_ms": 47298,
+      "findings": []
+    },
+    {
+      "module_name": "sensitive_data_logger",
+      "status": "cancelled",
+      "findings_count": 0,
+      "duration_ms": 1813,
+      "findings": []
+    },
+    {
+      "module_name": "log_exposure_detector",
+      "status": "completed",
+      "findings_count": 0,
+      "duration_ms": 31225,
+      "findings": []
+    }
+  ]
+}

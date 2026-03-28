@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAC-Lab Security Report — 891048ab</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        header { background: linear-gradient(135deg, #161b22, #21262d); border: 1px solid #30363d; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+        h1 { color: #f85149; font-size: 2rem; margin-bottom: 0.5rem; }
+        .meta { color: #8b949e; font-size: 0.9rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; }
+        .critical .stat-number { color: #f85149; }
+        .high .stat-number { color: #f0883e; }
+        .medium .stat-number { color: #e3b341; }
+        .low .stat-number { color: #58a6ff; }
+        .info .stat-number { color: #3fb950; }
+        .stat-label { color: #8b949e; font-size: 0.85rem; margin-top: 0.25rem; }
+        .findings-section { margin-bottom: 2rem; }
+        h2 { color: #f0f6fc; border-bottom: 1px solid #30363d; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .finding-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; border-left: 4px solid #30363d; }
+        .finding-card.critical { border-left-color: #f85149; }
+        .finding-card.high { border-left-color: #f0883e; }
+        .finding-card.medium { border-left-color: #e3b341; }
+        .finding-card.low { border-left-color: #58a6ff; }
+        .finding-card.info { border-left-color: #3fb950; }
+        .finding-title { font-size: 1.1rem; font-weight: bold; color: #f0f6fc; margin-bottom: 0.5rem; }
+        .finding-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: bold; }
+        .badge.critical { background: #3d0a0a; color: #f85149; }
+        .badge.high { background: #3d1f0a; color: #f0883e; }
+        .badge.medium { background: #3d2e0a; color: #e3b341; }
+        .badge.low { background: #0a1f3d; color: #58a6ff; }
+        .badge.info { background: #0a2e1f; color: #3fb950; }
+        .finding-endpoint { font-family: monospace; background: #0d1117; padding: 0.5rem; border-radius: 4px; font-size: 0.85rem; color: #79c0ff; margin-bottom: 0.75rem; }
+        .finding-desc, .finding-evidence, .finding-remediation { font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .label { color: #8b949e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+        .evidence-box { background: #0d1117; border: 1px solid #30363d; border-radius: 4px; padding: 0.75rem; font-family: monospace; font-size: 0.8rem; white-space: pre-wrap; color: #e3b341; max-height: 200px; overflow-y: auto; }
+        .remediation-box { background: #0a2e1f; border: 1px solid #3fb950; border-radius: 4px; padding: 0.75rem; font-size: 0.85rem; color: #3fb950; }
+        footer { text-align: center; color: #8b949e; font-size: 0.8rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #30363d; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🔒 BAC-Lab Security Report</h1>
+        <div class="meta">
+            <div>Scan ID: <strong>891048ab</strong></div>
+            <div>Cible: <strong>https://juice-shop.herokuapp.com/#</strong></div>
+            <div>Date: 2026-03-19 02:34:34</div>
+            <div>Modules: idor_scanner, privesc_prober, jwt_analyzer, cors_tester, force_browser, csrf_detector</div>
+            <div>Durée: 285.9s</div>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+            
+            
+        
+        <div class="stat-card critical"><div class="stat-number">50</div><div class="stat-label">🔴 Critiques</div></div>
+        <div class="stat-card high"><div class="stat-number">27</div><div class="stat-label">🟠 Élevés</div></div>
+        <div class="stat-card medium"><div class="stat-number">30</div><div class="stat-label">🟡 Moyens</div></div>
+        <div class="stat-card low"><div class="stat-number">0</div><div class="stat-label">🔵 Faibles</div></div>
+        <div class="stat-card info"><div class="stat-number">0</div><div class="stat-label">🟢 Info</div></div>
+    </div>
+
+    
+    
+    
+    
+    <div class="findings-section">
+        <h2>📦 privesc_prober (2 findings)</h2>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Endpoint admin accessible anonymement: /dashboard/admin</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-306</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/dashboard/admin</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'endpoint admin '/dashboard/admin' est accessible SANS aucune authentification. N'importe qui sur Internet peut accéder aux fonctions d'administration sans se connecter.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 sans aucun token — <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter un middleware d'authentification globale sur toutes les routes /api/admin/*. Retourner 401 si aucun token.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Endpoint admin accessible anonymement: /manage/users</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-306</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/manage/users</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'endpoint admin '/manage/users' est accessible SANS aucune authentification. N'importe qui sur Internet peut accéder aux fonctions d'administration sans se connecter.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 sans aucun token — <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter un middleware d'authentification globale sur toutes les routes /api/admin/*. Retourner 401 si aucun token.</div>
+        </div>
+        
+    </div>
+    
+    
+    
+    
+    
+    <div class="findings-section">
+        <h2>📦 cors_tester (15 findings)</h2>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://evil.com' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/account/1</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://evil.com'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://evil.com' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/admin/users</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://evil.com'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://evil.com' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/auth/login</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://evil.com'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://attacker.lab' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/account/1</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://attacker.lab'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://attacker.lab' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/admin/users</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://attacker.lab'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://attacker.lab' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/auth/login</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://attacker.lab'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'null' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/account/1</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'null'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'null' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/admin/users</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'null'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'null' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/auth/login</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'null'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'http://localhost:9999' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/account/1</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'http://localhost:9999'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'http://localhost:9999' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/admin/users</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'http://localhost:9999'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'http://localhost:9999' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/auth/login</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'http://localhost:9999'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://bac-lab.vercel.app.evil.com' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/account/1</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://bac-lab.vercel.app.evil.com'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://bac-lab.vercel.app.evil.com' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/admin/users</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://bac-lab.vercel.app.evil.com'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">CORS: origin 'https://bac-lab.vercel.app.evil.com' reflété sans restrictions</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-346</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api/auth/login</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">L'API accepte les requêtes cross-origin depuis 'https://bac-lab.vercel.app.evil.com'. Sans credentials, l'impact est limité mais permet la lecture de données potentiellement sensibles.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">Access-Control-Allow-Origin: *</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'origin à votre domaine frontend uniquement.</div>
+        </div>
+        
+    </div>
+    
+    
+    
+    <div class="findings-section">
+        <h2>📦 force_browser (90 findings)</h2>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /.env → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.env</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/.env' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /.git/config → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.git/config</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/.git/config' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /.htaccess → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.htaccess</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/.htaccess' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /access.log → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/access.log</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/access.log' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /actuator → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/actuator</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/actuator' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.json → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.json' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.sql → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.sql' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.tar.gz → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.tar.gz</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.tar.gz' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.yaml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.yaml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.yaml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin.yml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin.yml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin.yml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin/ → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin/</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin/' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /administrator → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/administrator</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/administrator' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /admin~ → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/admin~</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/admin~' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /api-docs → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/api-docs</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/api-docs' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=utf-8
+Body (extrait): 
+<!-- HTML for static distribution bundle build -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  
+  <title>Swagger UI</title>
+  <link rel="stylesheet" type="text/css" href="./swa</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /app.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/app.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/app.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /app.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/app.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/app.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.json → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.json' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.sql → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.sql' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.tar.gz → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.tar.gz</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.tar.gz' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.yaml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.yaml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.yaml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup.yml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.yml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup.yml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /backup~ → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup~</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/backup~' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.json → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.json' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.sql → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.sql' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.tar.gz → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.tar.gz</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.tar.gz' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.yaml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.yaml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.yaml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config.yml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.yml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config.yml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /config~ → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config~</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/config~' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /console → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/console</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/console' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /database.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/database.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/database.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /database.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/database.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/database.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /database.sql → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/database.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/database.sql' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /db.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/db.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/db.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /db.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/db.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/db.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /debug → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/debug</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/debug' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /docker-compose.yml → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/docker-compose.yml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/docker-compose.yml' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /documents → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/documents</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/documents' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /dump.sql → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/dump.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/dump.sql' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Ne jamais stocker les backups dans le dossier web public.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /error.log → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/error.log</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/error.log' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /files → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/files</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/files' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /health → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/health</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/health' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /id_rsa → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/id_rsa</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/id_rsa' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /id_rsa.pub → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/id_rsa.pub</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/id_rsa.pub' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /info.php → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/info.php</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/info.php' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /log → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/log</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/log' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /logs → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/logs</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/logs' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /metrics → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/metrics</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/metrics' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/plain; version=0.0.4; charset=utf-8
+Body (extrait): # HELP file_uploads_count Total number of successful file uploads grouped by file type.
+# TYPE file_uploads_count counter
+
+# HELP file_upload_errors Total number of failed file uploads grouped by file</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /nginx.conf → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/nginx.conf</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/nginx.conf' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /openapi.json → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/openapi.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/openapi.json' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /package.json → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/package.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/package.json' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /phpinfo.php → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/phpinfo.php</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/phpinfo.php' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /server.bak → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/server.bak</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/server.bak' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /server.old → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/server.old</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/server.old' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /shell → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/shell</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/shell' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /status → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/status</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/status' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /swagger → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/swagger</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/swagger' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /swagger-ui → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/swagger-ui</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/swagger-ui' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /temp → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/temp</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/temp' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /terminal → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/terminal</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/terminal' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.HIGH">
+            <div class="finding-title">Force Browse: Non-Auth: /test.php → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.HIGH">HIGH</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/test.php</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/test.php' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /tmp → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/tmp</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/tmp' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.MEDIUM">
+            <div class="finding-title">Force Browse: Non-Auth: /uploads → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.MEDIUM">MEDIUM</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/uploads</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/uploads' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Restreindre l'accès à cette ressource via la configuration du serveur web.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /web.config → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/web.config</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/web.config' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer ce fichier de la racine web. Utiliser des variables d'environnement système.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Force Browse: Non-Auth: /wp-admin → HTTP 200</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-425</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/wp-admin</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le chemin '/wp-admin' est accessible sans authentification (HTTP 200). Cette ressource ne devrait pas être accessible dans ce contexte.</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Content-Type: text/html; charset=UTF-8
+Body (extrait): <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta c</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Implémenter une vérification de rôle admin sur cet endpoint.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.env</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.env</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.env' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.env de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.env.local</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.env.local</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.env.local' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.env.local de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.env.production</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.env.production</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.env.production' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.env.production de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /config.json</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/config.json' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /config.json de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /config.yaml</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/config.yaml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/config.yaml' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /config.yaml de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.git/config</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.git/config</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.git/config' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.git/config de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.git/HEAD</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.git/HEAD</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.git/HEAD' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.git/HEAD de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.git/COMMIT_EDITMSG</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.git/COMMIT_EDITMSG</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.git/COMMIT_EDITMSG' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.git/COMMIT_EDITMSG de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /package.json</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/package.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/package.json' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /package.json de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /package-lock.json</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/package-lock.json</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/package-lock.json' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /package-lock.json de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /docker-compose.yml</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/docker-compose.yml</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/docker-compose.yml' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /docker-compose.yml de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /Dockerfile</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/Dockerfile</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/Dockerfile' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /Dockerfile de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /.htpasswd</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/.htpasswd</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/.htpasswd' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /.htpasswd de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /id_rsa</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/id_rsa</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/id_rsa' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /id_rsa de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /backup.sql</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/backup.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/backup.sql' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /backup.sql de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+        <div class="finding-card Severity.CRITICAL">
+            <div class="finding-title">Fichier sensible exposé: /dump.sql</div>
+            <div class="finding-meta">
+                <span class="badge Severity.CRITICAL">CRITICAL</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">CWE-538</span>
+                <span class="badge" style="background:#1f2937; color:#9ca3af;">GET </span>
+            </div>
+            <div class="finding-endpoint">https://juice-shop.herokuapp.com/#/dump.sql</div>
+            <div class="label">Description</div>
+            <div class="finding-desc">Le fichier '/dump.sql' est accessible publiquement et contient des données potentiellement sensibles (passwords, keys, secrets).</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Evidence</div>
+            <div class="evidence-box">HTTP 200 — Fichier accessible sans auth
+Contenu: <!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>OWASP Juice Shop</title>
+  <meta name="description" content="Probably the most modern and sophisticated insecure web application">
+  <meta name="viewport" content="width=devic</div>
+            
+            <div class="label" style="margin-top:0.75rem;">Remédiation</div>
+            <div class="remediation-box">Supprimer /dump.sql de la racine web. Configurer nginx/apache pour interdire l'accès aux fichiers cachés. Ne jamais committer de fichiers .env dans git.</div>
+        </div>
+        
+    </div>
+    
+    
+    
+    
+
+    <footer>
+        BAC-Lab Security Platform — PFE Cybersécurité — OWASP A01:2025 — Usage académique
+    </footer>
+</div>
+</body>
+</html>

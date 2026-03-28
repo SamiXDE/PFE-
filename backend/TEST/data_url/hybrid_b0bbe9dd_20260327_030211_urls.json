@@ -1,0 +1,30 @@
+{
+  "scan_id": "hybrid_b0bbe9dd",
+  "timestamp": "20260327_030211",
+  "target_url": "https://project-sahara-traveling.vercel.app",
+  "discovery_phase": {
+    "total_discovered": 1,
+    "total_validated": 1,
+    "discovered_urls": [
+      "https://project-sahara-traveling.vercel.app/"
+    ],
+    "validated_endpoints": [
+      {
+        "url": "https://project-sahara-traveling.vercel.app/",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  },
+  "simple_scan_targets": {
+    "base_urls": [
+      "https://project-sahara-traveling.vercel.app/"
+    ],
+    "api_endpoints": [
+      "https://project-sahara-traveling.vercel.app/"
+    ],
+    "all_urls": [
+      "https://project-sahara-traveling.vercel.app/"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "target": {
+    "url": "https://project-sahara-traveling.vercel.app",
+    "technology": {
+      "framework": null,
+      "server": "Vercel",
+      "language": "Node.js"
+    },
+    "api_prefix_detected": ""
+  },
+  "recon": {
+    "urls_discovered": 1,
+    "sources": {
+      "crawler": 1,
+      "sitemap": 0,
+      "openapi": 0,
+      "js_parser": 0
+    },
+    "urls_validated": 1,
+    "urls_excluded": 0,
+    "duration_seconds": 0.0
+  },
+  "scan": {
+    "endpoints_tested": 1,
+    "findings": [
+      {
+        "id": "HEADERS-001",
+        "severity": "medium",
+        "title": "Missing security headers",
+        "endpoint": "/",
+        "method": "GET",
+        "parameter": null,
+        "payload": null,
+        "evidence": "Missing: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy",
+        "cvss_score": 5.3,
+        "remediation": "Add standard security headers (CSP, HSTS, XFO, XCTO, etc.).",
+        "cwe_id": "CWE-693",
+        "timestamp": "2026-03-27T02:04:59.221310+00:00"
+      }
+    ],
+    "summary": {
+      "total_findings": 1,
+      "by_severity": {
+        "medium": 1
+      },
+      "risk_score": 5.0
+    },
+    "duration_seconds": 0.0
+  },
+  "metadata": {
+    "scanner_version": "1.0.0",
+    "total_requests": 7,
+    "started_at": "",
+    "completed_at": ""
+  }
+}

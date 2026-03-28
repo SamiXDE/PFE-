@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_b2e67fc148d3",
+  "status": "completed",
+  "target_url": "https://ecampus-ests.uca.ma/",
+  "scan_type": "custom",
+  "started_at": "2026-03-28T01:48:24.354610",
+  "completed_at": "2026-03-28T01:49:37.251786",
+  "pid": null,
+  "result_file": "orchestrator_29cfc29a_20260328_014937.json",
+  "error": null
+}

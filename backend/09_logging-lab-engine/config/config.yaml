@@ -1,0 +1,117 @@
+# ============================================================
+# Logging-Lab Engine — Configuration principale
+# A09:2025 Security Logging & Alerting Failures
+# ============================================================
+
+target:
+  base_url:    "http://localhost:3000"
+  ip_address:  "127.0.0.1"
+  timeout:     10
+  max_retries: 3
+  verify_ssl:  false
+
+scan:
+  delay_between_requests: 0.1
+  max_concurrent: 5
+  user_agent: "Logging-Lab-Scanner/1.0 (Academic Security Research)"
+  default_credentials:
+    - username: "alice"
+      password: "${ALICE_PASSWORD:-password123}"
+    - username: "bob"
+      password: "${BOB_PASSWORD:-password123}"
+    - username: "admin"
+      password: "${ADMIN_PASSWORD:-admin123}"
+  invalid_credentials:
+    - username: "alice"
+      password: "wrongpass"
+    - username: "admin"
+      password: "wrongpass"
+    - username: "root"
+      password: "root"
+
+modules:
+  # Log Injection
+  log_injection_endpoints:
+    - "/auth/login"
+    - "/user/update"
+    - "/search"
+    - "/feedback"
+    - "/contact"
+
+  # Sensitive Data
+  sensitive_log_endpoints:
+    - "/logs"
+    - "/logs"
+    - "/admin/logs"
+    - "/admin/logs"
+    - "/actuator/logfile"
+    - "/debug/logs"
+
+  # Insufficient Logging — événements à vérifier
+  security_events_to_verify:
+    - name: "failed_login"
+      endpoint: "/auth/login"
+      method: "POST"
+    - name: "admin_access"
+      endpoint: "/admin/users"
+      method: "GET"
+    - name: "password_change"
+      endpoint: "/password/change"
+      method: "POST"
+    - name: "data_export"
+      endpoint: "/admin/export"
+      method: "GET"
+
+  # Alert Thresholds
+  brute_force_attempts: 20
+  brute_force_window_seconds: 30
+
+  # Audit Trail
+  audit_endpoints:
+    - "/audit"
+    - "/audit-log"
+    - "/admin/audit"
+    - "/events"
+    - "/history"
+
+  critical_actions_for_audit:
+    - action: "user_created"
+      endpoint: "/auth/register"
+      method: "POST"
+    - action: "transfer"
+      endpoint: "/transfer"
+      method: "POST"
+    - action: "password_change"
+      endpoint: "/password/change"
+      method: "POST"
+
+  # Log Exposure
+  log_exposure_paths:
+    - "/logs"
+    - "/log"
+    - "/logs/app.log"
+    - "/logs/error.log"
+    - "/logs"
+    - "/debug"
+    - "/actuator/logfile"
+    - "/actuator/httptrace"
+    - "/debug/logs"
+    - "/.logs"
+
+  # Honeytokens
+  honeytoken_endpoints:
+    - "/admin/secret"
+    - "/internal/config"
+    - "/private/keys"
+    - "/debug/credentials"
+
+output:
+  results_dir: "results"
+  log_file:    "logs/engine.log"
+  json_output: false
+  log_level:   "INFO"
+
+backend:
+  enabled:   false
+  base_url:  "http://localhost:8000"
+  api_token: ""
