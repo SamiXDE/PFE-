@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(.venv\\scripts\\python.exe *)",
+      "Bash(powershell *)",
+      "Bash(start *)"
+    ]
+  },
+  "$version": 3
+}

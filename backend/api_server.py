@@ -7,7 +7,6 @@
 ╚══════════════════════════════════════════════════════════════════╝
 """
 
-from __future__ import annotations
 
 import json
 import os
@@ -28,6 +27,8 @@ import uvicorn
 BASE_DIR = Path(__file__).parent
 RESULTS_DIR = BASE_DIR / "orchestrator_results"
 DATA_DIR    = BASE_DIR / "data"
+ATTACK_SURFACE_DIR = DATA_DIR / "attack_surface"
+ATTACK_SURFACE_DIR.mkdir(parents=True, exist_ok=True)
 PORT = int(os.getenv("API_PORT", 8000))
 
 # Sous-dossiers organisés
@@ -52,6 +53,8 @@ app = FastAPI(
     description="API pour les résultats de scans de sécurité",
     version="2.0.0"
 )
+
+# ─── Enregistrement des routes Attack Surface ─────────────────────
 
 # CORS
 app.add_middleware(
@@ -148,6 +151,56 @@ class ScanStatusResponse(BaseModel):
     total_findings: Optional[int] = None
     result_file: Optional[str] = None
 
+# ─── Modèles Pydantic pour Attack Surface ─────────────────────────
+class AttackSurfaceScanRequest(BaseModel):
+    domain: str
+    scan_ports: Optional[bool] = True
+    scan_tech: Optional[bool] = True
+
+class AttackSurfaceStatusResponse(BaseModel):
+    scan_id: str
+    status: str  # queued, running, completed, failed
+    domain: str
+    started_at: str
+    completed_at: Optional[str] = None
+    result_file: Optional[str] = None
+    error: Optional[str] = None
+
+class SubdomainItem(BaseModel):
+    subdomain: str
+    ip: Optional[str]
+    status: str
+    http_status: Optional[int]
+    title: Optional[str]
+    technologies: List[str]
+    open_ports: List[int]
+    risk_level: str
+
+class PortItem(BaseModel):
+    port: int
+    protocol: str
+    state: str
+    service: str
+    risk: str
+
+class TechnologyItem(BaseModel):
+    name: str
+    version: Optional[str]
+    category: str
+    risk: str
+
+class AttackSurfaceReportResponse(BaseModel):
+    scan_id: str
+    domain: str
+    status: str
+    started_at: str
+    completed_at: Optional[str]
+    summary: Dict[str, Any]
+    subdomains: List[SubdomainItem]
+    ip_addresses: Dict[str, Any]
+    open_ports: List[PortItem]
+    technologies: List[TechnologyItem]
+
 # ─── Utilitaires : lecture/écriture JSON  ─────────────────────────
 def _read_json(path: Path, default: Any = None) -> Any:
     """Lit un fichier JSON, retourne default si absent ou corrompu."""
@@ -181,6 +234,9 @@ def slugify_url(url: str) -> str:
     # Limiter la longueur et supprimer les underscores consécutifs
     s = re.sub(r'_+', '_', s).strip('_')
     return s if s else "unknown_target"
+
+def slugify_domain(domain: str) -> str:
+    return domain.replace(".", "_").replace(":", "_")
 
 # ─── Utilitaires : Scans ──────────────────────────────────────────
 def load_scan_results() -> List[Dict]:
@@ -695,6 +751,51 @@ async def mark_all_alerts_read():
         a["read"] = True
     save_alerts(alerts)
     return {"message": "Toutes les alertes marquées comme lues"}
+
+# ─── Attack Surface Endpoints ─────────────────────────────────────
+
+from attack_surface_api import (
+    AttackSurfaceScanRequest,
+    AttackSurfaceStatusResponse,
+    SubdomainItem,
+    PortItem,
+    TechnologyItem,
+    AttackSurfaceReportResponse,
+    load_attack_surface_scans,
+    trigger_attack_surface_scan,
+    get_attack_surface_scan,
+    get_attack_surface_status,
+    get_attack_surface_by_domain,
+    delete_attack_surface_scan
+)
+
+@app.post("/api/attack-surface/scan")
+async def api_trigger_attack_surface_scan(request: AttackSurfaceScanRequest, background_tasks: BackgroundTasks):
+    return await trigger_attack_surface_scan(request, background_tasks)
+
+
+
+@app.get("/api/attack-surface")
+async def api_get_attack_surface_scans():
+    return load_attack_surface_scans()
+
+@app.get("/api/attack-surface/{scan_id}")
+async def api_get_attack_surface_scan(scan_id: str):
+    return get_attack_surface_scan(scan_id)
+
+@app.get("/api/attack-surface/{scan_id}/status", response_model=AttackSurfaceStatusResponse)
+async def api_get_attack_surface_status(scan_id: str):
+    return get_attack_surface_status(scan_id)
+
+@app.get("/api/attack-surface/domain/{domain}")
+async def api_get_attack_surface_by_domain(domain: str):
+    return get_attack_surface_by_domain(domain)
+
+@app.delete("/api/attack-surface/{scan_id}")
+async def api_delete_attack_surface_scan(scan_id: str):
+    return delete_attack_surface_scan(scan_id)
+
+
 
 # ─── Démarrage ────────────────────────────────────────────────────
 if __name__ == "__main__":

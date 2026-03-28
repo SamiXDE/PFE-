@@ -1,0 +1,9 @@
+{
+  "scan_id": "as_14af59953ac6",
+  "status": "completed",
+  "domain": "www.ultrapc.ma",
+  "started_at": "2026-03-28T22:05:34.245084",
+  "completed_at": "2026-03-28T22:05:42.102081",
+  "result_file": "attack_surface_as_14af59953ac6.json",
+  "error": null
+}

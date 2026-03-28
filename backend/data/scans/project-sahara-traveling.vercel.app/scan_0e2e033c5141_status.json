@@ -1,0 +1,12 @@
+{
+  "scan_id": "scan_0e2e033c5141",
+  "status": "completed",
+  "target_url": "https://project-sahara-traveling.vercel.app/",
+  "target_folder": "C:\\Users\\houss\\Desktop\\Pentest-Assistant_v2.0.0\\backend\\data\\scans\\project-sahara-traveling.vercel.app",
+  "scan_type": "quick",
+  "started_at": "2026-03-28T18:49:10.084669",
+  "completed_at": "2026-03-28T18:49:10.443930",
+  "pid": null,
+  "result_file": null,
+  "error": null
+}

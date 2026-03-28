@@ -1,5 +1,95 @@
 [
   {
+    "id": "a_12326f10",
+    "type": "success",
+    "title": "Scan terminé",
+    "message": "Scan sur https://www.ultrapc.ma/ terminé — rapport disponible.",
+    "timestamp": "2026-03-28T21:30:03.850777",
+    "read": false,
+    "source": "Scan scan_a73444b"
+  },
+  {
+    "id": "a_be84327d",
+    "type": "info",
+    "title": "Scan démarré",
+    "message": "Scan custom lancé sur https://www.ultrapc.ma/.",
+    "timestamp": "2026-03-28T21:25:42.715949",
+    "read": false,
+    "source": "Scan scan_a73444b"
+  },
+  {
+    "id": "a_bac499e1",
+    "type": "info",
+    "title": "Scan terminé",
+    "message": "Scan sur https://www.ultrapc.ma/ terminé (aucune vulnérabilité détectée).",
+    "timestamp": "2026-03-28T18:54:13.470122",
+    "read": false,
+    "source": "Scan scan_75e9448"
+  },
+  {
+    "id": "a_0c4c802a",
+    "type": "info",
+    "title": "Scan démarré",
+    "message": "Scan custom lancé sur https://www.ultrapc.ma/.",
+    "timestamp": "2026-03-28T18:54:12.504695",
+    "read": false,
+    "source": "Scan scan_75e9448"
+  },
+  {
+    "id": "a_c8021cae",
+    "type": "info",
+    "title": "Scan terminé",
+    "message": "Scan sur https://www.ultrapc.ma/ terminé (aucune vulnérabilité détectée).",
+    "timestamp": "2026-03-28T18:50:04.784805",
+    "read": false,
+    "source": "Scan scan_553f663"
+  },
+  {
+    "id": "a_5fb30fc3",
+    "type": "info",
+    "title": "Scan démarré",
+    "message": "Scan custom lancé sur https://www.ultrapc.ma/.",
+    "timestamp": "2026-03-28T18:50:04.440205",
+    "read": false,
+    "source": "Scan scan_553f663"
+  },
+  {
+    "id": "a_b1dbfb75",
+    "type": "info",
+    "title": "Scan terminé",
+    "message": "Scan sur https://www.ultrapc.ma/ terminé (aucune vulnérabilité détectée).",
+    "timestamp": "2026-03-28T18:49:28.669081",
+    "read": false,
+    "source": "Scan scan_0bfcb8f"
+  },
+  {
+    "id": "a_1872bbd4",
+    "type": "info",
+    "title": "Scan démarré",
+    "message": "Scan quick lancé sur https://www.ultrapc.ma/.",
+    "timestamp": "2026-03-28T18:49:28.321808",
+    "read": false,
+    "source": "Scan scan_0bfcb8f"
+  },
+  {
+    "id": "a_0277080b",
+    "type": "info",
+    "title": "Scan terminé",
+    "message": "Scan sur https://project-sahara-traveling.vercel.app/ terminé (aucune vulnérabilité détectée).",
+    "timestamp": "2026-03-28T18:49:10.485866",
+    "read": false,
+    "source": "Scan scan_0e2e033"
+  },
+  {
+    "id": "a_990c34d1",
+    "type": "info",
+    "title": "Scan démarré",
+    "message": "Scan quick lancé sur https://project-sahara-traveling.vercel.app/.",
+    "timestamp": "2026-03-28T18:49:10.088043",
+    "read": false,
+    "source": "Scan scan_0e2e033"
+  },
+  {
     "id": "a_7143809b",
     "type": "info",
     "title": "Scan démarré",

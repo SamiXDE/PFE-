@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFE Security Orchestrator — Rapport 356a1eed</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0d1117; color: #f3f4f6; padding: 32px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { color: #06b6d4; font-size: 28px; margin-bottom: 8px; }
+  h2 { color: #e5e7eb; font-size: 20px; margin: 32px 0 16px; border-bottom: 1px solid #374151; padding-bottom: 8px; }
+  .header { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .stats { display:grid; grid-template-columns: repeat(5, 1fr); gap:16px; margin:24px 0; }
+  .stat-card { background:#1f2937; padding:20px; border-radius:12px; text-align:center; border:1px solid #374151; }
+  .stat-card .num { font-size:36px; font-weight:bold; }
+  .stat-card .label { color:#9ca3af; font-size:13px; margin-top:4px; }
+  .meta { background:#1f2937; padding:20px; border-radius:8px; margin:24px 0; }
+  .meta p { margin:8px 0; color:#d1d5db; } .meta strong { color:#9ca3af; }
+  .engine-summary { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin:20px 0; }
+  .engine-card { background:#1f2937; border:1px solid #374151; border-radius:12px; padding:20px; }
+  .engine-card h3 { color:#06b6d4; margin-bottom:12px; }
+  .engine-card .badge { display:inline-block; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:bold; margin-right:4px; }
+  code { background:#374151; padding:2px 6px; border-radius:3px; font-family:monospace; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <h1>🛡️ PFE Security Orchestrator — Rapport Unifié</h1>
+  <p style="color:#9ca3af;">OWASP Top 10 2025 — A01 + A08 + A09 — PFE Cybersécurité</p>
+</div>
+
+<div class="meta">
+  <p><strong>Scan ID :</strong> 356a1eed</p>
+  <p><strong>Cible :</strong> <code>https://www.ultrapc.ma/</code></p>
+  <p><strong>Démarré :</strong> 2026-03-28T20:25:43</p>
+  <p><strong>Terminé :</strong> 2026-03-28T20:30:03</p>
+  <p><strong>Moteurs :</strong> 1 moteurs | 17 modules</p>
+  <p><strong>Score de risque :</strong> <span style="color:#22c55e;font-weight:bold;">4.11/10</span></p>
+</div>
+
+<h2>📊 Résumé par Sévérité</h2>
+<div class="stats">
+  <div class="stat-card"><div class="num" style="color:#dc2626;">0</div><div class="label">🔴 Critical</div></div>
+  <div class="stat-card"><div class="num" style="color:#ea580c;">20</div><div class="label">🟠 High</div></div>
+  <div class="stat-card"><div class="num" style="color:#ca8a04;">8</div><div class="label">🟡 Medium</div></div>
+  <div class="stat-card"><div class="num" style="color:#2563eb;">27</div><div class="label">🔵 Low</div></div>
+  <div class="stat-card"><div class="num" style="color:#0891b2;">0</div><div class="label">⚪ Info</div></div>
+</div>
+
+<h2>🔧 Résumé par Moteur</h2>
+<div class="engine-summary">
+
+  <div class="engine-card">
+    <h3>Misconfiguration</h3>
+    <p style="color:#9ca3af;font-size:13px;">A02:2025</p>
+    <p style="margin:8px 0;"><span style="color:#22c55e;font-weight:bold;">● COMPLETED</span></p>
+    <p>55 findings | 17 modules | 260726ms</p>
+    <div style="margin-top:8px;">
+      <span class="badge" style="background:#3d0a0a;color:#f85149;">🔴 0</span>
+      <span class="badge" style="background:#3d1f0a;color:#f0883e;">🟠 20</span>
+      <span class="badge" style="background:#3d2e0a;color:#e3b341;">🟡 8</span>
+      <span class="badge" style="background:#0a1f3d;color:#58a6ff;">🔵 27</span>
+    </div>
+    
+  </div>
+</div>
+
+<h2>🔍 Findings Détaillés (55)</h2>
+
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Open TCP ports detected</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Port_Scanner_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">One or more reachable ports increase the exposed attack surface.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">[21, 25, 80, 110, 143, 443, 465, 587, 993, 995, 3306, 8095, 8945, 8955]</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Close unused ports and restrict access through firewall/allowlists or network segmentation.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Default/common services exposed</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Default_Services_Detection
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Common network services are exposed; some may be misconfigured or unnecessary.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">21/FTP, 25/SMTP, 80/HTTP, 110/POP3, 143/IMAP, 443/HTTPS, 3306/MySQL</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict exposure with firewall/VPN, disable unused services, and harden authentication/configuration.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Network services exposed</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Open_Services_Exposure
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Unnecessary exposure increases attack surface.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">[21, 25, 80, 110, 143, 443, 3306]</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict access and harden/decommission unused services.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Information leakage via banners</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Banner_Analysis
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Service banners may disclose versions or debug hints, helping attackers target known vulnerabilities.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">[{'port': 25, 'service': 'SMTP', 'banner': '220 static.207.138.76.144.clients.your-server.de\r\n500 unrecognized command\r\n', 'version_hint': True, 'debug_hint': False}, {'port': 3306, 'service': 'MySQL', 'banner': '\\\x00\x00\x00\n11.4.7-MariaDB-deb12-log\x00$��\x00-pkJoobz\x00���\x02\x00��\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00bYvg"p0&lt;~&?J\x00mysql_native_password\x00', 'version_hint': True, 'debug_hint': False}]</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Minimize banner/version exposure and disable debug information on network services.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Legacy/file-sharing services exposed</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_SMB_FTP_Etc_Detection
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Legacy services (Telnet/SMB/FTP) can increase risk of plaintext auth, data exposure, and lateral movement.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">21/FTP banner=220 Welcome! Please note that all activity is logged.
+</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable unused legacy services and restrict access via firewall/VPN/allowlists; enforce strong authentication and modern protocols.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Information disclosure via header: Server</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Server header exposes technology stack information.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Server: nginx</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Remove or obfuscate technology fingerprinting headers at the web server level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Content-Security-Policy</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing CSP can enable XSS and content injection.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Content-Security-Policy' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Strict-Transport-Security</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing HSTS can allow SSL stripping on HTTPS sites.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Strict-Transport-Security' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: X-Frame-Options</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing X-Frame-Options can enable clickjacking.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'X-Frame-Options' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: X-Content-Type-Options</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing X-Content-Type-Options can allow MIME sniffing.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'X-Content-Type-Options' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Referrer-Policy</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing Referrer-Policy can leak sensitive URLs via referrer.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Referrer-Policy' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Permissions-Policy</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing Permissions-Policy may allow unnecessary browser features.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Permissions-Policy' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: X-XSS-Protection</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing X-XSS-Protection leaves older browsers vulnerable to XSS.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'X-XSS-Protection' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Cross-Origin-Embedder-Policy</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing COEP can expose resources via cross-origin.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Cross-Origin-Embedder-Policy' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Cross-Origin-Opener-Policy</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing COOP can leak data via window references.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Cross-Origin-Opener-Policy' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Missing security header: Cross-Origin-Resource-Policy</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Headers_Security_Check
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Missing CORP may allow unauthorized resource embedding.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">Response headers do not include 'Cross-Origin-Resource-Policy' (status=200)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Configure recommended security headers at the web server / reverse proxy level.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Cookie missing SameSite attribute</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Cookie_Flags_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Cookies without SameSite attribute are vulnerable to CSRF attacks.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PHPSESSID: PHPSESSID=pfd93vceh194vb1dgkkg66gs68; expires=Mon, 13-Jul-2082 16:55:00 GMT; Max-Age=1776457650; path=/; secure; HttpOnly</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Set the SameSite attribute for cookies to mitigate CSRF risks.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Cookie missing SameSite attribute</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Cookie_Flags_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Cookies without SameSite attribute are vulnerable to CSRF attacks.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PrestaShop-fb16828fa8140d1bfeaf31541ed65f2b: PrestaShop-fb16828fa8140d1bfeaf31541ed65f2b=def5020042f1d5a59132f08ca7e5cf3f09c911af14b964f48420320ec5d9dba3bdd242a0add93ed923be96a975888c3bc7e6330986c6d6a4c2b5e0ed0c797728470dc98a13fab893c541bb162b98bcfd0285de06a2a0951defe9b54501edb1d9e40371bdd644e8fa2398a13d71c48029fd7458ee495206e38afc9515d7f88ed76d9db7b93ca5099929c862ad150f3d5b1bc651d34dcc7178eef4e1f3c0ccbc898306d8a617fe234283c8189326a38ff998761c29e798b291085cbd42586aee0777b83cfbd4181efa2dab7ee2f4786bf1531bb93cc6a021d970a56d9e3804ece53adb725b
+...&lt;truncated&gt;...</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Set the SameSite attribute for cookies to mitigate CSRF risks.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Cookie missing SameSite attribute</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Cookie_Flags_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Cookies without SameSite attribute are vulnerable to CSRF attacks.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PrestaShop-fb16828fa8140d1bfeaf31541ed65f2b: PrestaShop-fb16828fa8140d1bfeaf31541ed65f2b=def5020069666cac64b7b84c9aa1772bc4e104fb68aead2980c2ab47df6e2676c775f89fbeedc5ca3221b9cea3e6caa92b36fd1517a47e24a7dcaf022b84ae00fa4d306573f12f4718d1a39c076732d344fa9ea4495ad64d3b516f8953e1700d3a1267403de460915c3eb3c4b97cdeb3b0c023a232443409bf313ceedcc5e2b5893e7d32a0020d9008cc5383f77961f98dbe981ca1931aea18236c5aba675d5c021e6abf1d83d14976b76603e17d3bafe755088e9172650e63b4073af179cc51305e9ec9de125b38e8771212fcfab18898471eee4a903e8536da0b4ed7f2d2910204cff6
+...&lt;truncated&gt;...</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Set the SameSite attribute for cookies to mitigate CSRF risks.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PUT method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PUT https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PUT method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PUT https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PUT method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PUT https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">DELETE method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">DELETE https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">DELETE method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">DELETE https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">DELETE method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">DELETE https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PATCH method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PATCH https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PATCH method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PATCH https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PATCH method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PATCH https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PROPFIND method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PROPFIND https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PROPFIND method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PROPFIND https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PROPFIND method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PROPFIND https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PROPPATCH method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PROPPATCH https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PROPPATCH method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PROPPATCH https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">PROPPATCH method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">PROPPATCH https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">MKCOL method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">MKCOL https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">MKCOL method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">MKCOL https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">MKCOL method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">MKCOL https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">COPY method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">COPY https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">COPY method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">COPY https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">COPY method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">COPY https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">MOVE method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">MOVE https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">MOVE method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">MOVE https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">MOVE method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">MOVE https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">LOCK method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">LOCK https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">LOCK method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">LOCK https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">LOCK method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">LOCK https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">UNLOCK method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">UNLOCK https://www.ultrapc.ma/ =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ea580c; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">UNLOCK method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ea580c; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">HIGH</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">UNLOCK https://www.ultrapc.ma/upload =&gt; 206 (Request accepted)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">UNLOCK method appears enabled</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_HTTP_Methods_Aggressive
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Potential XST / upload / overwrite / proxy abuse depending on method and endpoint.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">UNLOCK https://www.ultrapc.ma/api =&gt; 401 (Protected by auth/ACL)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable dangerous methods when not necessary (TRACE/PUT/DELETE/CONNECT) and restrict at the web server/reverse proxy.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Interesting/common endpoint discovered</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Common_Directories_Fuzzing
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Protected endpoint still increases attack surface and should be restricted.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">GET https://www.ultrapc.ma/server-status =&gt; 403 (final=https://www.ultrapc.ma/server-status, ct=text/html, bytes=2641)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict access (VPN/allowlists), disable debug endpoints, and remove unused routes.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Interesting/common endpoint discovered</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Common_Directories_Fuzzing
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Protected endpoint still increases attack surface and should be restricted.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">GET https://www.ultrapc.ma/docs/ =&gt; 403 (final=https://www.ultrapc.ma/docs/, ct=text/html, bytes=2641)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict access (VPN/allowlists), disable debug endpoints, and remove unused routes.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Interesting/common endpoint discovered</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Common_Directories_Fuzzing
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Protected endpoint still increases attack surface and should be restricted.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">GET https://www.ultrapc.ma/config/ =&gt; 403 (final=https://www.ultrapc.ma/config/, ct=text/html, bytes=2641)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict access (VPN/allowlists), disable debug endpoints, and remove unused routes.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Interesting/common endpoint discovered</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#2563eb; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">LOW</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Common_Directories_Fuzzing
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Protected endpoint still increases attack surface and should be restricted.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">GET https://www.ultrapc.ma/.well-known/ =&gt; 403 (final=https://www.ultrapc.ma/.well-known/, ct=text/html, bytes=2641)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict access (VPN/allowlists), disable debug endpoints, and remove unused routes.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">Interesting/common endpoint discovered</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_Common_Directories_Fuzzing
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Exposed admin/debug endpoints increase attack surface.</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">GET https://www.ultrapc.ma/robots.txt =&gt; 200 (final=https://www.ultrapc.ma/robots.txt, ct=text/plain, bytes=3243)</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Restrict access (VPN/allowlists), disable debug endpoints, and remove unused routes.</p>
+            </div>
+            <div class="finding" style="border-left: 4px solid #ca8a04; margin: 16px 0; padding: 16px; background: #1f2937; border-radius: 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="color:#f3f4f6; margin:0; font-size:16px;">XXE indicators detected (best-effort)</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="background:#ca8a04; color:white; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold;">MEDIUM</span>
+                  <span style="background:#1e3a5f; color:#60a5fa; padding:2px 10px; border-radius:12px; font-size:11px;">A02:2025</span>
+                </div>
+              </div>
+              <p style="color:#9ca3af; margin:8px 0 4px; font-size:13px;">
+                <strong style="color:#6b7280;">Engine:</strong> misconfiguration
+                | <strong style="color:#6b7280;">Module:</strong> A02_XXE_Probing
+                | <strong style="color:#6b7280;">CWE:</strong> None
+                | <strong style="color:#6b7280;">CVSS:</strong> None
+              </p>
+              <p style="color:#d1d5db; margin:8px 0;">Possible insecure XML parser configuration (external entities/DTDs).</p>
+              <p style="color:#9ca3af; margin:4px 0;">
+                <strong style="color:#6b7280;">Endpoint:</strong>
+                <code style="color:#60a5fa; background:#111827; padding:2px 6px; border-radius:3px;">https://www.ultrapc.ma/</code>
+              </p>
+              <details><summary style="color:#6b7280;cursor:pointer;margin-top:8px;">🔍 Evidence</summary><pre style="background:#111827;color:#86efac;padding:12px;border-radius:4px;overflow-x:auto;font-size:12px;margin-top:4px;">https://www.ultrapc.ma/xml (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/xml (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/xml (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/xml (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/xml (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/xml (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/xml (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/xml (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/xml (php_wrapper) shows XML parser errors
+https://www.ultrapc.ma/soap (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/soap (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/soap (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/soap (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/soap (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/soap (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/soap (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/soap (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/soap (php_wrapper) shows XML parser errors
+https://www.ultrapc.ma/ws (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/ws (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/ws (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/ws (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/ws (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/ws (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/ws (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/ws (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/ws (php_wrapper) shows XML parser errors
+https://www.ultrapc.ma/rest (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/rest (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/rest (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/rest (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/rest (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/rest (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/rest (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/rest (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/rest (php_wrapper) shows XML parser errors
+https://www.ultrapc.ma/service (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/service (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/service (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/service (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/service (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/service (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/service (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/service (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/service (php_wrapper) shows XML parser errors
+https://www.ultrapc.ma/services (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/services (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/services (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/services (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/services (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/services (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/services (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/services (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/services (php_wrapper) shows XML parser errors
+https://www.ultrapc.ma/rpc (basic_entity) shows XML parser errors
+https://www.ultrapc.ma/rpc (external_entity_file) shows XML parser errors
+https://www.ultrapc.ma/rpc (external_entity_windows) shows XML parser errors
+https://www.ultrapc.ma/rpc (parameter_entity) shows XML parser errors
+https://www.ultrapc.ma/rpc (billion_laughs) shows XML parser errors
+https://www.ultrapc.ma/rpc (utf7_bypass) shows XML parser errors
+https://www.ultrapc.ma/rpc (soap_xxe) shows XML parser errors
+https://www.ultrapc.ma/rpc (expect_wrapper) shows XML parser errors
+https://www.ultrapc.ma/rpc (php_wrapper) shows XML parser errors</pre></details>
+              <p style="color:#4ade80; margin:8px 0;"><strong>Remédiation:</strong> Disable DTD/external entities, use hardened XML parsers, and validate XML inputs.</p>
+            </div>
+
+<footer style="margin-top:64px; text-align:center; color:#4b5563; font-size:13px; border-top:1px solid #374151; padding-top:16px;">
+  Généré par PFE Security Orchestrator v1.0 — OWASP Top 10 2025 — Usage académique uniquement
+</footer>
+</div>
+</body>
+</html>
