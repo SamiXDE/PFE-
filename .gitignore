@@ -80,3 +80,6 @@ Desktop.ini
 
 # --- Divers ---
 *.local
+
+# --- Sorties pentest / orchestrateur (générées localement) ---
+orchestrator_results/
