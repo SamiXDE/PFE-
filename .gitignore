@@ -1,5 +1,6 @@
 # --- Python ---
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 *.so
@@ -80,3 +81,6 @@ Desktop.ini
 
 # --- Divers ---
 *.local
+
+# --- Sorties pentest / orchestrateur (générées localement) ---
+orchestrator_results/
