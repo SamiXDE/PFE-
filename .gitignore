@@ -81,6 +81,8 @@ Desktop.ini
 
 # --- Divers ---
 *.local
+cookies.txt
+pentest_assistant.db
 
 # --- Sorties pentest / orchestrateur (générées localement) ---
 orchestrator_results/
