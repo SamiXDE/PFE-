@@ -37,6 +37,10 @@ class OrchestratorConfig:
         "logging",
         "misconfiguration",
         "sqli",
+        "exception_lab",
+        "supply_chain_lab",
+        "crypto_lab",
+        "auth_lab",
     ])
 
     # Credentials de test (partagés)
@@ -52,13 +56,17 @@ class OrchestratorConfig:
     json_output:      bool = True
     html_output:      bool = True
 
-    # Chemins des moteurs (relatifs à la racine du projet)
+    # Chemins des moteurs (relatifs à la racine backend/)
     engine_paths: dict[str, str] = field(default_factory=lambda: {
         "broken_access":    "01_files_brocken acces",
         "integrity":        "08_integrity-lab-engine",
         "logging":          "09_logging-lab-engine",
         "misconfiguration": "02_misConfiguration",
         "sqli":             "A05_sql_injection",
+        "exception_lab":    "pentest-assistant/exception-lab/engine",
+        "supply_chain_lab": "pentest-assistant/supply-chain-lab/engine",
+        "crypto_lab":       "pentest-assistant/crypto-lab-improved/engine",
+        "auth_lab":         "pentest-assistant/auth-lab/engine",
     })
 
 
@@ -112,13 +120,12 @@ def load_orchestrator_config(
     if os.getenv("ENGINES_ENABLED"):
         config.engines_enabled = os.environ["ENGINES_ENABLED"].split(",")
 
-    # Résoudre les chemins des moteurs en absolu
-    engine_paths_raw = raw.get("engine_paths", {})
+    # Fusionner chemins YAML + défauts (permet d’ajouter de nouveaux moteurs dans le YAML)
     default_paths = OrchestratorConfig().engine_paths
-    config.engine_paths = {
-        name: engine_paths_raw.get(name, default_paths.get(name, name))
-        for name in default_paths
-    }
+    merged = dict(default_paths)
+    if raw.get("engine_paths"):
+        merged.update(raw["engine_paths"])
+    config.engine_paths = merged
 
     return config
 

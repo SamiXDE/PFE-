@@ -12,7 +12,10 @@ import uuid
 from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Any, Optional
-from fastapi import FastAPI, HTTPException, BackgroundTasks
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Depends
+from sqlalchemy.orm import Session
+from basedonnee.db import get_db
+from basedonnee.models import AttackSurfaceScan
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
@@ -119,16 +122,35 @@ def slugify_domain(domain: str) -> str:
     return domain.replace(".", "_").replace(":", "_")
 
 
-def load_attack_surface_scans() -> List[Dict]:
-    """Charge tous les scans de surface d'attaque."""
+def load_attack_surface_scans_from_disk() -> List[Dict]:
+    """Charge les métadonnées des scans depuis les fichiers *_status.json (hors DB)."""
+    results: List[Dict] = []
+    if not ATTACK_SURFACE_DIR.exists():
+        return results
+    for status_file in ATTACK_SURFACE_DIR.rglob("*_status.json"):
+        data = _read_json(status_file, {})
+        sid = data.get("scan_id")
+        if sid:
+            results.append(data)
+    results.sort(key=lambda x: x.get("started_at") or "", reverse=True)
+    return results
+
+
+def load_attack_surface_scans_db(db: Session) -> List[Dict]:
+    """Charge tous les scans de surface d'attaque depuis la base."""
+    scans = db.query(AttackSurfaceScan).order_by(AttackSurfaceScan.started_at.desc()).all()
     results = []
-    if ATTACK_SURFACE_DIR.exists():
-        for file_path in ATTACK_SURFACE_DIR.glob("attack_surface_*.json"):
-            if "_status" not in file_path.name:
-                data = _read_json(file_path, {})
-                if data:
-                    results.append(data)
-    results.sort(key=lambda x: x.get("started_at", ""), reverse=True)
+    for scan in scans:
+        results.append({
+            "scan_id": scan.scan_id,
+            "domain": scan.domain,
+            "status": scan.status,
+            "started_at": scan.started_at.isoformat() if scan.started_at else None,
+            "completed_at": scan.completed_at.isoformat() if scan.completed_at else None,
+            "result_file": scan.result_file,
+            "error": scan.error,
+            # TODO: Ajouter summary, subdomains, ports, technologies si stockés dans la base
+        })
     return results
 
 
@@ -207,7 +229,7 @@ def _run_attack_surface_scan(
         _write_json(status_file, status)
 
 def get_attack_surface_scan(scan_id: str):
-    for scan in load_attack_surface_scans():
+    for scan in load_attack_surface_scans_from_disk():
         if scan.get("scan_id") == scan_id:
             return scan
     raise HTTPException(status_code=404, detail="Scan not found")
@@ -233,14 +255,14 @@ def get_attack_surface_status(scan_id: str):
 
 def get_attack_surface_by_domain(domain: str):
     domain = domain.replace("http://", "").replace("https://", "").split("/")[0]
-    scans = load_attack_surface_scans()
+    scans = load_attack_surface_scans_from_disk()
     for scan in scans:
         if scan.get("target_domain") == domain or scan.get("domain") == domain:
             return scan
     raise HTTPException(status_code=404, detail="Aucun scan trouvé pour ce domaine")
 
 def delete_attack_surface_scan(scan_id: str):
-    scans = load_attack_surface_scans()
+    scans = load_attack_surface_scans_from_disk()
     for scan in scans:
         if scan.get("scan_id") == scan_id:
             domain = scan.get("target_domain") or scan.get("domain", "unknown")

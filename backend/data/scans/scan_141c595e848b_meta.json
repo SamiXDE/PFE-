@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_141c595e848b",
+  "scan_type": "custom",
+  "engines": "crypto_lab",
+  "target_url": "https://www.ultrapc.ma/",
+  "created_at": "2026-03-29T20:21:53.231742",
+  "progress": 100,
+  "current_engine": null,
+  "status": "completed",
+  "completed_at": "2026-03-29T19:32:05.553288"
+}

@@ -251,3 +251,8 @@ def load_config(
 
     _CONFIG_CACHE = config
     return config
+
+
+def get_config(force_reload: bool = False) -> EngineConfig:
+    """Compat helper used by legacy imports in core package."""
+    return load_config(force_reload=force_reload)

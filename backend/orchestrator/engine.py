@@ -10,7 +10,7 @@ from __future__ import annotations
 import uuid
 import time
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Callable, Optional
 
 from .config import OrchestratorConfig, load_orchestrator_config
 from .models import (
@@ -116,6 +116,7 @@ class ScanOrchestrator:
         engine_names: list[str],
         target_url: Optional[str] = None,
         modules_per_engine: Optional[dict[str, list[str]]] = None,
+        progress_callback: Optional[Callable[[int, str], None]] = None,
     ) -> OrchestratorReport:
         """
         Exécute une sélection de moteurs.
@@ -136,7 +137,11 @@ class ScanOrchestrator:
             target_url=target,
         )
 
-        for engine_name in engine_names:
+        total = max(len(engine_names), 1)
+        for index, engine_name in enumerate(engine_names, start=1):
+            if progress_callback:
+                # Phase active pour le moteur courant (avant exécution)
+                progress_callback(max(5, int(((index - 1) / total) * 100)), engine_name)
             modules = None
             if modules_per_engine:
                 modules = modules_per_engine.get(engine_name)
@@ -152,6 +157,9 @@ class ScanOrchestrator:
                     errors=[str(e)],
                 )
                 report.engine_results.append(err_result)
+            finally:
+                if progress_callback:
+                    progress_callback(int((index / total) * 100), engine_name)
 
         report.status = ScanStatus.COMPLETED
         report.completed_at = datetime.now(timezone.utc).isoformat()

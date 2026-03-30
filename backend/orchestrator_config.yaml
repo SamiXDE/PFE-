@@ -1,29 +1,27 @@
 # ============================================================
 # PFE Security Orchestrator — Configuration Centralisée
-# ============================================================
-# Ce fichier configure l'orchestrateur qui coordonne les 3 moteurs.
-# Modifiez les valeurs ci-dessous selon votre environnement.
-# Variables d'environnement supportées : TARGET_URL, LOG_LEVEL, ENGINES_ENABLED
+# Chemins relatifs à la racine `backend/`.
 # ============================================================
 
-# URL de la cible à scanner
 target_url: "http://localhost:3000"
 
-# Paramètres réseau
 timeout: 10
 max_retries: 3
 verify_ssl: false
 delay_between: 0.2
 
-# Moteurs activés (commenter pour désactiver)
+# Moteurs utilisés par défaut (CLI simple_scan / run_all). L’API `/api/scan` peut en lancer d’autres.
 engines_enabled:
-  - broken_access      # A01:2025 — Broken Access Control
-  - integrity          # A08:2025 — Software & Data Integrity Failures
-  - logging            # A09:2025 — Security Logging & Alerting Failures
-  - misconfiguration   # A02:2025 — Security Misconfiguration
+  - broken_access
+  - misconfiguration
+  - integrity
+  - logging
+  - sqli
+  - exception_lab
+  - supply_chain_lab
+  - crypto_lab
+  - auth_lab
 
-# Credentials de test (partagés entre tous les moteurs)
-# Utiliser des variables d'environnement pour la sécurité
 default_credentials:
   - username: "alice"
     password: "${ALICE_PASSWORD:-password123}"
@@ -32,16 +30,18 @@ default_credentials:
   - username: "admin"
     password: "${ADMIN_PASSWORD:-admin123}"
 
-# Sortie des rapports
 output_dir: "orchestrator_results"
 log_level: "INFO"
 json_output: true
 html_output: true
 
-# Chemins des moteurs (relatifs à la racine du projet)
-# NE PAS MODIFIER sauf si vous avez renommé les dossiers
 engine_paths:
   broken_access: "01_files_brocken acces"
   integrity: "08_integrity-lab-engine"
   logging: "09_logging-lab-engine"
   misconfiguration: "02_misConfiguration"
+  sqli: "A05_sql_injection"
+  exception_lab: "pentest-assistant/exception-lab/engine"
+  supply_chain_lab: "pentest-assistant/supply-chain-lab/engine"
+  crypto_lab: "pentest-assistant/crypto-lab-improved/engine"
+  auth_lab: "pentest-assistant/auth-lab/engine"

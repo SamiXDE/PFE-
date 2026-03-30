@@ -9,6 +9,12 @@ from .integrity_adapter import IntegrityAdapter
 from .logging_adapter import LoggingAdapter
 from .misconfiguration_adapter import MisconfigurationAdapter
 from .sqli_adapter import SQLiAdapter
+from .pentest_lab_adapter import (
+    ExceptionLabAdapter,
+    SupplyChainLabAdapter,
+    CryptoLabAdapter,
+    AuthLabAdapter,
+)
 
 # Registre global des adaptateurs
 ADAPTER_REGISTRY: dict[str, type[BaseEngineAdapter]] = {
@@ -17,6 +23,10 @@ ADAPTER_REGISTRY: dict[str, type[BaseEngineAdapter]] = {
     "logging":          LoggingAdapter,
     "misconfiguration": MisconfigurationAdapter,
     "sqli":             SQLiAdapter,
+    "exception_lab":    ExceptionLabAdapter,
+    "supply_chain_lab": SupplyChainLabAdapter,
+    "crypto_lab":       CryptoLabAdapter,
+    "auth_lab":         AuthLabAdapter,
 }
 
 
@@ -38,6 +48,10 @@ __all__ = [
     "LoggingAdapter",
     "MisconfigurationAdapter",
     "SQLiAdapter",
+    "ExceptionLabAdapter",
+    "SupplyChainLabAdapter",
+    "CryptoLabAdapter",
+    "AuthLabAdapter",
     "ADAPTER_REGISTRY",
     "get_adapter",
 ]

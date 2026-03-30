@@ -38,8 +38,12 @@ def display_engines():
         ("2", "Security Misconfiguration", "A02:2025", "Scan de ports, configurations par défaut"),
         ("3", "Software & Data Integrity", "A08:2025", "Désérialisation, supply chain, signature"),
         ("4", "Security Logging", "A09:2025", "Log injection, exposition, monitoring"),
-        ("5", "SQL Injection", "A03:2025", "Injection SQL, error-based, boolean-based, time-based, union-based"),
-        ("6", "TOUS LES MOTEURS", "A01+A02+A03+A08+A09", "Lancer tous les scans de sécurité")
+        ("5", "SQL Injection", "A03:2025", "Injection SQL, error-based, boolean-based, time-based"),
+        ("6", "Exception Lab (pentest-assistant)", "A10:2025", "Erreurs, stack traces, debug, logs"),
+        ("7", "Supply Chain Lab", "A08:2025", "Dépendances, SRI, CDN, typosquat"),
+        ("8", "Crypto Lab", "A04:2025", "TLS, secrets, entropie, stockage mots de passe"),
+        ("9", "Auth Lab", "A07:2025", "Brute-force, sessions, JWT, MFA, reset MDP"),
+        ("10", "TOUS LES MOTEURS", "OWASP", "Tous les moteurs enregistrés dans l’orchestrateur"),
     ]
     
     for num, name, owasp, desc in engines:
@@ -55,16 +59,16 @@ def select_engines():
     
     while True:
         choice = Prompt.ask(
-            "🎯 Sélectionnez les moteurs à exécuter (ex: 1,3,4 ou 6 pour tout)",
-            default="6"
+            "🎯 Sélectionnez les moteurs à exécuter (ex: 1,3,4 ou 10 pour tout)",
+            default="10"
         )
         
         try:
-            if choice == "6":
+            if choice == "10":
                 return ["all"]
             
             selected_nums = [int(x.strip()) for x in choice.split(",")]
-            valid_choices = {1, 2, 3, 4, 5}
+            valid_choices = set(range(1, 10))
             
             if all(num in valid_choices for num in selected_nums):
                 engine_map = {
@@ -73,6 +77,10 @@ def select_engines():
                     3: "integrity",
                     4: "logging",
                     5: "sqli",
+                    6: "exception_lab",
+                    7: "supply_chain_lab",
+                    8: "crypto_lab",
+                    9: "auth_lab",
                 }
                 
                 engines = []
@@ -87,7 +95,7 @@ def select_engines():
                 else:
                     console.print("[red]❌ Aucun moteur valide sélectionné[/red]")
             else:
-                console.print("[red]❌ Choix invalide. Utilisez 1,2,3,4,5 ou 6[/red]")
+                console.print("[red]❌ Choix invalide. Utilisez 1–9 ou 10 pour tout[/red]")
                 
         except ValueError:
             console.print("[red]❌ Format invalide. Utilisez des nombres séparés par des virgules[/red]")
@@ -115,14 +123,18 @@ def confirm_scan(engines, target):
     console.print(f"[bold cyan]🎯 Cible :[/bold cyan] {target}")
     
     if "all" in engines:
-        console.print("[bold green]🚀 Moteurs :[/bold green] TOUS (A01 + A02 + A03 + A08 + A09)")
+        console.print("[bold green]🚀 Moteurs :[/bold green] TOUS (orchestrateur — tous les adaptateurs)")
     else:
         engine_names = {
             "broken_access": "Broken Access Control (A01)",
             "misconfiguration": "Security Misconfiguration (A02)",
             "integrity": "Software & Data Integrity (A08)",
             "logging": "Security Logging (A09)",
-            "sqli": "SQL Injection (A03)"
+            "sqli": "SQL Injection (A03)",
+            "exception_lab": "Exception Lab (A10)",
+            "supply_chain_lab": "Supply Chain Lab (A08)",
+            "crypto_lab": "Crypto Lab (A04)",
+            "auth_lab": "Auth Lab (A07)",
         }
         selected_names = [engine_names[e] for e in engines]
         console.print(f"[bold green]🚀 Moteurs :[/bold green] {', '.join(selected_names)}")
@@ -171,20 +183,31 @@ def main():
         
         # Résultats
         print_report_summary(console, report)
-        
+
         # Sauvegarde automatique des rapports
         output_dir = cfg.output_dir if hasattr(cfg, 'output_dir') else "orchestrator_results"
         json_path = save_json_report(report, output_dir)
         html_path = generate_html_report(report, output_dir)
-        
+
         console.print(f"\n[green]💾 Rapports enregistrés dans : [bold]{output_dir}[/bold][/green]")
         console.print(f"   • JSON: {json_path.name}")
         console.print(f"   • HTML: {html_path.name}")
-        
+
+        # Sauvegarde en base de données
+        try:
+            from basedonnee.save_results import save_scan_and_vulnerabilities_to_db
+            scan_db_id = save_scan_and_vulnerabilities_to_db(report)
+            if scan_db_id is not None:
+                console.print(f"[cyan]✔️ Résultats du scan enregistrés en base de données (scan_id={scan_db_id})[/cyan]")
+            else:
+                console.print(f"[red]❌ Échec intelligent : la sauvegarde en base a échoué (voir logs).[/red]")
+        except Exception as db_exc:
+            console.print(f"[red]❌ Erreur lors de la sauvegarde en base : {db_exc}[/red]")
+
         # Statistiques finales
         critical = report.findings_by_severity.get("critical", 0)
         high = report.findings_by_severity.get("high", 0)
-        
+
         if critical > 0:
             console.print(f"\n[bold red]🚨 {critical} vulnérabilité(s) CRITIQUE(S) détectée(s) ![/bold red]")
         elif high > 0:

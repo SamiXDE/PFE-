@@ -4,7 +4,14 @@ Integrity-Lab Engine — A08:2025
 """
 
 import pytest
+import sys
+from pathlib import Path
 from unittest.mock import MagicMock, patch
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from core.config_loader import EngineConfig, TargetConfig, ScanConfig, ModulesConfig, OutputConfig
 
 
