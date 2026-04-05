@@ -6,6 +6,7 @@
 ╚══════════════════════════════════════════════════════════════════╝
 """
 
+import httpx
 import uvicorn
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Depends, status, Body, Security, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,6 +29,7 @@ import random
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote
 from functools import wraps
 
 from basedonnee.db import get_db, engine, Base
@@ -1119,7 +1121,6 @@ async def admin_ip_lookup(
 
     url = f"http://api.ipstack.com/{ip_clean}"
     try:
-        import httpx
         with httpx.Client(timeout=8.0) as client:
             resp = client.get(url, params={"access_key": access_key})
             resp.raise_for_status()
@@ -1750,6 +1751,55 @@ async def delete_alert(
 
 
 # ─── Endpoints: Announcements / News ─────────────────────────────
+@app.get("/api/news/pinterest-preview")
+async def pinterest_pin_thumbnail(url: str = Query(..., min_length=12, max_length=2048)):
+    """
+    Retourne l'URL de la miniature d'une épingle Pinterest (oEmbed).
+    Permet au front d'afficher uniquement la photo, sans iframe / carte Pinterest.
+    """
+    raw = (url or "").strip()
+    if not re.search(r"pinterest\.", raw, re.I):
+        raise HTTPException(status_code=400, detail="URL Pinterest requise")
+    if not re.search(r"/pin/\d+", raw):
+        raise HTTPException(status_code=400, detail="URL d'épingle attendue (…/pin/1234567890…)")
+
+    oembed_url = f"https://www.pinterest.com/oembed.json?url={quote(raw, safe='')}"
+    try:
+        async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+            r = await client.get(
+                oembed_url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (compatible; PentestAssistant/1.0)",
+                    "Accept": "application/json",
+                },
+            )
+    except Exception as e:
+        _logger.warning("Pinterest oEmbed réseau: %s", e)
+        raise HTTPException(status_code=502, detail="Impossible de joindre Pinterest")
+
+    if r.status_code != 200:
+        raise HTTPException(
+            status_code=502,
+            detail="Pinterest n'a pas renvoyé d'aperçu pour cette URL",
+        )
+    try:
+        data = r.json()
+    except json.JSONDecodeError:
+        raise HTTPException(status_code=502, detail="Réponse oEmbed invalide")
+
+    thumb = data.get("thumbnail_url")
+    if not thumb or not isinstance(thumb, str):
+        raise HTTPException(status_code=404, detail="Miniature introuvable pour cette épingle")
+
+    # Agrandit la résolution quand Pinterest renvoie une URL i.pinimg.com petite (236x → 736x).
+    if "pinimg.com" in thumb and "/236x/" in thumb:
+        thumb = thumb.replace("/236x/", "/736x/", 1)
+    elif "pinimg.com" in thumb and "/474x/" in thumb:
+        thumb = thumb.replace("/474x/", "/736x/", 1)
+
+    return {"thumbnail_url": thumb}
+
+
 @app.get("/api/news", response_model=List[Announcement])
 async def get_announcements(db: Session = Depends(get_db)):
     items = (
