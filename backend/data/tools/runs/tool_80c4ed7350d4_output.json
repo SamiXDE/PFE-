@@ -1,0 +1,18 @@
+{
+  "tool": "subdomain_finder",
+  "target": "www.ultrapc.ma",
+  "status": "completed",
+  "started_at_epoch": 1775657001.2659252,
+  "finished_at_epoch": 1775657001.9914646,
+  "duration_seconds": 0.726,
+  "findings_count": 1,
+  "findings": [
+    {
+      "severity": "info",
+      "title": "Aucun sous-domaine courant résolu",
+      "evidence": "Aucun host de la wordlist courte n'a répondu pour www.ultrapc.ma",
+      "recommendation": "Élargir la recherche (sources passives internes/externes autorisées) si nécessaire.",
+      "cwe": "CWE-200"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "tool": "technology_lookup",
+  "target": "https://jumia.com/",
+  "status": "completed",
+  "started_at_epoch": 1775657647.1427996,
+  "finished_at_epoch": 1775657649.5211918,
+  "duration_seconds": 2.378,
+  "findings_count": 2,
+  "findings": [
+    {
+      "severity": "info",
+      "title": "Technologies détectées",
+      "evidence": "Vue",
+      "recommendation": "Maintenir à jour ces composants et surveiller les CVE associées.",
+      "cwe": "CWE-1104"
+    },
+    {
+      "severity": "low",
+      "title": "Server header exposé",
+      "evidence": "Server: cloudflare",
+      "recommendation": "Standardiser/masquer le header Server.",
+      "cwe": "CWE-200"
+    }
+  ],
+  "tool_slug": "technology-lookup",
+  "script_name": "technology_lookup.py"
+}

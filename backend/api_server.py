@@ -29,7 +29,7 @@ import random
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 from functools import wraps
 
 from basedonnee.db import get_db, engine, Base
@@ -1974,6 +1974,23 @@ class AttackSurfaceScanRequest(BaseModel):
     scan_tech: bool = True
 
 
+class ToolRunRequest(BaseModel):
+    tool_slug: str
+    target: str
+
+
+class ToolRunResponse(BaseModel):
+    run_id: str
+    tool_slug: str
+    target: str
+    status: str
+    created_at: datetime
+    started_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
+    error: Optional[str] = None
+    findings_count: int = 0
+
+
 def _read_json(path: Path, default: Optional[dict] = None) -> dict:
     if not path.exists() or path.stat().st_size == 0:
         return default or {}
@@ -1993,6 +2010,382 @@ def _write_json(path: Path, data: dict) -> None:
 
 def _slugify_domain(domain: str) -> str:
     return domain.replace(".", "_").replace(":", "_")
+
+
+TOOLS_DIR = BASE_DIR / "Tools"
+TOOLS_DATA_DIR = DATA_DIR / "tools"
+TOOL_RUNS_DIR = TOOLS_DATA_DIR / "runs"
+TOOL_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+
+TOOL_SCRIPTS: Dict[str, str] = {
+    # Scripts backend "natifs"
+    "headers_audit": "headers_audit.py",
+    "tls_audit": "tls_audit.py",
+    "passive_crawl_audit": "passive_crawl_audit.py",
+    "reflection_audit": "reflection_audit.py",
+    "subdomain_finder": "subdomain_finder.py",
+    "dns_lookup": "dns_lookup.py",
+    "technology_lookup": "technology_lookup.py",
+    "port_scanner": "port_scanner.py",
+    "website_scanner": "website_scanner.py",
+    "api_scanner": "api_scanner.py",
+    "wordpress_scanner": "wordpress_scanner.py",
+    "network_scanner": "network_scanner.py",
+    "cloud_scanner": "cloud_scanner.py",
+    # Slugs UI -> script défensif associé (mapping précis par outil)
+    "website-scanner": "website_scanner.py",
+    "api-scanner": "api_scanner.py",
+    "wordpress-scanner": "wordpress_scanner.py",
+    "ssl-scanner": "tls_audit.py",
+    "technology-lookup": "technology_lookup.py",
+    "subdomain-finder": "subdomain_finder.py",
+    "dns-lookup": "dns_lookup.py",
+    "network-scanner": "network_scanner.py",
+    "cloud-scanner": "cloud_scanner.py",
+    "port-scanner": "port_scanner.py",
+}
+
+
+def _tool_run_meta_path(run_id: str) -> Path:
+    return TOOL_RUNS_DIR / f"{run_id}_meta.json"
+
+
+def _tool_run_output_path(run_id: str) -> Path:
+    return TOOL_RUNS_DIR / f"{run_id}_output.json"
+
+
+def _validate_tool_target(raw: str) -> str:
+    value = (raw or "").strip()
+    if not value:
+        raise HTTPException(status_code=400, detail="target requis")
+    if len(value) > 2048:
+        raise HTTPException(status_code=400, detail="target trop long")
+    if "://" not in value:
+        value = f"https://{value}"
+    parsed = urlparse(value)
+    if not parsed.scheme or not parsed.netloc:
+        raise HTTPException(status_code=400, detail="target invalide")
+    if parsed.scheme not in {"http", "https"}:
+        raise HTTPException(status_code=400, detail="seuls http/https sont autorises")
+    return value
+
+
+def _can_access_tool_run(meta: Dict[str, Any], user: User) -> bool:
+    if user.is_admin:
+        return True
+    return int(meta.get("user_id") or -1) == int(user.id)
+
+
+def _run_tool_job(run_id: str, tool_slug: str, target: str) -> None:
+    from basedonnee.db import SessionLocal
+
+    db = SessionLocal()
+    meta_path = _tool_run_meta_path(run_id)
+    out_path = _tool_run_output_path(run_id)
+    try:
+        meta = _read_json(meta_path, {})
+        if not meta:
+            return
+
+        meta["status"] = "running"
+        meta["started_at"] = datetime.utcnow().isoformat()
+        _write_json(meta_path, meta)
+
+        script_name = TOOL_SCRIPTS[tool_slug]
+        script_path = TOOLS_DIR / script_name
+        if not script_path.exists():
+            raise RuntimeError(f"Script introuvable: {script_name}")
+        meta["script_name"] = script_name
+        _write_json(meta_path, meta)
+
+        env = os.environ.copy()
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
+
+        proc = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script_path), "--target", target],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=120,
+            cwd=str(BASE_DIR),
+            env=env,
+        )
+
+        stdout = (proc.stdout or "").strip()
+        stderr = (proc.stderr or "").strip()
+
+        if proc.returncode != 0:
+            meta["status"] = "failed"
+            meta["error"] = stderr or f"Script failed with exit code {proc.returncode}"
+            meta["completed_at"] = datetime.utcnow().isoformat()
+            _write_json(meta_path, meta)
+            _write_json(
+                out_path,
+                {
+                    "status": "failed",
+                    "tool_slug": tool_slug,
+                    "script_name": script_name,
+                    "target": target,
+                    "stdout": stdout,
+                    "stderr": stderr,
+                    "exit_code": proc.returncode,
+                },
+            )
+            return
+
+        payload: Dict[str, Any]
+        try:
+            payload = json.loads(stdout) if stdout else {}
+            if not isinstance(payload, dict):
+                payload = {"raw_output": stdout}
+        except Exception:
+            payload = {"raw_output": stdout}
+
+        findings_count = int(payload.get("findings_count") or len(payload.get("findings", [])) or 0)
+        meta["status"] = "completed"
+        meta["completed_at"] = datetime.utcnow().isoformat()
+        meta["findings_count"] = findings_count
+        meta["error"] = None
+        _write_json(meta_path, meta)
+        payload["tool_slug"] = tool_slug
+        payload["script_name"] = script_name
+        _write_json(out_path, payload)
+
+        owner_id = int(meta.get("user_id") or 0)
+        owner = db.query(User).filter(User.id == owner_id).first()
+        if owner:
+            log_action(
+                owner,
+                "TOOL_SCAN_COMPLETED",
+                f"{tool_slug} completed on {target} with {findings_count} finding(s)",
+                db,
+            )
+    except Exception as exc:
+        meta = _read_json(meta_path, {})
+        if meta:
+            meta["status"] = "failed"
+            meta["error"] = str(exc)
+            meta["completed_at"] = datetime.utcnow().isoformat()
+            _write_json(meta_path, meta)
+        _write_json(
+            out_path,
+            {
+                "status": "failed",
+                "tool_slug": tool_slug,
+                "script_name": meta.get("script_name"),
+                "target": target,
+                "error": str(exc),
+            },
+        )
+    finally:
+        db.close()
+
+
+@app.get("/api/tools/catalog")
+async def tools_catalog(current_user: User = Depends(get_current_user())):
+    """Catalogue des scripts défensifs disponibles."""
+    return [
+        {
+            "slug": "headers_audit",
+            "name": "HTTP Security Headers Audit",
+            "description": "Vérifie CSP, HSTS, XFO, nosniff et autres en-têtes défensifs.",
+            "category": "web",
+        },
+        {
+            "slug": "tls_audit",
+            "name": "TLS/SSL Audit",
+            "description": "Analyse version TLS, certificat et suites cryptographiques faibles.",
+            "category": "tls",
+        },
+        {
+            "slug": "passive_crawl_audit",
+            "name": "Passive Crawl Audit",
+            "description": "Audit passif HTML/forms/robots pour repérer des expositions potentielles.",
+            "category": "surface",
+        },
+        {
+            "slug": "reflection_audit",
+            "name": "Reflection Audit",
+            "description": "Détection non intrusive de réflexion d'entrée (signal XSS potentiel).",
+            "category": "xss",
+        },
+        {
+            "slug": "website-scanner",
+            "name": "Website Scanner",
+            "description": "Scan web défensif agrégé (headers + crawl + reflection).",
+            "category": "web",
+        },
+        {
+            "slug": "api-scanner",
+            "name": "API Scanner",
+            "description": "Audit API ciblé (CORS, docs exposées, méthodes).",
+            "category": "web",
+        },
+        {
+            "slug": "wordpress-scanner",
+            "name": "WordPress Scanner",
+            "description": "Audit WordPress ciblé (xmlrpc, readme, users endpoint).",
+            "category": "web",
+        },
+        {
+            "slug": "ssl-scanner",
+            "name": "SSL Scanner",
+            "description": "Audit TLS/SSL défensif.",
+            "category": "tls",
+        },
+        {
+            "slug": "technology-lookup",
+            "name": "Technology Lookup",
+            "description": "Fingerprint technologique défensif (headers + HTML signatures).",
+            "category": "surface",
+        },
+        {
+            "slug": "subdomain-finder",
+            "name": "Subdomain Finder",
+            "description": "Découverte de sous-domaines actifs (wordlist défensive).",
+            "category": "surface",
+        },
+        {
+            "slug": "dns-lookup",
+            "name": "DNS Lookup",
+            "description": "Analyse DNS (A/AAAA/MX/TXT/NS/CNAME) et signaux d'hygiène.",
+            "category": "surface",
+        },
+        {
+            "slug": "network-scanner",
+            "name": "Network Scanner",
+            "description": "Analyse réseau safe (top ports + posture TLS).",
+            "category": "xss",
+        },
+        {
+            "slug": "cloud-scanner",
+            "name": "Cloud Scanner",
+            "description": "Audit cloud défensif (empreintes providers + stockage exposé).",
+            "category": "xss",
+        },
+        {
+            "slug": "port-scanner",
+            "name": "Port Scanner",
+            "description": "Scan safe des ports courants et signalement des ports sensibles.",
+            "category": "xss",
+        },
+    ]
+
+
+@app.post("/api/tools/run", response_model=ToolRunResponse)
+async def run_tool_scan(
+    payload: ToolRunRequest,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(get_current_user()),
+    db: Session = Depends(get_db),
+):
+    tool_slug = (payload.tool_slug or "").strip().lower()
+    if tool_slug not in TOOL_SCRIPTS:
+        raise HTTPException(status_code=400, detail="tool_slug invalide")
+
+    target = _validate_tool_target(payload.target)
+    run_id = f"tool_{uuid.uuid4().hex[:12]}"
+    created_at = datetime.utcnow()
+
+    meta = {
+        "run_id": run_id,
+        "tool_slug": tool_slug,
+        "target": target,
+        "status": "queued",
+        "created_at": created_at.isoformat(),
+        "started_at": None,
+        "completed_at": None,
+        "error": None,
+        "findings_count": 0,
+        "user_id": int(current_user.id),
+    }
+    _write_json(_tool_run_meta_path(run_id), meta)
+
+    log_action(current_user, "TOOL_SCAN_STARTED", f"{tool_slug} started on {target}", db)
+    background_tasks.add_task(_run_tool_job, run_id, tool_slug, target)
+
+    return ToolRunResponse(
+        run_id=run_id,
+        tool_slug=tool_slug,
+        target=target,
+        status="queued",
+        created_at=created_at,
+    )
+
+
+@app.get("/api/tools/runs", response_model=List[ToolRunResponse])
+async def list_tool_runs(
+    current_user: User = Depends(get_current_user()),
+):
+    rows: List[ToolRunResponse] = []
+    for meta_path in TOOL_RUNS_DIR.glob("*_meta.json"):
+        meta = _read_json(meta_path, {})
+        if not meta:
+            continue
+        if not _can_access_tool_run(meta, current_user):
+            continue
+        try:
+            rows.append(
+                ToolRunResponse(
+                    run_id=str(meta.get("run_id") or ""),
+                    tool_slug=str(meta.get("tool_slug") or ""),
+                    target=str(meta.get("target") or ""),
+                    status=str(meta.get("status") or "unknown"),
+                    created_at=datetime.fromisoformat(str(meta.get("created_at"))),
+                    started_at=datetime.fromisoformat(str(meta["started_at"])) if meta.get("started_at") else None,
+                    completed_at=datetime.fromisoformat(str(meta["completed_at"])) if meta.get("completed_at") else None,
+                    error=meta.get("error"),
+                    findings_count=int(meta.get("findings_count") or 0),
+                )
+            )
+        except Exception:
+            continue
+
+    rows.sort(key=lambda x: x.created_at, reverse=True)
+    return rows
+
+
+@app.get("/api/tools/runs/{run_id}", response_model=ToolRunResponse)
+async def get_tool_run(
+    run_id: str,
+    current_user: User = Depends(get_current_user()),
+):
+    meta = _read_json(_tool_run_meta_path(run_id), {})
+    if not meta:
+        raise HTTPException(status_code=404, detail="Tool run introuvable")
+    if not _can_access_tool_run(meta, current_user):
+        raise HTTPException(status_code=403, detail="Accès refusé")
+
+    return ToolRunResponse(
+        run_id=str(meta.get("run_id") or run_id),
+        tool_slug=str(meta.get("tool_slug") or ""),
+        target=str(meta.get("target") or ""),
+        status=str(meta.get("status") or "unknown"),
+        created_at=datetime.fromisoformat(str(meta.get("created_at"))),
+        started_at=datetime.fromisoformat(str(meta["started_at"])) if meta.get("started_at") else None,
+        completed_at=datetime.fromisoformat(str(meta["completed_at"])) if meta.get("completed_at") else None,
+        error=meta.get("error"),
+        findings_count=int(meta.get("findings_count") or 0),
+    )
+
+
+@app.get("/api/tools/runs/{run_id}/output")
+async def get_tool_run_output(
+    run_id: str,
+    current_user: User = Depends(get_current_user()),
+):
+    meta = _read_json(_tool_run_meta_path(run_id), {})
+    if not meta:
+        raise HTTPException(status_code=404, detail="Tool run introuvable")
+    if not _can_access_tool_run(meta, current_user):
+        raise HTTPException(status_code=403, detail="Accès refusé")
+
+    out = _read_json(_tool_run_output_path(run_id), {})
+    if not out:
+        return {"status": "pending", "message": "Résultat indisponible pour le moment"}
+    return out
 
 
 def _run_attack_surface_scan_job(scan_id: str, domain: str, scan_ports: bool, scan_tech: bool) -> None:

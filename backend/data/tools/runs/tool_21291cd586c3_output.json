@@ -1,0 +1,53 @@
+{
+  "tool": "headers_audit",
+  "target": "https://www.ultrapc.ma/",
+  "status": "completed",
+  "started_at_epoch": 1775656359.4377606,
+  "finished_at_epoch": 1775656361.502385,
+  "duration_seconds": 2.065,
+  "findings_count": 6,
+  "findings": [
+    {
+      "severity": "high",
+      "title": "CSP manquant",
+      "evidence": "Header absent: content-security-policy",
+      "recommendation": "Ajouter une politique CSP stricte.",
+      "cwe": "CWE-693"
+    },
+    {
+      "severity": "medium",
+      "title": "HSTS manquant",
+      "evidence": "Header absent: strict-transport-security",
+      "recommendation": "Activer HSTS si HTTPS est utilis�.",
+      "cwe": "CWE-319"
+    },
+    {
+      "severity": "medium",
+      "title": "X-Content-Type-Options manquant",
+      "evidence": "Header absent: x-content-type-options",
+      "recommendation": "Ajouter X-Content-Type-Options: nosniff.",
+      "cwe": "CWE-16"
+    },
+    {
+      "severity": "medium",
+      "title": "X-Frame-Options manquant",
+      "evidence": "Header absent: x-frame-options",
+      "recommendation": "Ajouter X-Frame-Options: DENY/SAMEORIGIN.",
+      "cwe": "CWE-1021"
+    },
+    {
+      "severity": "low",
+      "title": "Referrer-Policy manquant",
+      "evidence": "Header absent: referrer-policy",
+      "recommendation": "D�finir une Referrer-Policy adapt�e.",
+      "cwe": "CWE-359"
+    },
+    {
+      "severity": "low",
+      "title": "Banni�re serveur expos�e",
+      "evidence": "Server: nginx",
+      "recommendation": "Masquer/standardiser la banni�re serveur.",
+      "cwe": "CWE-200"
+    }
+  ]
+}

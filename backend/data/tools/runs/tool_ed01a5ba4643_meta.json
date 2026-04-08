@@ -1,0 +1,12 @@
+{
+  "run_id": "tool_ed01a5ba4643",
+  "tool_slug": "subdomain-finder",
+  "target": "https://www.ultrapc.ma/",
+  "status": "completed",
+  "created_at": "2026-04-08T13:59:25.330886",
+  "started_at": "2026-04-08T13:59:25.535130",
+  "completed_at": "2026-04-08T13:59:28.344377",
+  "error": null,
+  "findings_count": 72,
+  "user_id": 7
+}

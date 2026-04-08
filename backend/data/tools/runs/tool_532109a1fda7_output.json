@@ -1,0 +1,27 @@
+{
+  "tool": "api_scanner",
+  "target": "https://jumia.com/",
+  "status": "completed",
+  "started_at_epoch": 1775657678.4615262,
+  "finished_at_epoch": 1775657682.4977183,
+  "duration_seconds": 4.036,
+  "findings_count": 2,
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "CORS permissif",
+      "evidence": "Access-Control-Allow-Origin: *",
+      "recommendation": "Limiter les origines autorisées aux domaines de confiance.",
+      "cwe": "CWE-942"
+    },
+    {
+      "severity": "low",
+      "title": "Endpoints de documentation API accessibles",
+      "evidence": "/openapi.json, /swagger.json, /v3/api-docs, /docs, /redoc",
+      "recommendation": "Restreindre l'accès aux docs API en production si nécessaire.",
+      "cwe": "CWE-200"
+    }
+  ],
+  "tool_slug": "api-scanner",
+  "script_name": "api_scanner.py"
+}

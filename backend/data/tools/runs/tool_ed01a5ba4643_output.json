@@ -1,0 +1,515 @@
+{
+  "tool": "passive_crawl_audit",
+  "target": "https://www.ultrapc.ma/",
+  "status": "completed",
+  "started_at_epoch": 1775656766.0040784,
+  "finished_at_epoch": 1775656768.28435,
+  "duration_seconds": 2.28,
+  "findings_count": 72,
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #1 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #2 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #3 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #4 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #5 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #6 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #7 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #8 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #9 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #10 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #11 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #12 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #13 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #14 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #15 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #16 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #17 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #18 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #19 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #20 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #21 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #22 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #23 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #24 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #25 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #26 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #27 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #28 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #29 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #30 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #31 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #32 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #33 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #34 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #35 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #36 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #37 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #38 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #39 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #40 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #41 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #42 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #43 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #44 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #45 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #46 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #47 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #48 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #49 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #50 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #51 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #52 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #53 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #54 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #55 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #56 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #57 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #58 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #59 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #60 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #61 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #62 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #63 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #64 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #65 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #66 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #67 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #68 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #69 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #70 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #71 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "info",
+      "title": "robots.txt contient des chemins disallow",
+      "evidence": "96 directives Disallow détectées",
+      "recommendation": "Vérifier que ces chemins sensibles sont aussi protégés côté backend.",
+      "cwe": "CWE-200"
+    }
+  ]
+}
