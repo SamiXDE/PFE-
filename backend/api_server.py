@@ -47,7 +47,7 @@ from rapport import (
 from basedonnee.models import (
     Role, User, UserRole, Vulnerability as VulnerabilityORM,
     PentestScan, AttackSurfaceScan, Target as TargetORM, Alert as AlertORM, Log, Session as SessionORM,
-    Announcement as AnnouncementORM
+    Announcement as AnnouncementORM, ToolRun as ToolRunORM, ToolRunFinding as ToolRunFindingORM
 )
 from basedonnee.plan_limits import (
     VALID_PLANS,
@@ -2013,9 +2013,6 @@ def _slugify_domain(domain: str) -> str:
 
 
 TOOLS_DIR = BASE_DIR / "Tools"
-TOOLS_DATA_DIR = DATA_DIR / "tools"
-TOOL_RUNS_DIR = TOOLS_DATA_DIR / "runs"
-TOOL_RUNS_DIR.mkdir(parents=True, exist_ok=True)
 
 TOOL_SCRIPTS: Dict[str, str] = {
     # Scripts backend "natifs"
@@ -2046,14 +2043,6 @@ TOOL_SCRIPTS: Dict[str, str] = {
 }
 
 
-def _tool_run_meta_path(run_id: str) -> Path:
-    return TOOL_RUNS_DIR / f"{run_id}_meta.json"
-
-
-def _tool_run_output_path(run_id: str) -> Path:
-    return TOOL_RUNS_DIR / f"{run_id}_output.json"
-
-
 def _validate_tool_target(raw: str) -> str:
     value = (raw or "").strip()
     if not value:
@@ -2070,33 +2059,39 @@ def _validate_tool_target(raw: str) -> str:
     return value
 
 
-def _can_access_tool_run(meta: Dict[str, Any], user: User) -> bool:
-    if user.is_admin:
-        return True
-    return int(meta.get("user_id") or -1) == int(user.id)
+def _serialize_tool_run_row(row: ToolRunORM) -> ToolRunResponse:
+    return ToolRunResponse(
+        run_id=row.run_id,
+        tool_slug=row.tool_slug,
+        target=row.target,
+        status=row.status,
+        created_at=row.created_at,
+        started_at=row.started_at,
+        completed_at=row.completed_at,
+        error=row.error,
+        findings_count=int(row.findings_count or 0),
+    )
 
 
 def _run_tool_job(run_id: str, tool_slug: str, target: str) -> None:
     from basedonnee.db import SessionLocal
 
     db = SessionLocal()
-    meta_path = _tool_run_meta_path(run_id)
-    out_path = _tool_run_output_path(run_id)
     try:
-        meta = _read_json(meta_path, {})
-        if not meta:
+        db_run = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
+        if not db_run:
             return
 
-        meta["status"] = "running"
-        meta["started_at"] = datetime.utcnow().isoformat()
-        _write_json(meta_path, meta)
+        db_run.status = "running"
+        db_run.started_at = datetime.utcnow()
+        db.commit()
 
         script_name = TOOL_SCRIPTS[tool_slug]
         script_path = TOOLS_DIR / script_name
         if not script_path.exists():
             raise RuntimeError(f"Script introuvable: {script_name}")
-        meta["script_name"] = script_name
-        _write_json(meta_path, meta)
+        db_run.script_name = script_name
+        db.commit()
 
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
@@ -2117,22 +2112,12 @@ def _run_tool_job(run_id: str, tool_slug: str, target: str) -> None:
         stderr = (proc.stderr or "").strip()
 
         if proc.returncode != 0:
-            meta["status"] = "failed"
-            meta["error"] = stderr or f"Script failed with exit code {proc.returncode}"
-            meta["completed_at"] = datetime.utcnow().isoformat()
-            _write_json(meta_path, meta)
-            _write_json(
-                out_path,
-                {
-                    "status": "failed",
-                    "tool_slug": tool_slug,
-                    "script_name": script_name,
-                    "target": target,
-                    "stdout": stdout,
-                    "stderr": stderr,
-                    "exit_code": proc.returncode,
-                },
-            )
+            db_run = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
+            if db_run:
+                db_run.status = "failed"
+                db_run.error = stderr or f"Script failed with exit code {proc.returncode}"
+                db_run.completed_at = datetime.utcnow()
+                db.commit()
             return
 
         payload: Dict[str, Any]
@@ -2144,16 +2129,30 @@ def _run_tool_job(run_id: str, tool_slug: str, target: str) -> None:
             payload = {"raw_output": stdout}
 
         findings_count = int(payload.get("findings_count") or len(payload.get("findings", [])) or 0)
-        meta["status"] = "completed"
-        meta["completed_at"] = datetime.utcnow().isoformat()
-        meta["findings_count"] = findings_count
-        meta["error"] = None
-        _write_json(meta_path, meta)
-        payload["tool_slug"] = tool_slug
-        payload["script_name"] = script_name
-        _write_json(out_path, payload)
+        db_run = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
+        if db_run:
+            db_run.status = "completed"
+            db_run.script_name = script_name
+            db_run.findings_count = findings_count
+            db_run.error = None
+            db_run.completed_at = datetime.utcnow()
+            db.query(ToolRunFindingORM).filter(ToolRunFindingORM.tool_run_id == db_run.id).delete(synchronize_session=False)
+            for f in payload.get("findings", []) if isinstance(payload, dict) else []:
+                if not isinstance(f, dict):
+                    continue
+                db.add(
+                    ToolRunFindingORM(
+                        tool_run_id=db_run.id,
+                        severity=str(f.get("severity") or "info"),
+                        title=str(f.get("title") or "Finding"),
+                        evidence=str(f.get("evidence") or ""),
+                        recommendation=str(f.get("recommendation") or ""),
+                        cwe=str(f.get("cwe") or "") or None,
+                    )
+                )
+            db.commit()
 
-        owner_id = int(meta.get("user_id") or 0)
+        owner_id = int(db_run.user_id) if db_run else 0
         owner = db.query(User).filter(User.id == owner_id).first()
         if owner:
             log_action(
@@ -2163,22 +2162,12 @@ def _run_tool_job(run_id: str, tool_slug: str, target: str) -> None:
                 db,
             )
     except Exception as exc:
-        meta = _read_json(meta_path, {})
-        if meta:
-            meta["status"] = "failed"
-            meta["error"] = str(exc)
-            meta["completed_at"] = datetime.utcnow().isoformat()
-            _write_json(meta_path, meta)
-        _write_json(
-            out_path,
-            {
-                "status": "failed",
-                "tool_slug": tool_slug,
-                "script_name": meta.get("script_name"),
-                "target": target,
-                "error": str(exc),
-            },
-        )
+        db_run = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
+        if db_run:
+            db_run.status = "failed"
+            db_run.error = str(exc)
+            db_run.completed_at = datetime.utcnow()
+            db.commit()
     finally:
         db.close()
 
@@ -2289,19 +2278,18 @@ async def run_tool_scan(
     run_id = f"tool_{uuid.uuid4().hex[:12]}"
     created_at = datetime.utcnow()
 
-    meta = {
-        "run_id": run_id,
-        "tool_slug": tool_slug,
-        "target": target,
-        "status": "queued",
-        "created_at": created_at.isoformat(),
-        "started_at": None,
-        "completed_at": None,
-        "error": None,
-        "findings_count": 0,
-        "user_id": int(current_user.id),
-    }
-    _write_json(_tool_run_meta_path(run_id), meta)
+    db_row = ToolRunORM(
+        run_id=run_id,
+        user_id=int(current_user.id),
+        tool_slug=tool_slug,
+        target=target,
+        status="queued",
+        findings_count=0,
+        error=None,
+        created_at=created_at,
+    )
+    db.add(db_row)
+    db.commit()
 
     log_action(current_user, "TOOL_SCAN_STARTED", f"{tool_slug} started on {target}", db)
     background_tasks.add_task(_run_tool_job, run_id, tool_slug, target)
@@ -2318,74 +2306,65 @@ async def run_tool_scan(
 @app.get("/api/tools/runs", response_model=List[ToolRunResponse])
 async def list_tool_runs(
     current_user: User = Depends(get_current_user()),
+    db: Session = Depends(get_db),
 ):
-    rows: List[ToolRunResponse] = []
-    for meta_path in TOOL_RUNS_DIR.glob("*_meta.json"):
-        meta = _read_json(meta_path, {})
-        if not meta:
-            continue
-        if not _can_access_tool_run(meta, current_user):
-            continue
-        try:
-            rows.append(
-                ToolRunResponse(
-                    run_id=str(meta.get("run_id") or ""),
-                    tool_slug=str(meta.get("tool_slug") or ""),
-                    target=str(meta.get("target") or ""),
-                    status=str(meta.get("status") or "unknown"),
-                    created_at=datetime.fromisoformat(str(meta.get("created_at"))),
-                    started_at=datetime.fromisoformat(str(meta["started_at"])) if meta.get("started_at") else None,
-                    completed_at=datetime.fromisoformat(str(meta["completed_at"])) if meta.get("completed_at") else None,
-                    error=meta.get("error"),
-                    findings_count=int(meta.get("findings_count") or 0),
-                )
-            )
-        except Exception:
-            continue
-
-    rows.sort(key=lambda x: x.created_at, reverse=True)
-    return rows
+    query = db.query(ToolRunORM)
+    if not current_user.is_admin:
+        query = query.filter(ToolRunORM.user_id == current_user.id)
+    db_rows = query.order_by(ToolRunORM.created_at.desc()).all()
+    return [_serialize_tool_run_row(r) for r in db_rows]
 
 
 @app.get("/api/tools/runs/{run_id}", response_model=ToolRunResponse)
 async def get_tool_run(
     run_id: str,
     current_user: User = Depends(get_current_user()),
+    db: Session = Depends(get_db),
 ):
-    meta = _read_json(_tool_run_meta_path(run_id), {})
-    if not meta:
+    db_row = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
+    if not db_row:
         raise HTTPException(status_code=404, detail="Tool run introuvable")
-    if not _can_access_tool_run(meta, current_user):
+    if (not current_user.is_admin) and int(db_row.user_id) != int(current_user.id):
         raise HTTPException(status_code=403, detail="Accès refusé")
-
-    return ToolRunResponse(
-        run_id=str(meta.get("run_id") or run_id),
-        tool_slug=str(meta.get("tool_slug") or ""),
-        target=str(meta.get("target") or ""),
-        status=str(meta.get("status") or "unknown"),
-        created_at=datetime.fromisoformat(str(meta.get("created_at"))),
-        started_at=datetime.fromisoformat(str(meta["started_at"])) if meta.get("started_at") else None,
-        completed_at=datetime.fromisoformat(str(meta["completed_at"])) if meta.get("completed_at") else None,
-        error=meta.get("error"),
-        findings_count=int(meta.get("findings_count") or 0),
-    )
+    return _serialize_tool_run_row(db_row)
 
 
 @app.get("/api/tools/runs/{run_id}/output")
 async def get_tool_run_output(
     run_id: str,
     current_user: User = Depends(get_current_user()),
+    db: Session = Depends(get_db),
 ):
-    meta = _read_json(_tool_run_meta_path(run_id), {})
-    if not meta:
+    db_row = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
+    if not db_row:
         raise HTTPException(status_code=404, detail="Tool run introuvable")
-    if not _can_access_tool_run(meta, current_user):
+    if (not current_user.is_admin) and int(db_row.user_id) != int(current_user.id):
         raise HTTPException(status_code=403, detail="Accès refusé")
-
-    out = _read_json(_tool_run_output_path(run_id), {})
-    if not out:
-        return {"status": "pending", "message": "Résultat indisponible pour le moment"}
-    return out
+    findings = (
+        db.query(ToolRunFindingORM)
+        .filter(ToolRunFindingORM.tool_run_id == db_row.id)
+        .all()
+    )
+    return {
+        "status": db_row.status,
+        "tool_slug": db_row.tool_slug,
+        "script_name": db_row.script_name,
+        "target": db_row.target,
+        "findings": [
+            {
+                "severity": f.severity,
+                "title": f.title,
+                "evidence": f.evidence,
+                "recommendation": f.recommendation,
+                "cwe": f.cwe,
+            }
+            for f in findings
+        ],
+        "summary": {
+            "total_findings": int(db_row.findings_count or 0),
+        },
+        "error": db_row.error,
+    }
 
 
 def _run_attack_surface_scan_job(scan_id: str, domain: str, scan_ports: bool, scan_tech: bool) -> None:

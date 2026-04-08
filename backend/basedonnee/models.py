@@ -20,6 +20,7 @@ class User(Base):
     files = relationship("File", back_populates="user")
     sessions = relationship("Session", back_populates="user")
     settings = relationship("UserSetting", back_populates="user")
+    tool_runs = relationship("ToolRun", back_populates="user", cascade="all, delete-orphan")
 
 class Target(Base):
     __tablename__ = "targets"
@@ -214,3 +215,35 @@ class Announcement(Base):
     created_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     created_at = Column(DateTime, default=func.now())
     updated_at = Column(DateTime, default=func.now(), onupdate=func.now())
+
+
+class ToolRun(Base):
+    __tablename__ = "tool_runs"
+    id = Column(Integer, primary_key=True, index=True)
+    run_id = Column(String(64), unique=True, nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    tool_slug = Column(String(100), nullable=False, index=True)
+    script_name = Column(String(255), nullable=True)
+    target = Column(Text, nullable=False)
+    status = Column(String(20), nullable=False, default="queued", index=True)
+    findings_count = Column(Integer, nullable=False, default=0)
+    error = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    started_at = Column(DateTime(timezone=True), nullable=True)
+    completed_at = Column(DateTime(timezone=True), nullable=True)
+
+    user = relationship("User", back_populates="tool_runs")
+    findings = relationship("ToolRunFinding", back_populates="tool_run", cascade="all, delete-orphan")
+
+
+class ToolRunFinding(Base):
+    __tablename__ = "tool_run_findings"
+    id = Column(Integer, primary_key=True, index=True)
+    tool_run_id = Column(Integer, ForeignKey("tool_runs.id", ondelete="CASCADE"), nullable=False, index=True)
+    severity = Column(String(20), nullable=False)
+    title = Column(Text, nullable=False)
+    evidence = Column(Text, nullable=True)
+    recommendation = Column(Text, nullable=True)
+    cwe = Column(String(50), nullable=True)
+
+    tool_run = relationship("ToolRun", back_populates="findings")
