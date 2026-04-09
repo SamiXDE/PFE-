@@ -1,0 +1,104 @@
+# ============================================================
+# Integrity-Lab Engine — Configuration principale
+# A08:2025 Software & Data Integrity Failures
+# ============================================================
+
+target:
+  base_url:    "https://juice-shop.herokuapp.com/#/"
+  ip_address:  "127.0.0.1"
+  timeout:     10
+  max_retries: 3
+  verify_ssl:  false
+
+scan:
+  delay_between_requests: 0.2
+  max_concurrent: 5
+  user_agent: "Integrity-Lab-Scanner/1.0 (Academic Security Research)"
+  default_credentials:
+    - username: "alice"
+      password: "${ALICE_PASSWORD:-password123}"
+    - username: "bob"
+      password: "${BOB_PASSWORD:-password123}"
+    - username: "admin"
+      password: "${ADMIN_PASSWORD:-admin123}"
+
+modules:
+  # Désérialisation
+  deserial_endpoints:
+    - "/session"
+    - "/user/profile"
+    - "/cart"
+    - "/preferences"
+    - "/data"
+    - "/import"
+
+  deserial_cookie_names:
+    - "session"
+    - "sess"
+    - "user"
+    - "data"
+    - "state"
+    - "cart"
+
+  # Supply Chain
+  supply_chain_project_path: "."
+  supply_chain_check_sri:    true
+  supply_chain_npm_audit:    true
+  supply_chain_pip_audit:    true
+  known_malicious_packages:
+    - "colourama"
+    - "djago"
+    - "urlib3"
+    - "ctx"
+    - "noblesse"
+
+  # Mass Assignment
+  mass_assignment_endpoints:
+    - "/user/update"
+    - "/profile/update"
+    - "/account/update"
+    - "/auth/register"
+    - "/user/register"
+
+  mass_assignment_extra_fields:
+    - role: "admin"
+    - is_admin: true
+    - admin: true
+    - balance: 999999
+
+  # Integrity Check
+  integrity_check_endpoints:
+    - "/"
+    - "/login"
+    - "/dashboard"
+
+  # CI/CD
+  cicd_exposed_files:
+    - "/.github/workflows/deploy.yml"
+    - "/.gitlab-ci.yml"
+    - "/.travis.yml"
+    - "/Jenkinsfile"
+    - "/docker-compose.yml"
+
+  # Cookie Integrity
+  cookie_integrity_endpoints:
+    - "/auth/login"
+    - "/auth/me"
+    - "/account"
+
+  # Update endpoints
+  update_endpoints:
+    - "/update"
+    - "/update/check"
+    - "/plugin/install"
+
+output:
+  results_dir: "results"
+  log_file:    "logs/engine.log"
+  json_output: false
+  log_level:   "INFO"
+
+backend:
+  enabled:   false
+  base_url:  "http://localhost:8000"
+  api_token: ""

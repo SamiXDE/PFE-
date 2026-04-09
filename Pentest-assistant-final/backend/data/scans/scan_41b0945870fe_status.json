@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_41b0945870fe",
+  "status": "failed",
+  "target_url": "https://httpbin.org",
+  "scan_type": "quick",
+  "started_at": "2026-03-27T23:16:49.984025",
+  "completed_at": "2026-03-27T23:26:04.380332",
+  "pid": null,
+  "result_file": null,
+  "error": "Échec (code 1)"
+}

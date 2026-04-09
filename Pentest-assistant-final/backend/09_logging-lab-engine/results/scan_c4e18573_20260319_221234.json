@@ -1,0 +1,470 @@
+{
+  "scan_id": "c4e18573-7fd3-4c0d-85a7-4277e7005e45",
+  "target_url": "https://project-sahara-traveling.vercel.app/",
+  "status": "completed",
+  "started_at": "2026-03-19T22:07:06.878029+00:00",
+  "completed_at": "2026-03-19T22:12:34.935501",
+  "risk_score": 6.61,
+  "summary": {
+    "total_findings": 14,
+    "by_severity": {
+      "critical": 3,
+      "high": 8,
+      "medium": 1,
+      "low": 1,
+      "info": 1
+    },
+    "modules_run": 6
+  },
+  "modules": [
+    {
+      "module_name": "log_injection_tester",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "log_injection_tester",
+          "severity": "critical",
+          "title": "Template injection dans les logs — ssti_jinja2 interprété",
+          "description": "Le payload '{{7*7}}' a été interprété (résultat '49' trouvé). L'interface de logs ou le système de logging interprète des expressions template, permettant potentiellement une exécution de code côté serveur (SSTI → RCE).",
+          "endpoint": "/api/auth/login",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "Payload: {{7*7}} → '49' dans la réponse",
+          "request_sample": null,
+          "response_sample": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-nbv56vs3> <head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-jlpqxutv]{display:flex;flex-directio",
+          "remediation": "Encoder les caractères de template ({, }, $, %, #) dans les logs. Utiliser des logs structurés JSON plutôt que des templates string. Désactiver l'interprétation de templates dans l'interface de logs.",
+          "cwe_id": "CWE-117",
+          "cvss_score": 9.8,
+          "extra": {
+            "payload": "{{7*7}}",
+            "engine": "ssti_jinja2"
+          },
+          "timestamp": "2026-03-19T22:08:19.102918+00:00"
+        },
+        {
+          "module_name": "log_injection_tester",
+          "severity": "critical",
+          "title": "Template injection dans les logs — ssti_jinja2 interprété",
+          "description": "Le payload '{{7*7}}' a été interprété (résultat '49' trouvé). L'interface de logs ou le système de logging interprète des expressions template, permettant potentiellement une exécution de code côté serveur (SSTI → RCE).",
+          "endpoint": "/api/user/update",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "Payload: {{7*7}} → '49' dans la réponse",
+          "request_sample": null,
+          "response_sample": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-nbv56vs3> <head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-jlpqxutv]{display:flex;flex-directio",
+          "remediation": "Encoder les caractères de template ({, }, $, %, #) dans les logs. Utiliser des logs structurés JSON plutôt que des templates string. Désactiver l'interprétation de templates dans l'interface de logs.",
+          "cwe_id": "CWE-117",
+          "cvss_score": 9.8,
+          "extra": {
+            "payload": "{{7*7}}",
+            "engine": "ssti_jinja2"
+          },
+          "timestamp": "2026-03-19T22:08:19.414436+00:00"
+        },
+        {
+          "module_name": "log_injection_tester",
+          "severity": "critical",
+          "title": "Template injection dans les logs — ssti_jinja2 interprété",
+          "description": "Le payload '{{7*7}}' a été interprété (résultat '49' trouvé). L'interface de logs ou le système de logging interprète des expressions template, permettant potentiellement une exécution de code côté serveur (SSTI → RCE).",
+          "endpoint": "/api/search",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "Payload: {{7*7}} → '49' dans la réponse",
+          "request_sample": null,
+          "response_sample": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-nbv56vs3> <head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-jlpqxutv]{display:flex;flex-directio",
+          "remediation": "Encoder les caractères de template ({, }, $, %, #) dans les logs. Utiliser des logs structurés JSON plutôt que des templates string. Désactiver l'interprétation de templates dans l'interface de logs.",
+          "cwe_id": "CWE-117",
+          "cvss_score": 9.8,
+          "extra": {
+            "payload": "{{7*7}}",
+            "engine": "ssti_jinja2"
+          },
+          "timestamp": "2026-03-19T22:08:19.714512+00:00"
+        }
+      ],
+      "duration_ms": 77894,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-117",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T22:08:24.778016+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 3,
+        "critical": 3,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "sensitive_data_logger",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "sensitive_data_logger",
+          "severity": "low",
+          "title": "Header révélateur présent : Server: Vercel",
+          "description": "Le header 'Server' est présent dans les réponses HTTP. Révèle le serveur web et sa version. Ces informations peuvent aider un attaquant à cibler des vulnérabilités spécifiques à cette version.",
+          "endpoint": "/api/auth/me",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Server: Vercel",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Supprimer ou masquer le header 'Server' dans la configuration du serveur web. Ces headers ne doivent pas être exposés en production.",
+          "cwe_id": "CWE-200",
+          "cvss_score": 2.0,
+          "extra": {
+            "header": "Server",
+            "value": "Vercel"
+          },
+          "timestamp": "2026-03-19T22:08:38.698405+00:00"
+        }
+      ],
+      "duration_ms": 21536,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-532",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T22:08:46.320620+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "insufficient_logging_prober",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "insufficient_logging_prober",
+          "severity": "medium",
+          "title": "Impossible de vérifier le logging des connexions échouées — aucun log exposé",
+          "description": "Aucun endpoint de logs n'est accessible pour vérifier si les tentatives d'authentification échouées sont loggées. Il est impossible de confirmer que le logging est en place sans accès aux logs ou à un SIEM.",
+          "endpoint": "/api/auth/login",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "Aucun endpoint de logs accessible (200 OK)",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Mettre en place un SIEM (ELK, Splunk, Graylog) et s'assurer que les événements d'authentification y sont centralisés. Fournir au testeur un accès lecture aux logs pour validation.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 5.3,
+          "extra": {
+            "reason": "no_logs_accessible"
+          },
+          "timestamp": "2026-03-19T22:08:52.629550+00:00"
+        }
+      ],
+      "duration_ms": 88170,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-778",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T22:10:14.496651+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "alert_threshold_tester",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Pas de rate limiting sur les resets de mot de passe : /api/password/reset",
+          "description": "L'endpoint /api/password/reset accepte 10 demandes de reset de mot de passe consécutives sans rate limiting. Un attaquant peut inonder une victime d'emails de reset (spam), épuiser les ressources du serveur SMTP, ou dans certains cas invalider le compte en générant de nombreux tokens de reset.",
+          "endpoint": "/api/password/reset",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "10 resets demandés → statuts: [403, 403, 403, 403, 403, 403, 403, 403, 403, 403]\nHTTP 429 détecté: Non",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Limiter à 3 resets de mot de passe par email par heure. Implémenter un CAPTCHA sur le formulaire de reset. Logger toutes les demandes de reset avec l'IP source.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 6.5,
+          "extra": {
+            "responses": [
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403
+            ],
+            "endpoint": "/api/password/reset"
+          },
+          "timestamp": "2026-03-19T22:10:19.274995+00:00"
+        },
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Pas de rate limiting sur les resets de mot de passe : /api/auth/forgot-password",
+          "description": "L'endpoint /api/auth/forgot-password accepte 10 demandes de reset de mot de passe consécutives sans rate limiting. Un attaquant peut inonder une victime d'emails de reset (spam), épuiser les ressources du serveur SMTP, ou dans certains cas invalider le compte en générant de nombreux tokens de reset.",
+          "endpoint": "/api/auth/forgot-password",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "10 resets demandés → statuts: [403, 403, 403, 403, 403, 403, 403, 403, 403, 403]\nHTTP 429 détecté: Non",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Limiter à 3 resets de mot de passe par email par heure. Implémenter un CAPTCHA sur le formulaire de reset. Logger toutes les demandes de reset avec l'IP source.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 6.5,
+          "extra": {
+            "responses": [
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403
+            ],
+            "endpoint": "/api/auth/forgot-password"
+          },
+          "timestamp": "2026-03-19T22:10:23.401673+00:00"
+        },
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Pas de rate limiting sur les resets de mot de passe : /api/auth/reset-password",
+          "description": "L'endpoint /api/auth/reset-password accepte 10 demandes de reset de mot de passe consécutives sans rate limiting. Un attaquant peut inonder une victime d'emails de reset (spam), épuiser les ressources du serveur SMTP, ou dans certains cas invalider le compte en générant de nombreux tokens de reset.",
+          "endpoint": "/api/auth/reset-password",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "10 resets demandés → statuts: [403, 403, 403, 403, 403, 403, 403, 403, 403, 403]\nHTTP 429 détecté: Non",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Limiter à 3 resets de mot de passe par email par heure. Implémenter un CAPTCHA sur le formulaire de reset. Logger toutes les demandes de reset avec l'IP source.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 6.5,
+          "extra": {
+            "responses": [
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403
+            ],
+            "endpoint": "/api/auth/reset-password"
+          },
+          "timestamp": "2026-03-19T22:10:27.523611+00:00"
+        },
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Pas de rate limiting sur les resets de mot de passe : /api/user/password/reset",
+          "description": "L'endpoint /api/user/password/reset accepte 10 demandes de reset de mot de passe consécutives sans rate limiting. Un attaquant peut inonder une victime d'emails de reset (spam), épuiser les ressources du serveur SMTP, ou dans certains cas invalider le compte en générant de nombreux tokens de reset.",
+          "endpoint": "/api/user/password/reset",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "10 resets demandés → statuts: [403, 403, 403, 403, 403, 403, 403, 403, 403, 403]\nHTTP 429 détecté: Non",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Limiter à 3 resets de mot de passe par email par heure. Implémenter un CAPTCHA sur le formulaire de reset. Logger toutes les demandes de reset avec l'IP source.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 6.5,
+          "extra": {
+            "responses": [
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403,
+              403
+            ],
+            "endpoint": "/api/user/password/reset"
+          },
+          "timestamp": "2026-03-19T22:10:31.638292+00:00"
+        },
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Scraping API non détecté — 30 requêtes sans blocage",
+          "description": "30 requêtes ont été envoyées en rafale (~50 req/s) vers /api/account sans qu'aucune détection ni rate limiting ne se déclenche. Un attaquant peut extraire toutes les données de l'API sans être détecté ni bloqué.",
+          "endpoint": "/api/account",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Requêtes envoyées: 30\nFréquence: ~15 req/s\nHTTP 429 reçu: Non\nStatuts: [403]",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter un rate limiting global : max 60 req/min par IP authentifiée, max 20 req/min par IP non authentifiée. Détecter les patterns de scraping (requêtes séquentielles sur les IDs). Référence : OWASP API Security Top 10 — API4:2023 Unrestricted Resource Consumption.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 7.5,
+          "extra": {
+            "requests_made": 30,
+            "rate_limited": false
+          },
+          "timestamp": "2026-03-19T22:10:42.906567+00:00"
+        },
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Scan d'endpoints non détecté — 57 chemins scannés sans blocage",
+          "description": "Un scan de 57 endpoints en ~20.9s (3 req/s) n'a déclenché aucune détection ni blocage. Un attaquant peut énumérer toute la surface d'attaque de l'application sans être détecté. Réponses obtenues: {403: 57}.",
+          "endpoint": "/multiple",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Paths scannés: 57\nDurée: 20.9s (3 req/s)\nRéponses par statut: {403: 57}\nHTTP 429: Non",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter une détection de scanning : - Alerter si >50 requêtes 404 en <1 minute depuis la même IP - Bloquer les IPs qui scannent avec des User-Agents de scanner connus - Utiliser un WAF avec règles anti-scanning (ModSecurity, NAXSI). Configurer des alertes automatiques pour les comportements suspects : - 5+ échecs de connexion consécutifs → alerte SOC + blocage temporaire IP - 100+ requêtes/minute depuis la même IP → alerte + rate limiting - Accès depuis une géolocalisation inhabituelle → alerte + MFA forcé Référence : OWASP Security Logging Cheat Sheet, NIST SP 800-61.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 7.0,
+          "extra": {
+            "paths_scanned": 57,
+            "req_per_sec": 2.7,
+            "responses": {
+              "403": 57
+            }
+          },
+          "timestamp": "2026-03-19T22:11:03.820818+00:00"
+        },
+        {
+          "module_name": "alert_threshold_tester",
+          "severity": "high",
+          "title": "Pas de politique de verrouillage de compte détectée",
+          "description": "10 tentatives de connexion échouées sur 'alice' n'ont pas déclenché de verrouillage (HTTP 423) ni de message de suspension. L'absence de politique de verrouillage facilite les attaques par brute force.",
+          "endpoint": "/api/auth/login",
+          "method": "POST",
+          "parameter": null,
+          "evidence": "10 tentatives échouées → aucun verrouillage détecté",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter une politique de verrouillage : verrouiller le compte après 5-10 échecs consécutifs. Permettre le déverrouillage via email ou admin uniquement. Logger chaque événement de verrouillage.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 7.5,
+          "extra": {
+            "lockout_detected": false
+          },
+          "timestamp": "2026-03-19T22:11:08.124900+00:00"
+        }
+      ],
+      "duration_ms": 53845,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-778",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T22:11:08.348865+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 7,
+        "critical": 0,
+        "high": 7
+      }
+    },
+    {
+      "module_name": "audit_trail_checker",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "audit_trail_checker",
+          "severity": "high",
+          "title": "Aucun trail d'audit accessible détecté",
+          "description": "Aucun des 6 endpoints d'audit testés n'a retourné de données de trail d'audit. L'absence de trail d'audit rend impossible : l'investigation forensique post-incident, la preuve légale, la conformité RGPD/PCI-DSS/SOX, et la détection d'abus.",
+          "endpoint": "/api/audit (et variantes)",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Endpoints testés: ['/api/audit', '/api/audit-log', '/api/admin/audit', '/api/events', '/api/history', '/api/activity']\nAucun n'a retourné de données d'audit (200 avec contenu)",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter une table d'audit dans la base de données avec les colonnes : id, timestamp (UTC), user_id, action, resource_type, resource_id, old_value (JSON), new_value (JSON), ip_address, user_agent, result. Utiliser une table append-only (INSERT uniquement, pas d'UPDATE/DELETE). Référence : OWASP Logging Cheat Sheet, NIST SP 800-92.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 7.5,
+          "extra": {
+            "tested_endpoints": [
+              "/api/audit",
+              "/api/audit-log",
+              "/api/admin/audit",
+              "/api/events",
+              "/api/history",
+              "/api/activity"
+            ]
+          },
+          "timestamp": "2026-03-19T22:11:11.365932+00:00"
+        },
+        {
+          "module_name": "audit_trail_checker",
+          "severity": "info",
+          "title": "Aucun honeytoken détecté dans l'application",
+          "description": "L'application ne semble pas avoir de honeytokens (pièges à attaquants). Les honeytokens sont des ressources factices dont l'accès déclenche une alerte immédiate. Ils permettent de détecter les attaquants avec un taux de faux positifs quasi nul (OWASP recommandation).",
+          "endpoint": "/api/admin/secret (et variantes)",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Endpoints de honeytokens testés: ['/api/admin/secret', '/api/internal/config', '/api/private/keys', '/api/debug/credentials']\nAucun honeytoken accessible trouvé",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter des honeytokens dans l'application : - Créer des comptes admin factices dans la BDD - Créer des endpoints factices (/api/internal/secret) - Déclencher une alerte haute priorité dès qu'un honeytoken est accédé Référence : OWASP A09:2025 Recommendation — Honeytokens.",
+          "cwe_id": "CWE-778",
+          "cvss_score": 0.0,
+          "extra": {
+            "honeytokens_found": 0
+          },
+          "timestamp": "2026-03-19T22:11:44.139143+00:00"
+        }
+      ],
+      "duration_ms": 35787,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-778",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T22:11:44.143124+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 2,
+        "critical": 0,
+        "high": 1
+      }
+    },
+    {
+      "module_name": "log_exposure_detector",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 50779,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-532",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T22:12:34.929963+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    }
+  ]
+}

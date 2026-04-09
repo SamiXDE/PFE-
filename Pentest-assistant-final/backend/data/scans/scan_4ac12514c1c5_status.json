@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_4ac12514c1c5",
+  "status": "completed",
+  "target_url": "https://project-sahara-traveling.vercel.app/",
+  "scan_type": "custom",
+  "started_at": "2026-03-28T02:09:21.526466",
+  "completed_at": "2026-03-28T02:10:44.735946",
+  "pid": null,
+  "result_file": "orchestrator_a6fb0369_20260328_021044.json",
+  "error": null
+}

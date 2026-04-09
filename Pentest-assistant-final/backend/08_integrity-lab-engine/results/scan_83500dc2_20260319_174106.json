@@ -1,0 +1,40 @@
+{
+  "scan_id": "83500dc2",
+  "target_url": "https://ecampus-ests.uca.ma/",
+  "status": "completed",
+  "started_at": "2026-03-19T17:40:35.886331+00:00",
+  "completed_at": "2026-03-19T17:41:06.153664+00:00",
+  "risk_score": 0.0,
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "modules_run": 1
+  },
+  "modules": [
+    {
+      "module_name": "deserial_scanner",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 30254,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-502",
+        "target": "https://ecampus-ests.uca.ma/"
+      },
+      "started_at": "2026-03-19T17:41:06.149420+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    }
+  ]
+}

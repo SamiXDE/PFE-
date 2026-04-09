@@ -1,0 +1,39 @@
+{
+  "tool": "passive_crawl_audit",
+  "target": "https://jumia.com/",
+  "status": "completed",
+  "started_at_epoch": 1775657488.9350686,
+  "finished_at_epoch": 1775657495.4735174,
+  "duration_seconds": 6.538,
+  "findings_count": 4,
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #1 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #2 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "medium",
+      "title": "Formulaire potentiellement sans token CSRF",
+      "evidence": "Form #3 sans champ hidden anti-CSRF évident",
+      "recommendation": "Ajouter un token CSRF côté serveur et le valider à la soumission.",
+      "cwe": "CWE-352"
+    },
+    {
+      "severity": "info",
+      "title": "robots.txt contient des chemins disallow",
+      "evidence": "4 directives Disallow détectées",
+      "recommendation": "Vérifier que ces chemins sensibles sont aussi protégés côté backend.",
+      "cwe": "CWE-200"
+    }
+  ]
+}

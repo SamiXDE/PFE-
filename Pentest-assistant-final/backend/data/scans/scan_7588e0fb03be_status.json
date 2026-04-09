@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_7588e0fb03be",
+  "status": "completed",
+  "target_url": "https://httpbin.org",
+  "scan_type": "custom",
+  "started_at": "2026-03-27T23:43:28.718350",
+  "completed_at": "2026-03-27T23:46:52.342226",
+  "pid": null,
+  "result_file": null,
+  "error": null
+}

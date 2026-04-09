@@ -1,0 +1,135 @@
+{
+  "scan_id": "92067838",
+  "target_url": "https://juice-shop.herokuapp.com/#/",
+  "status": "completed",
+  "started_at": "2026-03-19T17:31:51.984136+00:00",
+  "completed_at": "2026-03-19T17:39:24.972631+00:00",
+  "risk_score": 0.0,
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "modules_run": 6
+  },
+  "modules": [
+    {
+      "module_name": "deserial_scanner",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 420809,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-502",
+        "target": "https://juice-shop.herokuapp.com/#/"
+      },
+      "started_at": "2026-03-19T17:38:52.800271+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "supply_chain_auditor",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 14059,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-829",
+        "target": "https://juice-shop.herokuapp.com/#/"
+      },
+      "started_at": "2026-03-19T17:39:06.863798+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "mass_assignment_prober",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 8766,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-915",
+        "target": "https://juice-shop.herokuapp.com/#/"
+      },
+      "started_at": "2026-03-19T17:39:15.635404+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "integrity_checker",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 127,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-345",
+        "target": "https://juice-shop.herokuapp.com/#/"
+      },
+      "started_at": "2026-03-19T17:39:15.767153+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "cicd_auditor",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 4749,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-506",
+        "target": "https://juice-shop.herokuapp.com/#/"
+      },
+      "started_at": "2026-03-19T17:39:20.521619+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "cookie_integrity_tester",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 4444,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-565",
+        "target": "https://juice-shop.herokuapp.com/#/"
+      },
+      "started_at": "2026-03-19T17:39:24.971557+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    }
+  ]
+}

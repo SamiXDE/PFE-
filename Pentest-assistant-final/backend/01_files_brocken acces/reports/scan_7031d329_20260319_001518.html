@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAC-Lab Security Report — 7031d329</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        header { background: linear-gradient(135deg, #161b22, #21262d); border: 1px solid #30363d; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+        h1 { color: #f85149; font-size: 2rem; margin-bottom: 0.5rem; }
+        .meta { color: #8b949e; font-size: 0.9rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; }
+        .critical .stat-number { color: #f85149; }
+        .high .stat-number { color: #f0883e; }
+        .medium .stat-number { color: #e3b341; }
+        .low .stat-number { color: #58a6ff; }
+        .info .stat-number { color: #3fb950; }
+        .stat-label { color: #8b949e; font-size: 0.85rem; margin-top: 0.25rem; }
+        .findings-section { margin-bottom: 2rem; }
+        h2 { color: #f0f6fc; border-bottom: 1px solid #30363d; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .finding-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; border-left: 4px solid #30363d; }
+        .finding-card.critical { border-left-color: #f85149; }
+        .finding-card.high { border-left-color: #f0883e; }
+        .finding-card.medium { border-left-color: #e3b341; }
+        .finding-card.low { border-left-color: #58a6ff; }
+        .finding-card.info { border-left-color: #3fb950; }
+        .finding-title { font-size: 1.1rem; font-weight: bold; color: #f0f6fc; margin-bottom: 0.5rem; }
+        .finding-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: bold; }
+        .badge.critical { background: #3d0a0a; color: #f85149; }
+        .badge.high { background: #3d1f0a; color: #f0883e; }
+        .badge.medium { background: #3d2e0a; color: #e3b341; }
+        .badge.low { background: #0a1f3d; color: #58a6ff; }
+        .badge.info { background: #0a2e1f; color: #3fb950; }
+        .finding-endpoint { font-family: monospace; background: #0d1117; padding: 0.5rem; border-radius: 4px; font-size: 0.85rem; color: #79c0ff; margin-bottom: 0.75rem; }
+        .finding-desc, .finding-evidence, .finding-remediation { font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .label { color: #8b949e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+        .evidence-box { background: #0d1117; border: 1px solid #30363d; border-radius: 4px; padding: 0.75rem; font-family: monospace; font-size: 0.8rem; white-space: pre-wrap; color: #e3b341; max-height: 200px; overflow-y: auto; }
+        .remediation-box { background: #0a2e1f; border: 1px solid #3fb950; border-radius: 4px; padding: 0.75rem; font-size: 0.85rem; color: #3fb950; }
+        footer { text-align: center; color: #8b949e; font-size: 0.8rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #30363d; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🔒 BAC-Lab Security Report</h1>
+        <div class="meta">
+            <div>Scan ID: <strong>7031d329</strong></div>
+            <div>Cible: <strong>http://httpbin.org</strong></div>
+            <div>Date: 2026-03-19 00:15:13</div>
+            <div>Modules: idor_scanner</div>
+            <div>Durée: 5.0s</div>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        
+        
+        <div class="stat-card critical"><div class="stat-number">0</div><div class="stat-label">🔴 Critiques</div></div>
+        <div class="stat-card high"><div class="stat-number">0</div><div class="stat-label">🟠 Élevés</div></div>
+        <div class="stat-card medium"><div class="stat-number">0</div><div class="stat-label">🟡 Moyens</div></div>
+        <div class="stat-card low"><div class="stat-number">0</div><div class="stat-label">🔵 Faibles</div></div>
+        <div class="stat-card info"><div class="stat-number">0</div><div class="stat-label">🟢 Info</div></div>
+    </div>
+
+    
+    
+    
+
+    <footer>
+        BAC-Lab Security Platform — PFE Cybersécurité — OWASP A01:2025 — Usage académique
+    </footer>
+</div>
+</body>
+</html>

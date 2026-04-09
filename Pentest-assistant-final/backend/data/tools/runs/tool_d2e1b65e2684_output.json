@@ -1,0 +1,25 @@
+{
+  "tool": "reflection_audit",
+  "target": "https://www.ultrapc.ma/",
+  "status": "completed",
+  "started_at_epoch": 1775656590.0751133,
+  "finished_at_epoch": 1775656592.210334,
+  "duration_seconds": 2.135,
+  "findings_count": 2,
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "R�flexion d'entr�e d�tect�e",
+      "evidence": "Le marqueur de test est refl�t� dans la r�ponse (https://www.ultrapc.ma/?q=PA_XSS_TEST_MARKER_9f8a7).",
+      "recommendation": "Encoder/sanitiser strictement les entr�es utilisateur avant rendu HTML.",
+      "cwe": "CWE-79"
+    },
+    {
+      "severity": "info",
+      "title": "Balises script pr�sentes dans la r�ponse",
+      "evidence": "Pr�sence de JavaScript c�t� client (information contextuelle).",
+      "recommendation": "V�rifier les protections XSS (CSP, encodage output, templating s�r).",
+      "cwe": "CWE-79"
+    }
+  ]
+}

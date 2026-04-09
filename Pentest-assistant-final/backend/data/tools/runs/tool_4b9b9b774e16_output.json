@@ -1,0 +1,18 @@
+{
+  "tool": "subdomain_finder",
+  "target": "jumia.com",
+  "status": "completed",
+  "started_at_epoch": 1775657450.2030225,
+  "finished_at_epoch": 1775657452.0895326,
+  "duration_seconds": 1.887,
+  "findings_count": 1,
+  "findings": [
+    {
+      "severity": "info",
+      "title": "Sous-domaines actifs détectés",
+      "evidence": "www.jumia.com -> 162.159.141.127\napi.jumia.com -> 162.159.141.127\nmail.jumia.com -> 74.125.206.121",
+      "recommendation": "Vérifier l'exposition de chaque sous-domaine et désactiver ceux non nécessaires.",
+      "cwe": "CWE-200"
+    }
+  ]
+}

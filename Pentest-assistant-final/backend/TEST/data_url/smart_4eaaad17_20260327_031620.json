@@ -1,0 +1,70 @@
+{
+  "target": {
+    "url": "https://httpbin.org",
+    "technology": {
+      "framework": null,
+      "server": "gunicorn/19.9.0",
+      "language": null
+    },
+    "api_prefix_detected": ""
+  },
+  "recon": {
+    "urls_discovered": 2,
+    "sources": {
+      "crawler": 2,
+      "sitemap": 0,
+      "openapi": 0,
+      "js_parser": 0
+    },
+    "urls_validated": 2,
+    "urls_excluded": 0,
+    "duration_seconds": 0.0
+  },
+  "scan": {
+    "endpoints_tested": 2,
+    "findings": [
+      {
+        "id": "HEADERS-001",
+        "severity": "medium",
+        "title": "Missing security headers",
+        "endpoint": "/",
+        "method": "GET",
+        "parameter": null,
+        "payload": null,
+        "evidence": "Missing: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, Referrer-Policy, Permissions-Policy",
+        "cvss_score": 5.3,
+        "remediation": "Add standard security headers (CSP, HSTS, XFO, XCTO, etc.).",
+        "cwe_id": "CWE-693",
+        "timestamp": "2026-03-27T02:16:20.187303+00:00"
+      },
+      {
+        "id": "HEADERS-001",
+        "severity": "medium",
+        "title": "Missing security headers",
+        "endpoint": "/forms/post",
+        "method": "GET",
+        "parameter": null,
+        "payload": null,
+        "evidence": "Missing: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, Referrer-Policy, Permissions-Policy",
+        "cvss_score": 5.3,
+        "remediation": "Add standard security headers (CSP, HSTS, XFO, XCTO, etc.).",
+        "cwe_id": "CWE-693",
+        "timestamp": "2026-03-27T02:16:20.347547+00:00"
+      }
+    ],
+    "summary": {
+      "total_findings": 2,
+      "by_severity": {
+        "medium": 2
+      },
+      "risk_score": 5.0
+    },
+    "duration_seconds": 0.0
+  },
+  "metadata": {
+    "scanner_version": "1.0.0",
+    "total_requests": 13,
+    "started_at": "",
+    "completed_at": ""
+  }
+}

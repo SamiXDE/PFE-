@@ -1,0 +1,18 @@
+{
+  "tool": "subdomain_finder",
+  "target": "udemy.com",
+  "status": "completed",
+  "started_at_epoch": 1775657433.346708,
+  "finished_at_epoch": 1775657434.6167917,
+  "duration_seconds": 1.27,
+  "findings_count": 1,
+  "findings": [
+    {
+      "severity": "info",
+      "title": "Sous-domaines actifs détectés",
+      "evidence": "www.udemy.com -> 104.16.143.237\napi.udemy.com -> 104.16.143.237\ndev.udemy.com -> 104.16.142.237\nstaging.udemy.com -> 104.16.143.237\nadmin.udemy.com -> 104.16.142.237\nmail.udemy.com -> 74.125.71.121\ncdn.udemy.com -> 104.16.142.237\nstatic.udemy.com -> 104.16.143.237\napp.udemy.com -> 104.16.143.237\nbeta.udemy.com -> 104.16.143.237\nm.udemy.com -> 104.16.143.237",
+      "recommendation": "Vérifier l'exposition de chaque sous-domaine et désactiver ceux non nécessaires.",
+      "cwe": "CWE-200"
+    }
+  ]
+}

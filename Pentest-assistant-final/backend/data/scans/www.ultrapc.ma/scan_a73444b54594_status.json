@@ -1,0 +1,12 @@
+{
+  "scan_id": "scan_a73444b54594",
+  "status": "completed",
+  "target_url": "https://www.ultrapc.ma/",
+  "target_folder": "C:\\Users\\houss\\Desktop\\Pentest-Assistant_v2.0.0\\backend\\data\\scans\\www.ultrapc.ma",
+  "scan_type": "custom",
+  "started_at": "2026-03-28T21:25:42.713728",
+  "completed_at": "2026-03-28T21:30:03.828440",
+  "pid": null,
+  "result_file": "orchestrator_356a1eed_20260328_213003.json",
+  "error": null
+}

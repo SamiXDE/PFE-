@@ -1,0 +1,157 @@
+{
+  "scan_time": "2026-03-19T23:15:31.046678",
+  "target_url": "https://ecampus-ests.uca.ma",
+  "site_profile": {
+    "base_url": "https://ecampus-ests.uca.ma",
+    "tech_stack": [],
+    "server": "openresty",
+    "framework": "",
+    "is_php": false,
+    "has_login": true,
+    "login_path": "/login/index.php",
+    "login_fields": {
+      "username_field": "logintoken",
+      "password_field": "password"
+    }
+  },
+  "endpoints": [
+    {
+      "path": "",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/course/search.php",
+      "method": "GET",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/login/index.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/login/index.php",
+      "method": "POST",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/user/view.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/mod/forum/discuss.php",
+      "method": "GET",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/course/jumpto.php",
+      "method": "POST",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/course/index.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/user/contactsitesupport.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/admin/tool/dataprivacy/summary.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/theme/yui_combo.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/theme/styles.php/moove/1763815127_1/all",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/login/forgot_password.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/login/forgot_password.php",
+      "method": "POST",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/auth/oauth2/login.php",
+      "method": "GET",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/v3/signin/identifier",
+      "method": "POST",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/mod/forum/view.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/mod/forum/search.php",
+      "method": "GET",
+      "source": "form",
+      "confidence": 1.0
+    },
+    {
+      "path": "/mod/url/view.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/course/view.php",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/signin/v2/usernamerecovery",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    },
+    {
+      "path": "/lifecycle/flows/signup",
+      "method": "GET",
+      "source": "crawl",
+      "confidence": 1.0
+    }
+  ]
+}

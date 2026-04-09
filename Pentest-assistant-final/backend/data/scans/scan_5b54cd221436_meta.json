@@ -1,0 +1,7 @@
+{
+  "scan_id": "scan_5b54cd221436",
+  "scan_type": "custom",
+  "engines": "misconfiguration",
+  "target_url": "https://httpbin.org/",
+  "created_at": "2026-03-29T18:09:24.107007"
+}

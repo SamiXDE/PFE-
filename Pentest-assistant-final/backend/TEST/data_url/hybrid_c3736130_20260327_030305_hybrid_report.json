@@ -1,0 +1,58 @@
+{
+  "scan_id": "hybrid_c3736130",
+  "timestamp": "20260327_030305",
+  "scanner_type": "Hybrid Security Scanner",
+  "target_url": "https://project-sahara-traveling.vercel.app",
+  "phases": {
+    "phase_1_smart_discovery": {
+      "status": "completed",
+      "urls_discovered": 1,
+      "urls_validated": 1,
+      "findings": [
+        {
+          "id": "HEADERS-001",
+          "severity": "medium",
+          "title": "Missing security headers",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "payload": null,
+          "evidence": "Missing: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy",
+          "cvss_score": 5.3,
+          "remediation": "Add standard security headers (CSP, HSTS, XFO, XCTO, etc.).",
+          "cwe_id": "CWE-693",
+          "timestamp": "2026-03-27T02:03:25.956900+00:00"
+        }
+      ],
+      "risk_score": 5.0
+    },
+    "phase_2_simple_scan": {
+      "status": "completed",
+      "engines_used": [
+        "all"
+      ],
+      "findings": [
+        {
+          "engine": "broken_access",
+          "severity": "medium",
+          "title": "Potential IDOR vulnerability",
+          "endpoint": "/api/user/profile",
+          "description": "Endpoint may be vulnerable to IDOR attacks"
+        }
+      ],
+      "total_findings": 1
+    }
+  },
+  "overall_summary": {
+    "total_findings": 2,
+    "smart_discovery_findings": 1,
+    "simple_scan_findings": 1,
+    "overall_risk_score": 5.0
+  },
+  "metadata": {
+    "started_at": "2026-03-27T03:03:29.509016",
+    "completed_at": "2026-03-27T03:03:29.509023",
+    "total_duration_seconds": 0,
+    "data_directory": "c:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\TEST\\data_url"
+  }
+}

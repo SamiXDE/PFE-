@@ -1,0 +1,12 @@
+{
+  "scan_id": "scan_553f663236ce",
+  "status": "completed",
+  "target_url": "https://www.ultrapc.ma/",
+  "target_folder": "C:\\Users\\houss\\Desktop\\Pentest-Assistant_v2.0.0\\backend\\data\\scans\\www.ultrapc.ma",
+  "scan_type": "custom",
+  "started_at": "2026-03-28T18:50:04.437384",
+  "completed_at": "2026-03-28T18:50:04.754751",
+  "pid": null,
+  "result_file": null,
+  "error": null
+}

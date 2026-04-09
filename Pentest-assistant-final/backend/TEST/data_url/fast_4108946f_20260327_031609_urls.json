@@ -1,0 +1,39 @@
+{
+  "scan_id": "fast_4108946f",
+  "timestamp": "20260327_031609",
+  "target_url": "https://httpbin.org",
+  "discovery_phase": {
+    "total_discovered": 2,
+    "total_validated": 2,
+    "discovered_urls": [
+      "https://httpbin.org/",
+      "https://httpbin.org/forms/post"
+    ],
+    "validated_endpoints": [
+      {
+        "url": "https://httpbin.org/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "url": "https://httpbin.org/forms/post",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  },
+  "simple_scan_targets": {
+    "base_urls": [
+      "https://httpbin.org/",
+      "https://httpbin.org/forms/post"
+    ],
+    "api_endpoints": [
+      "https://httpbin.org/",
+      "https://httpbin.org/forms/post"
+    ],
+    "all_urls": [
+      "https://httpbin.org/",
+      "https://httpbin.org/forms/post"
+    ]
+  }
+}

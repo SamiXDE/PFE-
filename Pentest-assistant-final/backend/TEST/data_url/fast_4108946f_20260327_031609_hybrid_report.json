@@ -1,0 +1,75 @@
+{
+  "scan_id": "fast_4108946f",
+  "timestamp": "20260327_031609",
+  "scanner_type": "Fast Hybrid Security Scanner",
+  "target_url": "https://httpbin.org",
+  "phases": {
+    "phase_1_smart_discovery": {
+      "status": "completed",
+      "urls_discovered": 2,
+      "urls_validated": 2,
+      "findings": [
+        {
+          "id": "HEADERS-001",
+          "severity": "medium",
+          "title": "Missing security headers",
+          "endpoint": "/",
+          "method": "GET",
+          "parameter": null,
+          "payload": null,
+          "evidence": "Missing: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, Referrer-Policy, Permissions-Policy",
+          "cvss_score": 5.3,
+          "remediation": "Add standard security headers (CSP, HSTS, XFO, XCTO, etc.).",
+          "cwe_id": "CWE-693",
+          "timestamp": "2026-03-27T02:16:20.187303+00:00"
+        },
+        {
+          "id": "HEADERS-001",
+          "severity": "medium",
+          "title": "Missing security headers",
+          "endpoint": "/forms/post",
+          "method": "GET",
+          "parameter": null,
+          "payload": null,
+          "evidence": "Missing: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, Referrer-Policy, Permissions-Policy",
+          "cvss_score": 5.3,
+          "remediation": "Add standard security headers (CSP, HSTS, XFO, XCTO, etc.).",
+          "cwe_id": "CWE-693",
+          "timestamp": "2026-03-27T02:16:20.347547+00:00"
+        }
+      ],
+      "risk_score": 5.0
+    },
+    "phase_2_simple_scan": {
+      "status": "completed",
+      "engines_used": [
+        "all"
+      ],
+      "findings": [
+        {
+          "engine": "broken_access",
+          "severity": "medium",
+          "title": "Potential IDOR vulnerability (test)",
+          "endpoint": "https://httpbin.org/",
+          "description": "Test mode - endpoint may be vulnerable",
+          "cwe_id": "CWE-639",
+          "cvss_score": 5.0,
+          "remediation": "Implement proper authorization checks"
+        }
+      ],
+      "total_findings": 1
+    }
+  },
+  "overall_summary": {
+    "total_findings": 3,
+    "smart_discovery_findings": 2,
+    "simple_scan_findings": 1,
+    "overall_risk_score": 5.0
+  },
+  "metadata": {
+    "mode": "fast",
+    "started_at": "2026-03-27T03:16:20.356860",
+    "completed_at": "2026-03-27T03:16:20.356867",
+    "data_directory": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\TEST\\data_url"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_475a52c66c76",
+  "scan_type": "custom",
+  "engines": "misconfiguration",
+  "target_url": "https://www.ultrapc.ma/",
+  "created_at": "2026-03-29T19:07:41.706429",
+  "progress": 100,
+  "current_engine": null,
+  "status": "completed",
+  "completed_at": "2026-03-29T18:11:56.915019"
+}

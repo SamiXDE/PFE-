@@ -1,0 +1,78 @@
+{
+  "scan_id": "5ca54ef9-1833-4907-981e-b09dcdc93917",
+  "target_url": "https://ecampus-ests.uca.ma/login/index.php",
+  "status": "completed",
+  "started_at": "2026-03-19T22:29:20.747504+00:00",
+  "completed_at": "2026-03-19T22:30:05.204717",
+  "risk_score": 0.0,
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "modules_run": 3
+  },
+  "modules": [
+    {
+      "module_name": "log_injection_tester",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 43450,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-117",
+        "target": "https://ecampus-ests.uca.ma/login/index.php"
+      },
+      "started_at": "2026-03-19T22:30:04.204023+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "sensitive_data_logger",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 719,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-532",
+        "target": "https://ecampus-ests.uca.ma/login/index.php"
+      },
+      "started_at": "2026-03-19T22:30:04.929781+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "log_exposure_detector",
+      "status": "cancelled",
+      "findings": [],
+      "duration_ms": 261,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-532",
+        "target": "https://ecampus-ests.uca.ma/login/index.php"
+      },
+      "started_at": "2026-03-19T22:30:05.199168+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    }
+  ]
+}

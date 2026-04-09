@@ -1,0 +1,14 @@
+# Logging-Lab Engine — Dépendances Python
+# A09:2025 Security Logging & Alerting Failures
+
+requests==2.32.3
+urllib3==2.2.2
+PyYAML==6.0.2
+python-dotenv==1.0.1
+structlog==24.4.0
+click==8.1.7
+rich==13.7.1
+python-jose[cryptography]==3.3.0
+python-dateutil==2.9.0
+pytest==8.2.2
+responses==0.25.3

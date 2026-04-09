@@ -1,0 +1,452 @@
+{
+  "scan_id": "as_20260328_214513",
+  "target_domain": "formaplus.atwebpages.com",
+  "started_at": "2026-03-28T20:45:13.021621+00:00",
+  "completed_at": "2026-03-28T20:45:29.373559+00:00",
+  "status": "completed",
+  "subdomains": [
+    {
+      "subdomain": "formaplus.atwebpages.com",
+      "ip": "185.176.43.110",
+      "status": "active",
+      "http_status": 200,
+      "title": "Centre TPSI - Accueil",
+      "technologies": [],
+      "open_ports": [
+        21,
+        80,
+        443
+      ],
+      "risk_level": "low"
+    },
+    {
+      "subdomain": "mail.formaplus.atwebpages.com",
+      "ip": "185.176.43.22",
+      "status": "active",
+      "http_status": 200,
+      "title": "Webmail",
+      "technologies": [],
+      "open_ports": [
+        25,
+        80,
+        110,
+        143,
+        443,
+        993,
+        995
+      ],
+      "risk_level": "low"
+    }
+  ],
+  "ip_addresses": {
+    "185.176.43.110": {
+      "ip": "185.176.43.110",
+      "subdomains": [
+        "formaplus.atwebpages.com"
+      ],
+      "status": "active"
+    },
+    "185.176.43.22": {
+      "ip": "185.176.43.22",
+      "subdomains": [
+        "mail.formaplus.atwebpages.com"
+      ],
+      "status": "active"
+    }
+  },
+  "open_ports": [
+    {
+      "port": 21,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "FTP",
+      "banner": "220 ::ffff:185.176.43.110 FTP server ready\r\n",
+      "risk": "high"
+    },
+    {
+      "port": 22,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SSH",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 23,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Telnet",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 25,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SMTP",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 53,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "DNS",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 80,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "HTTP",
+      "banner": "HTTP/1.1 404 Not Found\r\nDate: Sat, 28 Mar 2026 20:45:18 GMT\r\nServer: Apache\r\nContent-Length: 315\r\nConnection: close\r\nContent-Type: text/html; charset=iso-8859-1\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//IETF//DTD ",
+      "risk": "low"
+    },
+    {
+      "port": 110,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "POP3",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 143,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "IMAP",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 443,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "HTTPS",
+      "banner": "HTTP/1.1 400 Bad Request\r\nDate: Sat, 28 Mar 2026 20:45:18 GMT\r\nServer: Apache\r\nContent-Length: 483\r\nConnection: close\r\nContent-Type: text/html; charset=iso-8859-1\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//IETF//DT",
+      "risk": "low"
+    },
+    {
+      "port": 445,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SMB",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 993,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "IMAPS",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 995,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "POP3S",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 1433,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MSSQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 1521,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Oracle",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 3306,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MySQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 3389,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "RDP",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 5432,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "PostgreSQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 5900,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "VNC",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 6379,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Redis",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 8080,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "HTTP-Proxy",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 8443,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "HTTPS-Alt",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 9000,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "PHP-FPM",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 9200,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Elasticsearch",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 27017,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MongoDB",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 21,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "FTP",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 22,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SSH",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 23,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Telnet",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 25,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "SMTP",
+      "banner": "220 mail1.runhosting.com ESMTP\r\n221 2.7.0 Error: I can break rules, too. Goodbye.\r\n",
+      "risk": "medium"
+    },
+    {
+      "port": 53,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "DNS",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 80,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "HTTP",
+      "banner": "HTTP/1.1 301 Moved Permanently\r\nDate: Sat, 28 Mar 2026 20:45:23 GMT\r\nServer: Apache\r\nLocation: https://www.mailindeed.com/\r\nContent-Length: 275\r\nConnection: close\r\nContent-Type: text/html; charset=iso",
+      "risk": "low"
+    },
+    {
+      "port": 110,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "POP3",
+      "banner": "+OK POP3 perditon ready on mail1.runhosting.com 00030d0b\r\n",
+      "risk": "medium"
+    },
+    {
+      "port": 143,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "IMAP",
+      "banner": "* OK [CAPABILITY IMAP4 IMAP4REV1 UIDPLUS CHILDREN NAMESPACE THREAD=ORDEREDSUBJECT THREAD=REFERENCES SORT QUOTA IDLE STARTTLS] perdition ready on mail1.runhosting.com 00030e78\r\n",
+      "risk": "medium"
+    },
+    {
+      "port": 443,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "HTTPS",
+      "banner": "HTTP/1.1 400 Bad Request\r\nDate: Sat, 28 Mar 2026 20:45:23 GMT\r\nServer: Apache\r\nContent-Length: 402\r\nConnection: close\r\nContent-Type: text/html; charset=iso-8859-1\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD",
+      "risk": "low"
+    },
+    {
+      "port": 445,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SMB",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 993,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "IMAPS",
+      "banner": null,
+      "risk": "low"
+    },
+    {
+      "port": 995,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "POP3S",
+      "banner": null,
+      "risk": "low"
+    },
+    {
+      "port": 1433,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MSSQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 1521,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Oracle",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 3306,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MySQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 3389,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "RDP",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 5432,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "PostgreSQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 5900,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "VNC",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 6379,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Redis",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 8080,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "HTTP-Proxy",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 8443,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "HTTPS-Alt",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 9000,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "PHP-FPM",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 9200,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Elasticsearch",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 27017,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MongoDB",
+      "banner": null,
+      "risk": "unknown"
+    }
+  ],
+  "technologies": [],
+  "summary": {
+    "total_subdomains": 2,
+    "total_active": 2,
+    "total_ports": 10,
+    "total_technologies": 0,
+    "risk_score": 5.0
+  },
+  "errors": []
+}

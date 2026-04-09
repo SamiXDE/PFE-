@@ -1,0 +1,251 @@
+{
+  "scan_id": "as_20260328_220534",
+  "target_domain": "www.ultrapc.ma",
+  "started_at": "2026-03-28T21:05:34.288981+00:00",
+  "completed_at": "2026-03-28T21:05:42.092397+00:00",
+  "status": "completed",
+  "subdomains": [
+    {
+      "subdomain": "www.ultrapc.ma",
+      "ip": "144.76.138.207",
+      "status": "active",
+      "http_status": 200,
+      "title": "PC Gamer Maroc | UltraPC - Meilleur Prix Ordinateur Gamer",
+      "technologies": [
+        "jQuery"
+      ],
+      "open_ports": [
+        21,
+        25,
+        80,
+        110,
+        143,
+        443,
+        993,
+        995,
+        3306
+      ],
+      "risk_level": "low"
+    }
+  ],
+  "ip_addresses": {
+    "144.76.138.207": {
+      "ip": "144.76.138.207",
+      "subdomains": [
+        "www.ultrapc.ma"
+      ],
+      "status": "active"
+    }
+  },
+  "open_ports": [
+    {
+      "port": 21,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "FTP",
+      "banner": "220 Welcome! Please note that all activity is logged.\r\n530 Please login with USER and PASS.\r\n",
+      "risk": "high"
+    },
+    {
+      "port": 22,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SSH",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 23,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Telnet",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 25,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "SMTP",
+      "banner": "220 static.207.138.76.144.clients.your-server.de\r\n500 unrecognized command\r\n500 unrecognized command\r\n",
+      "risk": "medium"
+    },
+    {
+      "port": 53,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "DNS",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 80,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "HTTP",
+      "banner": "HTTP/1.1 200 OK\r\nServer: nginx\r\nDate: Sat, 28 Mar 2026 21:05:36 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 2520\r\nConnection: close\r\nVary: Accept-Encoding\r\nLast-Modified: Mon, 07 Jul ",
+      "risk": "low"
+    },
+    {
+      "port": 110,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "POP3",
+      "banner": "+OK Mail Delivery Agent\r\n-ERR Unknown command.\r\n-ERR Unknown command.\r\n",
+      "risk": "medium"
+    },
+    {
+      "port": 143,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "IMAP",
+      "banner": "* OK [CAPABILITY IMAP4rev1 SASL-IR LOGIN-REFERRALS ID ENABLE IDLE LITERAL+ STARTTLS AUTH=PLAIN AUTH=LOGIN] Mail Delivery Agent\r\nGET BAD Error in IMAP command received by server.\r\n* BAD Error in IMAP c",
+      "risk": "medium"
+    },
+    {
+      "port": 443,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "HTTPS",
+      "banner": "HTTP/1.1 400 Bad Request\r\nServer: nginx\r\nDate: Sat, 28 Mar 2026 21:05:36 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 248\r\nConnection: close\r\n\r\n<html>\r\n<head><title>400 The plain HTTP ",
+      "risk": "low"
+    },
+    {
+      "port": 445,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "SMB",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 993,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "IMAPS",
+      "banner": "",
+      "risk": "low"
+    },
+    {
+      "port": 995,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "POP3S",
+      "banner": "",
+      "risk": "low"
+    },
+    {
+      "port": 1433,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MSSQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 1521,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Oracle",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 3306,
+      "protocol": "TCP",
+      "state": "open",
+      "service": "MySQL",
+      "banner": "\\\u0000\u0000\u0000\n11.4.7-MariaDB-deb12-log\u0000T\u000b\u0000f7|-jN)!\u0000\u0002\u0000\u0015\u0000\u0000\u0000\u0000\u0000\u0000\u001d\u0000\u0000\u0000hka&6z)VX5B*\u0000mysql_native_password\u0000!\u0000\u0000\u0001\u0004#08S01Got packets out of order",
+      "risk": "critical"
+    },
+    {
+      "port": 3389,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "RDP",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 5432,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "PostgreSQL",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 5900,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "VNC",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 6379,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Redis",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 8080,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "HTTP-Proxy",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 8443,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "HTTPS-Alt",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 9000,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "PHP-FPM",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 9200,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "Elasticsearch",
+      "banner": null,
+      "risk": "unknown"
+    },
+    {
+      "port": 27017,
+      "protocol": "TCP",
+      "state": "filtered",
+      "service": "MongoDB",
+      "banner": null,
+      "risk": "unknown"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "jQuery",
+      "version": ".",
+      "category": "JS Library",
+      "confidence": 100,
+      "risk": "high"
+    }
+  ],
+  "summary": {
+    "total_subdomains": 1,
+    "total_active": 1,
+    "total_ports": 9,
+    "total_technologies": 1,
+    "risk_score": 20.0
+  },
+  "errors": []
+}

@@ -1,0 +1,243 @@
+{
+  "scan_id": "65091095",
+  "target_url": "https://project-sahara-traveling.vercel.app/",
+  "status": "completed",
+  "started_at": "2026-03-19T21:37:49.195951+00:00",
+  "completed_at": "2026-03-19T21:39:19.653379+00:00",
+  "risk_score": 6.4,
+  "summary": {
+    "total_findings": 5,
+    "by_severity": {
+      "critical": 1,
+      "high": 2,
+      "medium": 2,
+      "low": 0,
+      "info": 0
+    },
+    "modules_run": 6
+  },
+  "modules": [
+    {
+      "module_name": "deserial_scanner",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 33629,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-502",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T21:38:22.835622+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "supply_chain_auditor",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : fonts.googleapis.com (stylesheet)",
+          "description": "La ressource externe http://fonts.googleapis.com/css?family=Crete+Round chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link href=\"http://fonts.googleapis.com/css?family=Crete+Round\" rel=\"stylesheet\">\nURL: http://fonts.googleapis.com/css?family=Crete+Round\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "http://fonts.googleapis.com/css?family=Crete+Round",
+            "domain": "fonts.googleapis.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T21:38:23.657229+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "high",
+          "title": "Ressource externe sans SRI : cdnjs.cloudflare.com (stylesheet)",
+          "description": "La ressource externe https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css chargée dans / n'a pas d'attribut integrity (SRI — Subresource Integrity). Si le CDN est compromis (supply chain attack), du JavaScript malveillant peut être exécuté dans le contexte de l'application. Exemple SolarWinds-like : un attaquant compromet le CDN et injecte du code.",
+          "endpoint": "/",
+          "method": "STATIC",
+          "parameter": "<stylesheet src>",
+          "evidence": "Tag trouvé: <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css\">\nURL: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css\nintegrity présent: Non\nCDN de confiance: Oui",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ajouter l'attribut integrity (SRI — Subresource Integrity) à tous les scripts et feuilles de style chargés depuis des CDN externes. Exemple: <script src='...' integrity='sha384-...' crossorigin='anonymous'> Référence : MDN Subresource Integrity, OWASP Supply Chain Security.",
+          "cwe_id": "CWE-830",
+          "cvss_score": 7.5,
+          "extra": {
+            "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css",
+            "domain": "cdnjs.cloudflare.com",
+            "tag_type": "stylesheet",
+            "trusted_cdn": true
+          },
+          "timestamp": "2026-03-19T21:38:23.657818+00:00"
+        },
+        {
+          "module_name": "supply_chain_auditor",
+          "severity": "medium",
+          "title": "Fichier de lock manquant : requirements.lock pour requirements.txt",
+          "description": "Le fichier C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt existe mais son fichier de lock (requirements.lock) est absent. Sans fichier de lock, les installations ne sont pas reproductibles et peuvent installer des versions différentes (potentiellement vulnérables) à chaque déploiement.",
+          "endpoint": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt",
+          "method": "STATIC",
+          "parameter": null,
+          "evidence": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt trouvé mais C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.lock absent",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Générer le fichier de lock avec: `pip freeze > requirements.lock` et le committer dans le VCS.",
+          "cwe_id": "CWE-494",
+          "cvss_score": 4.3,
+          "extra": {
+            "manifest": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.txt",
+            "lock_file": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\requirements.lock"
+          },
+          "timestamp": "2026-03-19T21:38:27.969568+00:00"
+        }
+      ],
+      "duration_ms": 5103,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-829",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T21:38:27.971112+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 3,
+        "critical": 0,
+        "high": 2
+      }
+    },
+    {
+      "module_name": "mass_assignment_prober",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 525,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-915",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T21:38:28.525780+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "integrity_checker",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "integrity_checker",
+          "severity": "medium",
+          "title": "CSP (Content-Security-Policy) manquant sur /api/auth/login",
+          "description": "L'endpoint /api/auth/login ne retourne pas de header Content-Security-Policy. Sans CSP, le navigateur ne peut pas vérifier l'intégrité des scripts chargés et est vulnérable aux attaques XSS et supply chain.",
+          "endpoint": "/api/auth/login",
+          "method": "GET",
+          "parameter": null,
+          "evidence": "Header Content-Security-Policy absent",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Implémenter une politique CSP stricte avec script-src 'nonce-...' ou 'sha256-...' pour vérifier l'intégrité des scripts inline.",
+          "cwe_id": "CWE-353",
+          "cvss_score": 5.4,
+          "extra": {},
+          "timestamp": "2026-03-19T21:38:45.028601+00:00"
+        }
+      ],
+      "duration_ms": 17557,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-345",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T21:38:46.116183+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 1,
+        "critical": 0,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "cicd_auditor",
+      "status": "completed",
+      "findings": [
+        {
+          "module_name": "cicd_auditor",
+          "severity": "critical",
+          "title": "Secret(s) détecté(s) dans config.yaml",
+          "description": "2 secret(s) potentiel(s) détecté(s) dans 'C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml': ['Mot de passe', 'Mot de passe']. Ces secrets peuvent être exposés dans les logs CI/CD, l'historique Git, ou accessibles à des développeurs non autorisés.",
+          "endpoint": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml",
+          "method": "STATIC",
+          "parameter": null,
+          "evidence": "Fichier: C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml\nTypes de secrets: ['Mot de passe', 'Mot de passe']\nLignes concernées:\n  L.19: password: \"***\"\n  L.21: password: \"***\"\n  L.23: password: \"***\"",
+          "request_sample": null,
+          "response_sample": null,
+          "remediation": "Ne jamais stocker de secrets (tokens, passwords, API keys) dans les fichiers de pipeline. Utiliser les variables d'environnement sécurisées du CI/CD (GitHub Secrets, GitLab CI Variables). Scanner automatiquement le code avec git-secrets, truffleHog ou detect-secrets. Référence : OWASP Secrets Management Cheat Sheet.",
+          "cwe_id": "CWE-312",
+          "cvss_score": 9.5,
+          "extra": {
+            "file": "C:\\Users\\PC\\Desktop\\PFE_V6_19-03-26\\integrity-lab-engine\\config\\config.yaml",
+            "secret_types": [
+              "Mot de passe",
+              "Mot de passe"
+            ],
+            "count": 2
+          },
+          "timestamp": "2026-03-19T21:38:51.901579+00:00"
+        }
+      ],
+      "duration_ms": 25437,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-506",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T21:39:11.597888+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 1,
+        "critical": 1,
+        "high": 0
+      }
+    },
+    {
+      "module_name": "cookie_integrity_tester",
+      "status": "completed",
+      "findings": [],
+      "duration_ms": 7979,
+      "error_message": null,
+      "metadata": {
+        "version": "1.0.0",
+        "cwe_id": "CWE-565",
+        "target": "https://project-sahara-traveling.vercel.app/"
+      },
+      "started_at": "2026-03-19T21:39:19.648014+00:00",
+      "completed_at": null,
+      "summary": {
+        "total": 0,
+        "critical": 0,
+        "high": 0
+      }
+    }
+  ]
+}

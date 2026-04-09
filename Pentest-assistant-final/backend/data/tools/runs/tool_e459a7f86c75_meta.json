@@ -1,0 +1,12 @@
+{
+  "run_id": "tool_e459a7f86c75",
+  "tool_slug": "dns-lookup",
+  "target": "https://jumia.com/",
+  "status": "completed",
+  "created_at": "2026-04-08T14:11:28.127342",
+  "started_at": "2026-04-08T14:11:28.334127",
+  "completed_at": "2026-04-08T14:11:35.631944",
+  "error": null,
+  "findings_count": 4,
+  "user_id": 7
+}

@@ -1,0 +1,44 @@
+# Backend Dependencies for Pentest Assistant v2.0.0
+
+# FastAPI & Server
+fastapi>=0.135.0
+uvicorn[standard]>=0.42.0
+python-multipart>=0.0.20
+
+# Database
+sqlalchemy>=2.0.40
+psycopg2-binary>=2.9.10
+
+# Authentication & Security
+python-jose[cryptography]>=3.3.0
+PyJWT>=2.8.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.1
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# HTTP & Scanning
+requests>=2.32.0
+urllib3>=2.2.0
+httpx>=0.28.0
+
+# CLI & Output
+rich>=13.7.0
+click>=8.1.7
+loguru>=0.7.0
+
+# Configuration
+pyyaml>=6.0.1
+
+# Utilities
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+
+# Rapports PDF
+reportlab>=4.0.0
+
+# Pentest-assistant labs (exception / supply-chain / crypto / auth engines)
+structlog>=24.0.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
