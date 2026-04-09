@@ -102,6 +102,7 @@ class AttackSurfaceReport:
             "summary": {
                 "total_subdomains": self.total_subdomains,
                 "total_active": self.total_active,
+                "total_ips": len(self.ip_addresses),
                 "total_ports": self.total_ports,
                 "total_technologies": self.total_technologies,
                 "risk_score": self.risk_score,

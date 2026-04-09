@@ -28,7 +28,7 @@ import uuid
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 from urllib.parse import quote, urlparse
 from functools import wraps
 
@@ -59,169 +59,221 @@ from basedonnee.plan_limits import (
     plan_usage_as_dict,
 )
 
-# ─── Bootstrap BDD : une seule transaction (évite N× latence réseau Supabase) ─
+# ─── Bootstrap BDD : create_all puis migrations en transactions séparées ─
+# Un gros BEGIN unique faisait qu’un ALTER annulé (timeout Supabase) rollbackait create_all ;
+# sans message console, le démarrage semblait « bloqué » avant qu’Uvicorn n’affiche quoi que ce soit.
 
 _logger = logging.getLogger(__name__)
 
 
-def _bootstrap_database() -> None:
-    """
-    Crée les tables et applique les migrations légers en un seul BEGIN…COMMIT.
-    Sans cela, chaque helper ouvrait une connexion / transaction séparée (très lent
-    si la base est loin). connect_timeout ne limite que le TCP, pas le nombre d’allers-retours.
+def _pg_column_exists(conn, table: str, column: str) -> bool:
+    row = conn.execute(
+        text(
+            """
+            SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = :t AND column_name = :c
+            """
+        ),
+        {"t": table, "c": column},
+    ).first()
+    return row is not None
 
-    Ne pas utiliser SET LOCAL statement_timeout ici : un ALTER TABLE users ADD COLUMN peut
-    attendre un verrou ACCESS EXCLUSIVE longtemps ; un timeout court annule la migration
-    (QueryCanceled) alors que l’opération est légitime.
-    """
+
+def _bootstrap_create_tables() -> None:
     try:
         with engine.begin() as conn:
-            dialect = conn.dialect.name
-
             Base.metadata.create_all(bind=conn)
-
-            if dialect == "postgresql":
-                check_sql = text(
-                    """
-                    SELECT c.conname AS constraint_name, confrelid::regclass::text AS referenced_table
-                    FROM pg_constraint c
-                    JOIN pg_class t ON t.oid = c.conrelid
-                    JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = ANY(c.conkey)
-                    WHERE c.contype = 'f'
-                      AND t.relname = 'vulnerabilities'
-                      AND a.attname = 'scan_id'
-                    """
-                )
-                row = conn.execute(check_sql).mappings().first()
-                if row:
-                    referenced_table = str(row.get("referenced_table") or "")
-                    if not referenced_table.endswith("pentest_scans"):
-                        constraint_name = row.get("constraint_name")
-                        if constraint_name:
-                            conn.execute(
-                                text(
-                                    'ALTER TABLE vulnerabilities DROP CONSTRAINT "'
-                                    + str(constraint_name).replace('"', "")
-                                    + '"'
-                                )
-                            )
-                        conn.execute(
-                            text(
-                                """
-                                ALTER TABLE vulnerabilities
-                                ADD CONSTRAINT vulnerabilities_scan_id_fkey
-                                FOREIGN KEY (scan_id)
-                                REFERENCES pentest_scans(id)
-                                ON DELETE CASCADE
-                                """
-                            )
-                        )
-
-                conn.execute(
-                    text(
-                        "ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS remediation TEXT"
-                    )
-                )
-                conn.execute(
-                    text("ALTER TABLE targets ADD COLUMN IF NOT EXISTS user_id INTEGER")
-                )
-                conn.execute(
-                    text(
-                        "CREATE INDEX IF NOT EXISTS idx_targets_user_id ON targets(user_id)"
-                    )
-                )
-                fk_check = conn.execute(
-                    text(
-                        """
-                        SELECT 1 FROM pg_constraint WHERE conname = 'targets_user_id_fkey'
-                        """
-                    )
-                ).first()
-                if not fk_check:
-                    conn.execute(
-                        text(
-                            """
-                            ALTER TABLE targets
-                            ADD CONSTRAINT targets_user_id_fkey
-                            FOREIGN KEY (user_id)
-                            REFERENCES users(id)
-                            ON DELETE SET NULL
-                            """
-                        )
-                    )
-
-                conn.execute(
-                    text(
-                        "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_address VARCHAR"
-                    )
-                )
-                conn.execute(
-                    text(
-                        "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_agent TEXT"
-                    )
-                )
-                conn.execute(
-                    text(
-                        "CREATE INDEX IF NOT EXISTS idx_sessions_user_id_created_at ON sessions(user_id, created_at DESC)"
-                    )
-                )
-
-                # PG 11+ : idempotent (évite les faux négatifs information_schema / rollback partiel)
-                conn.execute(
-                    text(
-                        "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
-                    )
-                )
-
-            elif dialect == "sqlite":
-                conn.execute(
-                    text(
-                        "ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS remediation TEXT"
-                    )
-                )
-                conn.execute(
-                    text("ALTER TABLE targets ADD COLUMN IF NOT EXISTS user_id INTEGER")
-                )
-                conn.execute(
-                    text(
-                        "CREATE INDEX IF NOT EXISTS idx_targets_user_id ON targets(user_id)"
-                    )
-                )
-                conn.execute(
-                    text(
-                        "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_address VARCHAR"
-                    )
-                )
-                conn.execute(
-                    text(
-                        "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_agent TEXT"
-                    )
-                )
-                conn.execute(
-                    text(
-                        "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
-                    )
-                )
-            else:
-                conn.execute(
-                    text(
-                        "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
-                    )
-                )
     except Exception:
         _logger.exception(
-            "Échec du bootstrap base de données — vérifiez SUPABASE_DB_* et le réseau."
+            "Échec create_all — vérifiez SUPABASE_DB_* et le réseau."
         )
+
+
+def _bootstrap_postgresql_migrations() -> None:
+    def _tx(label: str, fn: Callable[[Any], None]) -> None:
+        try:
+            with engine.begin() as conn:
+                fn(conn)
+        except Exception:
+            _logger.exception("Migration PostgreSQL (%s) — ignorée ou à rejouer à la main.", label)
+
+    def _fk_scan_id(conn):
+        check_sql = text(
+            """
+            SELECT c.conname AS constraint_name, confrelid::regclass::text AS referenced_table
+            FROM pg_constraint c
+            JOIN pg_class t ON t.oid = c.conrelid
+            JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = ANY(c.conkey)
+            WHERE c.contype = 'f'
+              AND t.relname = 'vulnerabilities'
+              AND a.attname = 'scan_id'
+            """
+        )
+        row = conn.execute(check_sql).mappings().first()
+        if row:
+            referenced_table = str(row.get("referenced_table") or "")
+            if not referenced_table.endswith("pentest_scans"):
+                constraint_name = row.get("constraint_name")
+                if constraint_name:
+                    conn.execute(
+                        text(
+                            'ALTER TABLE vulnerabilities DROP CONSTRAINT "'
+                            + str(constraint_name).replace('"', "")
+                            + '"'
+                        )
+                    )
+                conn.execute(
+                    text(
+                        """
+                        ALTER TABLE vulnerabilities
+                        ADD CONSTRAINT vulnerabilities_scan_id_fkey
+                        FOREIGN KEY (scan_id)
+                        REFERENCES pentest_scans(id)
+                        ON DELETE CASCADE
+                        """
+                    )
+                )
+
+    def _remediation(conn):
+        if not _pg_column_exists(conn, "vulnerabilities", "remediation"):
+            conn.execute(
+                text(
+                    "ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS remediation TEXT"
+                )
+            )
+
+    def _targets_user(conn):
+        if not _pg_column_exists(conn, "targets", "user_id"):
+            conn.execute(text("ALTER TABLE targets ADD COLUMN IF NOT EXISTS user_id INTEGER"))
+        conn.execute(
+            text("CREATE INDEX IF NOT EXISTS idx_targets_user_id ON targets(user_id)")
+        )
+        fk_check = conn.execute(
+            text("SELECT 1 FROM pg_constraint WHERE conname = 'targets_user_id_fkey'")
+        ).first()
+        if not fk_check:
+            conn.execute(
+                text(
+                    """
+                    ALTER TABLE targets
+                    ADD CONSTRAINT targets_user_id_fkey
+                    FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE SET NULL
+                    """
+                )
+            )
+
+    def _sessions_cols(conn):
+        if not _pg_column_exists(conn, "sessions", "ip_address"):
+            conn.execute(
+                text(
+                    "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_address VARCHAR"
+                )
+            )
+        if not _pg_column_exists(conn, "sessions", "user_agent"):
+            conn.execute(
+                text("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_agent TEXT")
+            )
+        conn.execute(
+            text(
+                "CREATE INDEX IF NOT EXISTS idx_sessions_user_id_created_at ON sessions(user_id, created_at DESC)"
+            )
+        )
+
+    def _users_plan(conn):
+        if _pg_column_exists(conn, "users", "plan"):
+            return
+        conn.execute(
+            text(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
+            )
+        )
+
+    _tx("vulnerabilities.scan_id FK", _fk_scan_id)
+    _tx("vulnerabilities.remediation", _remediation)
+    _tx("targets.user_id", _targets_user)
+    _tx("sessions ip/user_agent + index", _sessions_cols)
+    _tx("users.plan", _users_plan)
+
+
+def _bootstrap_sqlite_migrations() -> None:
+    try:
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS remediation TEXT"
+                )
+            )
+            conn.execute(
+                text("ALTER TABLE targets ADD COLUMN IF NOT EXISTS user_id INTEGER")
+            )
+            conn.execute(
+                text(
+                    "CREATE INDEX IF NOT EXISTS idx_targets_user_id ON targets(user_id)"
+                )
+            )
+            conn.execute(
+                text(
+                    "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_address VARCHAR"
+                )
+            )
+            conn.execute(
+                text(
+                    "ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_agent TEXT"
+                )
+            )
+            conn.execute(
+                text(
+                    "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
+                )
+            )
+    except Exception:
+        _logger.exception(
+            "Échec migrations SQLite — vérifiez le fichier de base."
+        )
+
+
+def _bootstrap_generic_plan_column() -> None:
+    try:
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
+                )
+            )
+    except Exception:
+        _logger.exception(
+            "Échec migration users.plan — vérifiez la base."
+        )
+
+
+def _bootstrap_database() -> None:
+    _bootstrap_create_tables()
+    try:
+        with engine.connect() as c:
+            dialect = c.dialect.name
+    except Exception:
+        _logger.exception("Impossible de lire le dialecte SQL — migrations ignorées.")
+        return
+
+    if dialect == "postgresql":
+        _bootstrap_postgresql_migrations()
+    elif dialect == "sqlite":
+        _bootstrap_sqlite_migrations()
+    else:
+        _bootstrap_generic_plan_column()
 
 
 def _ensure_users_plan_column_separate_tx() -> None:
     """
-    Deuxième chance si le gros bootstrap a rollback (timeout, erreur SQL) : la colonne
-    users.plan reste absente et toute requête ORM sur User échoue sans elle.
-    Transaction courte, uniquement ADD COLUMN IF NOT EXISTS.
+    Deuxième chance si le bootstrap a échoué partiellement.
+    Si la colonne existe déjà, on ne lance pas d'ALTER (évite verrous / timeout Supabase).
     """
     try:
         with engine.begin() as conn:
+            if conn.dialect.name == "postgresql" and _pg_column_exists(conn, "users", "plan"):
+                return
             conn.execute(
                 text(
                     "ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(32) NOT NULL DEFAULT 'free'"
@@ -234,8 +286,10 @@ def _ensure_users_plan_column_separate_tx() -> None:
         )
 
 
+print("[api_server] Connexion à la base et migrations (peut prendre ~10–30 s avec Supabase)…", flush=True)
 _bootstrap_database()
 _ensure_users_plan_column_separate_tx()
+print("[api_server] Bootstrap BDD terminé — chargement des routes…", flush=True)
 
 # ─── Configuration ────────────────────────────────────────────────
 BASE_DIR = Path(__file__).parent
@@ -612,18 +666,19 @@ def _build_user_response(
     pu: Optional[PlanUsageSnapshot] = None
     if include_plan_usage:
         pu = PlanUsageSnapshot(**plan_usage_as_dict(db, u))
+    eff_admin = _effective_is_admin(db, u)
     return UserResponse(
         id=u.id,
         username=u.username,
         email=u.email,
         is_active=u.is_active,
-        is_admin=u.is_admin,
+        is_admin=eff_admin,
         created_at=u.created_at,
         last_login_at=last_sess.created_at if last_sess else None,
         last_login_ip=last_sess.ip_address if last_sess else None,
         last_user_agent=last_sess.user_agent if last_sess else None,
         plan=plan_val,
-        plan_unlimited=bool(u.is_admin),
+        plan_unlimited=eff_admin,
         plan_usage=pu,
     )
 
@@ -676,19 +731,30 @@ def get_current_user():
 
     return dependency
 
+
+def _effective_is_admin(db: Session, u: User) -> bool:
+    """
+    Admin si colonne is_admin OU rôle 'admin' (insensible à la casse).
+    Aligné avec la liste admin pour éviter 403 alors que l'UI affiche admin.
+    """
+    if getattr(u, "is_admin", False):
+        return True
+    role = (
+        db.query(UserRole)
+        .join(Role)
+        .filter(UserRole.user_id == u.id, Role.name.ilike("admin"))
+        .first()
+    )
+    return role is not None
+
+
 def get_current_admin_user(current_user: User = Depends(get_current_user()), db: Session = Depends(get_db)) -> User:
-    """Vérifie que l'utilisateur est administrateur."""
-    if not current_user.is_admin:
-        # Vérifier via la table user_roles aussi
-        user_role = db.query(UserRole).join(Role).filter(
-            UserRole.user_id == current_user.id,
-            Role.name == "admin"
-        ).first()
-        if not user_role and not current_user.is_admin:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Admin privileges required"
-            )
+    """Vérifie que l'utilisateur est administrateur (flag ou rôle)."""
+    if not _effective_is_admin(db, current_user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin privileges required",
+        )
     return current_user
 
 def log_action(user: Optional[User], action: str, details: Optional[str], db: Session):
@@ -1037,12 +1103,12 @@ async def delete_user(
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
 
-    # Empêcher la suppression du dernier admin.
-    if user.is_admin:
-        remaining_admins = db.query(User).filter(User.is_admin == True, User.id != user_id).count()
-        if remaining_admins == 0:
+    # Ne pas supprimer le dernier compte disposant de privilèges admin (flag ou rôle).
+    if _effective_is_admin(db, user):
+        others = db.query(User).filter(User.id != user_id).all()
+        if not any(_effective_is_admin(db, u) for u in others):
             raise HTTPException(status_code=400, detail="Cannot delete the last admin account")
-    
+
     username = user.username
     try:
         from basedonnee.models import UserSetting, File, Report, ScanTag
@@ -1072,6 +1138,14 @@ async def delete_user(
 
         # Nettoyage targets du user
         db.query(TargetORM).filter(TargetORM.user_id == user_id).delete(synchronize_session=False)
+
+        # FK vers users : annonces, fichiers utilisateur, runs d'outils (sinon erreur SQL)
+        db.query(AnnouncementORM).filter(AnnouncementORM.created_by == user_id).update(
+            {AnnouncementORM.created_by: None}, synchronize_session=False
+        )
+        db.query(File).filter(File.user_id == user_id).delete(synchronize_session=False)
+        for tr in db.query(ToolRunORM).filter(ToolRunORM.user_id == user_id).all():
+            db.delete(tr)
 
         db.delete(user)
         db.commit()
@@ -1144,6 +1218,89 @@ async def admin_ip_lookup(
         continent_name=payload.get("continent_name"),
         location=payload.get("location") if isinstance(payload.get("location"), dict) else None,
     )
+
+
+@app.get("/api/admin/stats")
+async def admin_global_stats(
+    current_user: User = Depends(get_current_admin_user),
+    db: Session = Depends(get_db),
+):
+    """[ADMIN] Compteurs globaux (utilisateurs, scans, outils)."""
+    return {
+        "users_count": db.query(User).count(),
+        "tool_runs_count": db.query(ToolRunORM).count(),
+        "pentest_scans_count": db.query(PentestScan).count(),
+        "attack_surface_scans_count": db.query(AttackSurfaceScan).filter(AttackSurfaceScan.scan_id.like("as_%")).count(),
+    }
+
+
+@app.get("/api/admin/pentest-scans")
+async def admin_list_pentest_scans(
+    current_user: User = Depends(get_current_admin_user),
+    db: Session = Depends(get_db),
+    limit: int = Query(200, ge=1, le=500),
+):
+    """[ADMIN] Tous les scans pentest (tous utilisateurs)."""
+    scans = db.query(PentestScan).order_by(PentestScan.started_at.desc()).limit(limit).all()
+    out: List[Dict[str, Any]] = []
+    for scan in scans:
+        uname = None
+        if scan.user_id:
+            u = db.query(User).filter(User.id == scan.user_id).first()
+            uname = u.username if u else None
+        meta = _read_json(_scan_meta_path(scan.scan_id), {})
+        out.append(
+            {
+                "id": scan.id,
+                "scan_id": scan.scan_id,
+                "domain": scan.domain,
+                "status": scan.status,
+                "user_id": scan.user_id,
+                "username": uname,
+                "scan_type": meta.get("scan_type"),
+                "started_at": scan.started_at.isoformat() if scan.started_at else None,
+                "completed_at": scan.completed_at.isoformat() if scan.completed_at else None,
+                "error": scan.error,
+            }
+        )
+    return out
+
+
+@app.get("/api/admin/attack-surface-scans")
+async def admin_list_all_attack_surface(
+    current_user: User = Depends(get_current_admin_user),
+    db: Session = Depends(get_db),
+    limit: int = Query(200, ge=1, le=500),
+):
+    """[ADMIN] Tous les scans surface d'attaque (tous utilisateurs)."""
+    scans = (
+        db.query(AttackSurfaceScan)
+        .filter(AttackSurfaceScan.scan_id.like("as_%"))
+        .order_by(AttackSurfaceScan.started_at.desc())
+        .limit(limit)
+        .all()
+    )
+    out: List[Dict[str, Any]] = []
+    for scan in scans:
+        uname = None
+        if scan.user_id:
+            u = db.query(User).filter(User.id == scan.user_id).first()
+            uname = u.username if u else None
+        out.append(
+            {
+                "id": scan.id,
+                "scan_id": scan.scan_id,
+                "domain": scan.domain,
+                "status": scan.status,
+                "user_id": scan.user_id,
+                "username": uname,
+                "started_at": scan.started_at.isoformat() if scan.started_at else None,
+                "completed_at": scan.completed_at.isoformat() if scan.completed_at else None,
+                "error": scan.error,
+            }
+        )
+    return out
+
 
 # ─── Endpoints: Dashboard ────────────────────────────────────────
 @app.get("/api/dashboard", response_model=DashboardStats)
@@ -1956,9 +2113,17 @@ async def get_attack_surface_scans(
             result_path = BASE_DIR / scan.result_file
             payload = _read_json(result_path, {})
             if payload:
-                row["summary"] = payload.get("summary")
+                summary = payload.get("summary")
+                if not isinstance(summary, dict):
+                    summary = {}
+                else:
+                    summary = dict(summary)
+                ip_map = payload.get("ip_addresses") or {}
+                if isinstance(ip_map, dict) and summary.get("total_ips") is None:
+                    summary["total_ips"] = len(ip_map)
+                row["summary"] = summary
                 row["subdomains"] = payload.get("subdomains", [])
-                row["ip_addresses"] = payload.get("ip_addresses", {})
+                row["ip_addresses"] = ip_map if isinstance(ip_map, dict) else {}
                 row["open_ports"] = payload.get("open_ports", [])
                 row["technologies"] = payload.get("technologies", [])
         enriched.append(row)
@@ -1983,6 +2148,7 @@ class ToolRunResponse(BaseModel):
     run_id: str
     tool_slug: str
     target: str
+    user_id: int
     status: str
     created_at: datetime
     started_at: Optional[datetime] = None
@@ -2064,6 +2230,7 @@ def _serialize_tool_run_row(row: ToolRunORM) -> ToolRunResponse:
         run_id=row.run_id,
         tool_slug=row.tool_slug,
         target=row.target,
+        user_id=int(row.user_id),
         status=row.status,
         created_at=row.created_at,
         started_at=row.started_at,
@@ -2298,8 +2465,10 @@ async def run_tool_scan(
         run_id=run_id,
         tool_slug=tool_slug,
         target=target,
+        user_id=int(current_user.id),
         status="queued",
         created_at=created_at,
+        findings_count=0,
     )
 
 
@@ -2484,6 +2653,7 @@ async def delete_attack_surface_scan(
 
 # ─── Point d'entrée ──────────────────────────────────────────────
 if __name__ == "__main__":
+    print(f"[api_server] Lancement du serveur HTTP (port {PORT})…", flush=True)
     uvicorn.run(
         app,
         host=os.getenv("API_HOST", "0.0.0.0"),
