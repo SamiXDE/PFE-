@@ -36,7 +36,7 @@ from basedonnee.db import get_db, engine, Base
 from orchestrator.scan_job import run_pentest_scan_job
 from attack_surface_scanner import AttackSurfaceScanner
 from notifications import send_welcome_verification_email, send_registration_code_email
-from rapport import (
+from reporting import (
     build_pentest_report_dict,
     build_report_from_disk,
     enrich_payload_from_orchestrator_if_empty,
@@ -44,6 +44,7 @@ from rapport import (
     meta_allows_user,
     render_pentest_report_pdf,
 )
+from reporting.owasp_tools_reporting import generate_tool_run_reports
 from basedonnee.models import (
     Role, User, UserRole, Vulnerability as VulnerabilityORM,
     PentestScan, AttackSurfaceScan, Target as TargetORM, Alert as AlertORM, Log, Session as SessionORM,
@@ -2179,6 +2180,7 @@ def _slugify_domain(domain: str) -> str:
 
 
 TOOLS_DIR = BASE_DIR / "Tools"
+TOOLS_REPORTS_DIR = BASE_DIR / "data" / "tools" / "reports"
 
 TOOL_SCRIPTS: Dict[str, str] = {
     # Scripts backend "natifs"
@@ -2294,6 +2296,19 @@ def _run_tool_job(run_id: str, tool_slug: str, target: str) -> None:
                 payload = {"raw_output": stdout}
         except Exception:
             payload = {"raw_output": stdout}
+
+        # Rapport standardisé centralisé pour TOUS les scripts OWASP tools.
+        # On ne bloque jamais le run si la génération de rapport échoue.
+        try:
+            generate_tool_run_reports(
+                output_root=TOOLS_REPORTS_DIR,
+                run_id=run_id,
+                tool_slug=tool_slug,
+                target=target,
+                payload=payload,
+            )
+        except Exception:
+            pass
 
         findings_count = int(payload.get("findings_count") or len(payload.get("findings", [])) or 0)
         db_run = db.query(ToolRunORM).filter(ToolRunORM.run_id == run_id).first()
@@ -2514,6 +2529,18 @@ async def get_tool_run_output(
         .filter(ToolRunFindingORM.tool_run_id == db_row.id)
         .all()
     )
+    report_json_abs = TOOLS_REPORTS_DIR / f"{run_id}_report.json"
+    report_pdf_abs = TOOLS_REPORTS_DIR / f"{run_id}_report.pdf"
+    report_json_rel = (
+        str(report_json_abs.relative_to(BASE_DIR)).replace("\\", "/")
+        if report_json_abs.exists()
+        else None
+    )
+    report_pdf_rel = (
+        str(report_pdf_abs.relative_to(BASE_DIR)).replace("\\", "/")
+        if report_pdf_abs.exists()
+        else None
+    )
     return {
         "status": db_row.status,
         "tool_slug": db_row.tool_slug,
@@ -2531,6 +2558,10 @@ async def get_tool_run_output(
         ],
         "summary": {
             "total_findings": int(db_row.findings_count or 0),
+        },
+        "report": {
+            "json_file": report_json_rel,
+            "pdf_file": report_pdf_rel,
         },
         "error": db_row.error,
     }

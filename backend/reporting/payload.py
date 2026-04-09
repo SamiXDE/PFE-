@@ -1,5 +1,5 @@
 """
-Charge les données ORM d’un scan pentest et produit un document JSON sérialisable.
+Charge les données ORM d'un scan pentest et produit un document JSON sérialisable.
 """
 
 from __future__ import annotations

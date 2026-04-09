@@ -6,6 +6,7 @@ from urllib.parse import quote_plus
 load_dotenv()
 
 from sqlalchemy import create_engine
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 # ── Configuration de la base de données ─────────────────────────
@@ -45,4 +46,9 @@ def get_db():
     try:
         yield db
     finally:
-        db.close()
+        # Supabase / pooler peut fermer la connexion côté serveur : rollback() au close()
+        # peut lever OperationalError ; la session est jetée de toute façon.
+        try:
+            db.close()
+        except DBAPIError:
+            pass

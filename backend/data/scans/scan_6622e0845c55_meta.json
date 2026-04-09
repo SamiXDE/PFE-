@@ -1,0 +1,11 @@
+{
+  "scan_id": "scan_6622e0845c55",
+  "user_id": 7,
+  "scan_type": "quick",
+  "engines": null,
+  "target_url": "https://www.ultrapc.ma/",
+  "created_at": "2026-04-09T21:38:39.412413",
+  "progress": 33,
+  "current_engine": "misconfiguration",
+  "status": "running"
+}

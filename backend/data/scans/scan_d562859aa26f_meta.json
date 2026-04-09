@@ -1,0 +1,13 @@
+{
+  "scan_id": "scan_d562859aa26f",
+  "user_id": 7,
+  "scan_type": "quick",
+  "engines": null,
+  "target_url": "https://www.ultrapc.ma/",
+  "created_at": "2026-04-09T21:21:11.053125",
+  "progress": 100,
+  "current_engine": null,
+  "status": "completed",
+  "result_file": "orchestrator_results\\orchestrator_scan_d562859aa26f_20260409_212645.json",
+  "completed_at": "2026-04-09T20:26:45.127542"
+}
